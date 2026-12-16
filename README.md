@@ -1,0 +1,115 @@
+# MedCase Studio — multi-case interactive medical simulation
+
+A decision-driven medical education platform built with plain HTML, CSS, and JavaScript. No framework, dependencies, build step, backend, or network access is required for normal use.
+
+## Run it
+
+Open any page directly in Google Chrome:
+
+- `index.html` — the simulation. Add `?case=<case-id>` to open a specific case (for example `index.html?case=pe-post-op-dyspnea`).
+- `library.html` — browse, search, filter, start, copy, import, and export cases.
+- `builder.html` — author cases as local drafts, validate, preview, and export JSON.
+
+Everything works offline from `file://`.
+
+## The simulation
+
+Nothing is revealed by default. The learner makes the decisions:
+
+1. **Chief complaint** — only the presenting complaint is visible. Request HPI, vitals, and physical exam (required); past history and medications are optional but scored.
+2. **Investigations** — search a case-specific catalogue, filter by category, and order only what you choose. Results appear only after ordering.
+3. **Differential & provisional diagnosis** — build a bucket, work through at least `scoring.minWorkedDd` possibilities with a discriminating finding, then choose a provisional diagnosis from a picker. The provisional choice is starred inside the bucket too. Optional authored decision checkpoints can be added to this step.
+4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions.
+5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, and a case-specific teaching note.
+
+Progress is saved per case. Present mode and print/PDF export are included.
+
+## Case library
+
+- Browse **published** cases from `cases/case-bundle.js` and **local drafts** stored in this browser.
+- Search by title, description, specialty, difficulty, case code, or id.
+- Filter by specialty, difficulty, and source (published / drafts).
+- See descriptions, learning objectives, progress, and a `Local draft` badge on drafts.
+- **Start/Continue** opens `index.html?case=<id>`; drafts are playable too.
+- **Copy to draft** duplicates a published case for editing without altering the published original.
+- **Export** downloads registry-compatible JSON.
+- **Import JSON** validates schema v1, required fields, duplicate ids, and reference integrity before saving a new local draft.
+
+## Case builder
+
+The builder edits **local drafts only**. It cannot modify published cases.
+
+- Sectioned editor: details, request-driven information, investigations, differentials, decision checkpoints, treatments, scoring, attachments, preview, and JSON export.
+- Repeatable rows for investigations, differentials, questions, and treatments; ids can be left blank and are generated from names.
+- Attachments are embedded as data URLs (small files only) so they travel with exported JSON.
+- **Validate** reports useful errors (missing fields, duplicate ids, invalid references, advanced JSON syntax) and warnings (external URLs, missing objectives).
+- **Preview** renders a read-only case sheet and can save-and-open the case in the simulation.
+- **Save draft** persists to `medcase-drafts-v1` in this browser and survives refresh.
+- **Export JSON** produces a schema v1 case file plus a manifest entry for publishing.
+
+Local drafts are private to the current browser. They are **not** shared with other users; export JSON is the path to sharing or publishing.
+
+## Case format (schema v1)
+
+Published cases live in `cases/<case-id>.json`; `cases/manifest.json` is the registry. Key fields:
+
+```text
+schemaVersion: "1.0.0"
+id, caseCode, title, specialty, secondarySpecialty, difficulty,
+estimatedMinutes, description, learningObjectives[]
+patientSnapshot { ageSex, setting, arrival, triage }
+chiefComplaint { quote, meta[] }
+info { <id>: { label, hint, html } }
+investigations[] { id, name, cat, points, value, result, interpretation, teaching }
+dds[] { id, name, options[{value,label}], correct, requires[] }
+provisionalOptions[] { id, name }
+questions[] { id, prompt, options[], correct, explanation, points }
+treatments[] { id, name, cat, points, value, teaching }
+attachments[] { name, url, type, caption }
+scoring {
+  correctDiagnosis, requiredInfo[], keyDds[], minWorkedDd,
+  normalization { offset, divisor }, clamps { inv, dd, tx },
+  infoPoints, missedHighValuePenalty, infoWeights?, requiredTreatments[]
+}
+disclaimer, teachingNote
+```
+
+All case ids must be unique across published cases and local drafts. IDs may contain letters, numbers, hyphens, and underscores.
+
+## Publishing a case
+
+1. Validate and export the case JSON in the builder (or author a JSON file directly).
+2. Save it as `cases/<case-id>.json`.
+3. Add an entry to `cases/manifest.json` with `id`, `file`, `title`, `specialty`, `difficulty`, `description`, and `estimatedMinutes`.
+4. Rebuild the offline bundle:
+
+   ```text
+   python tools\build-case-bundle.py
+   ```
+
+5. Reload the pages. `cases/case-bundle.js` is generated — do not edit it by hand.
+
+The generator checks the manifest schema version, missing files, duplicate ids, and id/schema mismatches. `tools/migrate-existing-case.py` documents how the original hardcoded PE case was extracted into schema v1 (`cases/_extracted.json` is the source extract).
+
+## Storage
+
+| Data | Key / location |
+|---|---|
+| Published cases | `cases/case-bundle.js` (static, generated) |
+| Local drafts | `localStorage["medcase-drafts-v1"]` |
+| Learner progress | `localStorage["medcase-progress-v1"]`, keyed by case id |
+| Legacy progress | `medcase-simulation-v2` is migrated once into the new progress key |
+
+Published cases, drafts, and progress are deliberately separate. `case-store.js` and `progress-store.js` are the only modules that touch storage, so a future backend can replace them without changing the simulation or UI.
+
+## Limitations
+
+- No backend, accounts, sync, or sharing. Drafts are local to one browser; exported JSON is the transfer mechanism.
+- `file://` pages have origin-dependent `localStorage` in some embedded previews; use real Chrome for persistence checks.
+- Attachments embedded as data URLs count against browser storage limits; keep them small.
+- Score can saturate at 100 because domain subscores and final normalization are clamped.
+- Custom actions and written reasoning are shown in the review but not scored.
+- `case-schema.js` uses a small HTML scrubber (not a full sanitizer) for authored content; only use trusted case authors.
+- Content is fictional and educational only. It must not be used for clinical decision-making; clinical accuracy requires educator review.
+
+> Educational simulation only.

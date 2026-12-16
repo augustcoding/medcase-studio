@@ -1,0 +1,11 @@
+# Python bytecode cache — regenerated automatically on every run
+__pycache__/
+*.pyc
+
+# Windows shell/thumbnail junk — appears on its own, carries no meaning
+Thumbs.db
+desktop.ini
+
+# Editor settings — specific to your machine, not to the project
+.vscode/
+.idea/

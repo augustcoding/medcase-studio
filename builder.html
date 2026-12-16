@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Author MedCase Studio cases as local drafts and export registry-ready JSON." />
+  <title>Case Builder — MedCase Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M13 3h6v10h10v6H19v10h-6V19H3v-6h10z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">MedCase<span>Studio</span></span>
+        <span class="brand-tag">Multi-case edition</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">Simulation</a>
+        <a class="btn btn-outline btn-sm" href="library.html">Case library</a>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div>
+        <span class="eyebrow">Case builder</span>
+        <h1>Author a teaching case</h1>
+        <p>Build a case in sections, save it as a local draft, preview it, and export schema v1 JSON. Drafts stay in this browser. Publishing to the shared registry means adding the exported file to <code>cases/</code> and listing it in <code>cases/manifest.json</code>.</p>
+      </div>
+    </section>
+
+    <div class="builder-toolbar">
+      <div class="builder-note" id="builder-status">New case · not saved</div>
+      <div class="builder-toolbar-actions">
+        <select class="editor-input" id="draft-select" style="width:auto;min-width:180px" aria-label="Open local draft"><option value="">New case</option></select>
+        <button class="btn btn-ghost btn-sm" id="new-btn" type="button">New</button>
+        <button class="btn btn-outline btn-sm" id="import-btn" type="button">Import JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+        <button class="btn btn-outline btn-sm" id="validate-btn" type="button">Validate</button>
+        <button class="btn btn-outline btn-sm" id="preview-btn" type="button">Preview</button>
+        <button class="btn btn-primary btn-sm" id="save-btn" type="button">Save draft</button>
+        <button class="btn btn-outline btn-sm" id="export-btn" type="button">Export JSON</button>
+        <button class="btn btn-ghost btn-sm btn-danger" id="delete-btn" type="button">Delete</button>
+      </div>
+    </div>
+
+    <div id="builder-message" class="validation-panel" hidden></div>
+
+    <div class="builder-layout">
+      <nav class="builder-nav" id="builder-nav" aria-label="Builder sections">
+        <button type="button" class="is-active" data-panel="details"><span class="nav-num">01</span> Case details</button>
+        <button type="button" data-panel="info"><span class="nav-num">02</span> Information</button>
+        <button type="button" data-panel="investigations"><span class="nav-num">03</span> Investigations</button>
+        <button type="button" data-panel="differentials"><span class="nav-num">04</span> Differentials</button>
+        <button type="button" data-panel="questions"><span class="nav-num">05</span> Checkpoints</button>
+        <button type="button" data-panel="treatments"><span class="nav-num">06</span> Treatments</button>
+        <button type="button" data-panel="scoring"><span class="nav-num">07</span> Scoring</button>
+        <button type="button" data-panel="attachments"><span class="nav-num">08</span> Attachments</button>
+        <button type="button" data-panel="preview"><span class="nav-num">09</span> Preview</button>
+        <button type="button" data-panel="export"><span class="nav-num">10</span> Export</button>
+      </nav>
+
+      <main class="builder-panels">
+        <section class="builder-panel" data-panel="details">
+          <h2>1 · Case details</h2>
+          <p>The metadata shown in the library and at the top of the simulation.</p>
+          <details class="builder-section" open>
+            <summary>Identity &amp; presentation</summary>
+            <div class="builder-section-body">
+              <div class="editor-grid">
+                <div class="field"><label for="case-id">Case id *</label><input id="case-id" class="editor-input" placeholder="e.g. chest-pain-initial" /></div>
+                <div class="field"><label for="case-code">Case code</label><input id="case-code" class="editor-input" placeholder="e.g. CASE 015" /></div>
+                <div class="field full"><label for="case-title">Title *</label><input id="case-title" class="editor-input" placeholder="Short descriptive title" /></div>
+                <div class="field"><label for="case-specialty">Specialty *</label><input id="case-specialty" class="editor-input" placeholder="e.g. Cardiology" /></div>
+                <div class="field"><label for="case-secondary">Secondary specialty</label><input id="case-secondary" class="editor-input" placeholder="Optional" /></div>
+                <div class="field"><label for="case-difficulty">Difficulty *</label>
+                  <select id="case-difficulty" class="editor-input"><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select>
+                </div>
+                <div class="field"><label for="case-minutes">Estimated minutes</label><input id="case-minutes" class="editor-input" type="number" min="1" max="240" value="15" /></div>
+                <div class="field full"><label for="case-description">Description *</label><textarea id="case-description" class="editor-input" rows="3" placeholder="One or two sentences for the library card."></textarea></div>
+                <div class="field full"><label for="case-objectives">Learning objectives · one per line</label><textarea id="case-objectives" class="editor-input" rows="4" placeholder="Ask for only useful information&#10;Investigate deliberately"></textarea></div>
+              </div>
+            </div>
+          </details>
+          <details class="builder-section">
+            <summary>Patient snapshot &amp; complaint</summary>
+            <div class="builder-section-body">
+              <div class="editor-grid">
+                <div class="field"><label for="snapshot-age">Age / sex</label><input id="snapshot-age" class="editor-input" placeholder="e.g. 54 · Male" /></div>
+                <div class="field"><label for="snapshot-setting">Setting</label><input id="snapshot-setting" class="editor-input" placeholder="e.g. Emergency dept." /></div>
+                <div class="field"><label for="snapshot-arrival">Arrival</label><input id="snapshot-arrival" class="editor-input" placeholder="e.g. Ambulance" /></div>
+                <div class="field"><label for="snapshot-triage">Triage</label><input id="snapshot-triage" class="editor-input" placeholder="e.g. 2 hours of chest pain" /></div>
+                <div class="field full"><label for="complaint-quote">Presenting complaint quote *</label><input id="complaint-quote" class="editor-input" placeholder="I can't catch my breath." /></div>
+                <div class="field full"><label for="complaint-meta">Complaint tags · comma separated</label><input id="complaint-meta" class="editor-input" placeholder="54-year-old man, Sudden onset, Brought in by wife" /></div>
+                <div class="field full"><label for="case-disclaimer">Disclaimer</label><input id="case-disclaimer" class="editor-input" /></div>
+                <div class="field full"><label for="case-teaching">Debrief teaching note</label><textarea id="case-teaching" class="editor-input" rows="3" placeholder="The key teaching point shown after scoring."></textarea></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="builder-panel" data-panel="info" hidden>
+          <h2>2 · Request-driven information</h2>
+          <p>Each section stays hidden until the learner requests it. HTML is allowed in the content; scripts and event handlers are removed on save.</p>
+          <div id="info-rows" class="editor-stack"></div>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-info" type="button">+ Add information section</button></div>
+        </section>
+
+        <section class="builder-panel" data-panel="investigations" hidden>
+          <h2>3 · Investigation catalogue</h2>
+          <p>Results appear only after the learner orders a test. Points can be positive (useful) or negative (low yield/unsafe).</p>
+          <div id="inv-rows" class="editor-stack"></div>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-inv" type="button">+ Add investigation</button></div>
+        </section>
+
+        <section class="builder-panel" data-panel="differentials" hidden>
+          <h2>4 · Differentials</h2>
+          <p>At least three are required. Options are written as <code>value|label</code>, one per line. The correct option is the discriminating finding; <em>requires</em> lists the investigation ids that support it.</p>
+          <div id="dd-rows" class="editor-stack"></div>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-dd" type="button">+ Add differential</button></div>
+        </section>
+
+        <section class="builder-panel" data-panel="questions" hidden>
+          <h2>5 · Decision checkpoints</h2>
+          <p>Optional authored questions. Explanations appear after answering, and answers contribute to the score.</p>
+          <div id="question-rows" class="editor-stack"></div>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-question" type="button">+ Add checkpoint</button></div>
+        </section>
+
+        <section class="builder-panel" data-panel="treatments" hidden>
+          <h2>6 · Treatment catalogue</h2>
+          <p>Interventions the learner can add to a management plan. Points and teaching text are reused in the debrief.</p>
+          <div id="tx-rows" class="editor-stack"></div>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-tx" type="button">+ Add treatment</button></div>
+        </section>
+
+        <section class="builder-panel" data-panel="scoring" hidden>
+          <h2>7 · Scoring criteria</h2>
+          <p>These rules map the learner’s decisions to the final score. Ids must match the sections above.</p>
+          <details class="builder-section" open>
+            <summary>Core rules</summary>
+            <div class="builder-section-body">
+              <div class="editor-grid">
+                <div class="field"><label for="score-correct">Correct diagnosis id *</label><input id="score-correct" class="editor-input" placeholder="Must match a provisional option or differential" /></div>
+                <div class="field"><label for="score-min-dd">Minimum worked differentials</label><input id="score-min-dd" class="editor-input" type="number" min="1" value="3" /></div>
+                <div class="field"><label for="score-required-info">Required info ids · comma separated</label><input id="score-required-info" class="editor-input" placeholder="hpi,vitals,exam" /></div>
+                <div class="field"><label for="score-key-dds">Key differential ids · comma separated</label><input id="score-key-dds" class="editor-input" placeholder="pneumonia,acs,pneumothorax" /></div>
+                <div class="field full"><label for="score-provisional">Provisional options · <code>id|name</code> per line</label><textarea id="score-provisional" class="editor-input mono" rows="6" placeholder="pe|Acute pulmonary embolism&#10;other|Other / uncertain"></textarea></div>
+                <div class="field full"><label for="score-required-tx">Required treatments · <code>id(s)|points|message</code> per line</label><textarea id="score-required-tx" class="editor-input mono" rows="5" placeholder="lmwh,doac,ufh|-6|No therapeutic anticoagulation was chosen.&#10;oxygen|-4|Oxygen was not chosen."></textarea></div>
+                <div class="field full"><label for="score-advanced">Advanced scoring JSON · optional</label><textarea id="score-advanced" class="editor-input mono" rows="6" placeholder='{"normalization":{"offset":75,"divisor":182},"clamps":{"inv":[-20,30],"dd":[-10,20],"tx":[-30,30]}}'></textarea><p class="editor-hint">Accepted keys: normalization, clamps, infoPoints, missedHighValuePenalty. Leave blank for schema defaults.</p></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="builder-panel" data-panel="attachments" hidden>
+          <h2>8 · Images &amp; attachments</h2>
+          <p>Add images or reference files to a case. Files are embedded as data URLs so they travel with the exported JSON; keep them small because local drafts use browser storage.</p>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-files" type="button">+ Choose images / files</button><input id="attachment-files" type="file" multiple accept="image/*,application/pdf,text/*" hidden /></div>
+          <div id="attachment-list" class="attachment-list"></div>
+          <p class="editor-hint">Suggested: 1 MB per file maximum. For published cases, consider storing images as files and using a relative URL instead of a data URL.</p>
+        </section>
+
+        <section class="builder-panel" data-panel="preview" hidden>
+          <h2>9 · Preview</h2>
+          <p>A read-only view of the case as authored. Validation must pass before the preview can be generated.</p>
+          <div id="preview-content"></div>
+        </section>
+
+        <section class="builder-panel" data-panel="export" hidden>
+          <h2>10 · JSON export</h2>
+          <p>Validation must pass before export. Save the JSON below as <code>cases/&lt;case-id&gt;.json</code>, add an entry to <code>cases/manifest.json</code>, then rebuild <code>cases/case-bundle.js</code>.</p>
+          <div class="editor-actions"><button class="btn btn-outline btn-sm" id="copy-json" type="button">Copy case JSON</button><button class="btn btn-ghost btn-sm" id="copy-manifest" type="button">Copy manifest entry</button></div>
+          <div class="preview-block"><h4>Case JSON · schema v1</h4><pre class="preview-json" id="export-json">Validate the case first.</pre></div>
+          <div class="preview-block"><h4>Manifest entry</h4><pre class="preview-json" id="manifest-json">Validate the case first.</pre></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>Educational simulation only.</strong> Case content must be reviewed before real teaching use.</p>
+      <p>MedCase Studio · Multi-case interactive education platform</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="cases/case-bundle.js"></script>
+  <script src="case-schema.js"></script>
+  <script src="case-store.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+{
+  "INFO": {
+    "hpi": {
+      "label": "History of present illness",
+      "html": "<h3>History of present illness</h3><ul class=\"timeline\"><li><span class=\"time\">Day 0</span><p>Left total knee arthroplasty; uncomplicated procedure.</p></li><li><span class=\"time\">Days 1–4</span><p>Mostly in bed; short walks to the bathroom only.</p></li><li><span class=\"time\">Today</span><p>Abrupt breathlessness and right-sided pleuritic pain while getting out of bed.</p></li><li><span class=\"time\">+2 h</span><p>One episode of mild hemoptysis. No fever, noorthopnea, no leg swelling noticed by the patient.</p></li></ul>"
+    },
+    "vitals": {
+      "label": "Vital signs",
+      "html": "<h3>Vital signs</h3><div class=\"vitals-grid\"><div class=\"vital\"><span class=\"vital-name\">Temperature</span><span class=\"vital-value\">37.1<small>°C</small></span><span class=\"vital-foot\">Oral</span></div><div class=\"vital\"><span class=\"vital-name\">Heart rate</span><span class=\"vital-value\">118<small>bpm</small></span><span class=\"vital-foot\">Regular</span></div><div class=\"vital\"><span class=\"vital-name\">Respiratory rate</span><span class=\"vital-value\">28<small>/min</small></span><span class=\"vital-foot\">Shallow</span></div><div class=\"vital\"><span class=\"vital-name\">Blood pressure</span><span class=\"vital-value\">102/68<small>mmHg</small></span><span class=\"vital-foot\">Low-normal</span></div><div class=\"vital\"><span class=\"vital-name\">SpO₂</span><span class=\"vital-value\">89<small>%</small></span><span class=\"vital-foot\">Room air</span></div></div>"
+    },
+    "exam": {
+      "label": "Physical examination",
+      "html": "<h3>Physical examination</h3><dl class=\"exam-list\"><div><dt>General</dt><dd>Anxious, diaphoretic, speaking in short sentences</dd></div><div><dt>Lungs</dt><dd>Clear to auscultation; no wheeze or crackles</dd></div><div><dt>Heart</dt><dd>Tachycardic; loud P₂, no murmur or rub</dd></div><div><dt>Legs</dt><dd>Right calf mildly swollen and tender</dd></div><div><dt>Chest wall</dt><dd>No tenderness or deformity</dd></div></dl>"
+    },
+    "pmh": {
+      "label": "Past medical & surgical history",
+      "html": "<h3>Past medical &amp; surgical history</h3><dl class=\"exam-list\"><div><dt>Surgery</dt><dd>Left total knee arthroplasty 5 days ago</dd></div><div><dt>Previous VTE</dt><dd>Right calf DVT 3 years ago, treated for 6 months</dd></div><div><dt>Comorbidities</dt><dd>Hypertension, type 2 diabetes</dd></div><div><dt>Other</dt><dd>No known coronary disease, no recent travel, former smoker (10 pack-years, quit 10 years ago)</dd></div></dl>"
+    },
+    "meds": {
+      "label": "Medications & allergies",
+      "html": "<h3>Medications &amp; allergies</h3><dl class=\"exam-list\"><div><dt>Regular</dt><dd>Lisinopril 10 mg daily, metformin 500 mg twice daily</dd></div><div><dt>Recent</dt><dd>LMWH prophylaxis for 10 days after surgery; last dose yesterday</dd></div><div><dt>Allergies</dt><dd>Penicillin — rash; no allergy to anticoagulants</dd></div></dl>"
+    }
+  },
+  "INVESTIGATIONS": [
+    {
+      "id": "ddimer",
+      "name": "D-dimer",
+      "cat": "Laboratory",
+      "points": -2,
+      "value": "Low yield",
+      "result": "1.84 mg/L FEU (reference < 0.50) — elevated.",
+      "interpretation": "Raised, but non-specific in this presentation.",
+      "teaching": "With high pretest probability, a negative D-dimer would not rule out PE. Ordering it here does not change management."
+    },
+    {
+      "id": "troponin",
+      "name": "Troponin I",
+      "cat": "Laboratory",
+      "points": 6,
+      "value": "High value",
+      "result": "0.06 ng/mL (reference < 0.04) — mildly elevated.",
+      "interpretation": "Mild myocardial injury, consistent with right heart strain.",
+      "teaching": "A key risk-stratification test in confirmed PE."
+    },
+    {
+      "id": "cbc",
+      "name": "Full blood count",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "Hb 12.8 g/dL, WBC 8.1 ×10⁹/L, platelets 242 ×10⁹/L — normal.",
+      "interpretation": "No leukocytosis or anemia.",
+      "teaching": "Useful baseline before anticoagulation; no support for an infective cause."
+    },
+    {
+      "id": "bmp",
+      "name": "Urea & electrolytes / creatinine",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "Creatinine 0.91 mg/dL, Na⁺ 138, K⁺ 4.1 mmol/L — normal.",
+      "interpretation": "Normal renal function.",
+      "teaching": "Renal function guides DOAC dosing and LMWH choice."
+    },
+    {
+      "id": "abg",
+      "name": "Arterial blood gas",
+      "cat": "Laboratory",
+      "points": 5,
+      "value": "High value",
+      "result": "pH 7.49, PaO₂ 62 mmHg, PaCO₂ 29 mmHg.",
+      "interpretation": "Hypoxemia with respiratory alkalosis.",
+      "teaching": "Quantifies the gas-exchange abnormality and supports acute PE."
+    },
+    {
+      "id": "lactate",
+      "name": "Serum lactate",
+      "cat": "Laboratory",
+      "points": 1,
+      "value": "Borderline",
+      "result": "1.6 mmol/L — normal.",
+      "interpretation": "No evidence of tissue hypoperfusion.",
+      "teaching": "Reasonable in an undifferentiated breathless patient, though not decisive here."
+    },
+    {
+      "id": "crp",
+      "name": "C-reactive protein",
+      "cat": "Laboratory",
+      "points": -1,
+      "value": "Low yield",
+      "result": "8 mg/L — mildly raised.",
+      "interpretation": "Non-specific.",
+      "teaching": "Does not discriminate between the main differentials in this case."
+    },
+    {
+      "id": "cultures",
+      "name": "Blood cultures",
+      "cat": "Laboratory",
+      "points": -3,
+      "value": "Unnecessary",
+      "result": "No growth at 24 hours.",
+      "interpretation": "Negative.",
+      "teaching": "She is afebrile with no source; cultures do not address the likely diagnosis."
+    },
+    {
+      "id": "lipase",
+      "name": "Lipase",
+      "cat": "Laboratory",
+      "points": -3,
+      "value": "Unnecessary",
+      "result": "42 U/L — normal.",
+      "interpretation": "Normal.",
+      "teaching": "No abdominal pain or risk factors to suggest pancreatitis."
+    },
+    {
+      "id": "tsh",
+      "name": "Thyroid function",
+      "cat": "Laboratory",
+      "points": -3,
+      "value": "Unnecessary",
+      "result": "TSH 2.1 mIU/L — normal.",
+      "interpretation": "Euthyroid.",
+      "teaching": "Thyrotoxicosis can cause tachycardia, but nothing in the history supports it."
+    },
+    {
+      "id": "preg",
+      "name": "β-hCG",
+      "cat": "Laboratory",
+      "points": -2,
+      "value": "Unnecessary",
+      "result": "Negative.",
+      "interpretation": "Not pregnant.",
+      "teaching": "Not indicated in a 62-year-old patient."
+    },
+    {
+      "id": "ecg",
+      "name": "12-lead ECG",
+      "cat": "ECG",
+      "points": 6,
+      "value": "High value",
+      "result": "Sinus tachycardia at 118 bpm; S1Q3T3 pattern; T-wave inversions V1–V3.",
+      "interpretation": "Right heart strain pattern; no STEMI or diffuse ST elevation.",
+      "teaching": "Supports PE and helps exclude ACS and pericarditis."
+    },
+    {
+      "id": "cxr",
+      "name": "Chest X-ray",
+      "cat": "Imaging",
+      "points": 5,
+      "value": "High value",
+      "result": "No focal consolidation or pleural air; small right pleural effusion.",
+      "interpretation": "Lungs clear, no pneumothorax or pneumonia.",
+      "teaching": "Rapidly excludes several mimics of PE."
+    },
+    {
+      "id": "ctpa",
+      "name": "CT pulmonary angiography",
+      "cat": "Imaging",
+      "points": 12,
+      "value": "High value",
+      "result": "Filling defect in the right pulmonary artery. RV/LV ratio ≈ 1.1. Small right pleural effusion.",
+      "interpretation": "Acute PE with right ventricular dilation.",
+      "teaching": "The definitive diagnostic test here — and the key to risk stratification."
+    },
+    {
+      "id": "vq",
+      "name": "V/Q scan",
+      "cat": "Imaging",
+      "points": 3,
+      "value": "Reasonable",
+      "result": "High probability for pulmonary embolism.",
+      "interpretation": "Consistent with PE.",
+      "teaching": "A valid alternative when CTPA is contraindicated, but second-line here."
+    },
+    {
+      "id": "duplex",
+      "name": "Lower-limb venous ultrasound",
+      "cat": "Imaging",
+      "points": 3,
+      "value": "Reasonable",
+      "result": "Acute DVT in the right calf.",
+      "interpretation": "Confirms venous thromboembolism.",
+      "teaching": "Useful supportive evidence, especially if CTPA were unavailable."
+    },
+    {
+      "id": "echo",
+      "name": "Bedside echocardiography",
+      "cat": "Imaging",
+      "points": 4,
+      "value": "High value",
+      "result": "RV dilation, McConnell sign, estimated PASP 48 mmHg.",
+      "interpretation": "Right heart strain.",
+      "teaching": "Excellent for confirming risk stratification and monitoring response."
+    },
+    {
+      "id": "ctaorta",
+      "name": "CT angiography of the aorta",
+      "cat": "Imaging",
+      "points": 1,
+      "value": "Borderline",
+      "result": "No intimal flap or dissection.",
+      "interpretation": "Aortic dissection excluded.",
+      "teaching": "Defensible if dissection was a serious concern, but CTPA already covers the mediastinum."
+    },
+    {
+      "id": "chestct",
+      "name": "Non-angio chest CT",
+      "cat": "Imaging",
+      "points": -2,
+      "value": "Low yield",
+      "result": "No mass or consolidation; small right effusion.",
+      "interpretation": "Non-specific.",
+      "teaching": "Does not visualize the pulmonary arteries; it cannot confirm or exclude PE."
+    },
+    {
+      "id": "headct",
+      "name": "CT head",
+      "cat": "Imaging",
+      "points": -4,
+      "value": "Unnecessary",
+      "result": "Normal.",
+      "interpretation": "No intracranial cause.",
+      "teaching": "No headache, focal deficit, or head injury — not indicated."
+    },
+    {
+      "id": "wells",
+      "name": "Wells PE score",
+      "cat": "Clinical tool",
+      "points": 3,
+      "value": "Reasonable",
+      "result": "Score 7.0 — high probability (> 6).",
+      "interpretation": "High pretest probability.",
+      "teaching": "Explicitly documents pretest probability and justifies direct imaging."
+    },
+    {
+      "id": "perc",
+      "name": "PERC rule",
+      "cat": "Clinical tool",
+      "points": -2,
+      "value": "Low yield",
+      "result": "Not applicable — age ≥ 50 and HR ≥ 100.",
+      "interpretation": "Cannot be used to rule out PE.",
+      "teaching": "PERC applies only to patients already judged low risk."
+    }
+  ],
+  "DDS": [
+    {
+      "id": "pneumonia",
+      "name": "Community-acquired pneumonia",
+      "correct": "no-consolidation",
+      "requires": [
+        "cxr"
+      ],
+      "options": [
+        {
+          "value": "no-consolidation",
+          "label": "No consolidation on CXR and she is afebrile"
+        },
+        {
+          "value": "ddimer",
+          "label": "D-dimer is elevated"
+        },
+        {
+          "value": "pleuritic",
+          "label": "She has pleuritic chest pain"
+        },
+        {
+          "value": "trop",
+          "label": "Troponin is mildly raised"
+        }
+      ]
+    },
+    {
+      "id": "acs",
+      "name": "Acute coronary syndrome",
+      "correct": "ecg-trop",
+      "requires": [
+        "ecg",
+        "troponin"
+      ],
+      "options": [
+        {
+          "value": "ecg-trop",
+          "label": "ECG shows S1Q3T3, not ischemic changes; troponin only mildly raised"
+        },
+        {
+          "value": "pain",
+          "label": "She has chest pain and diabetes"
+        },
+        {
+          "value": "ddimer",
+          "label": "D-dimer is elevated"
+        },
+        {
+          "value": "bp",
+          "label": "Blood pressure is normal"
+        }
+      ]
+    },
+    {
+      "id": "pneumothorax",
+      "name": "Spontaneous pneumothorax",
+      "correct": "no-air",
+      "requires": [
+        "cxr"
+      ],
+      "options": [
+        {
+          "value": "no-air",
+          "label": "Chest X-ray shows no pleural air; lungs are expanded"
+        },
+        {
+          "value": "hypoxia",
+          "label": "She is hypoxemic"
+        },
+        {
+          "value": "pleuritic",
+          "label": "Pain is pleuritic in nature"
+        },
+        {
+          "value": "rr",
+          "label": "Respiratory rate is 28"
+        }
+      ]
+    },
+    {
+      "id": "aortic",
+      "name": "Aortic dissection",
+      "correct": "no-flap",
+      "requires": [
+        "ctpa"
+      ],
+      "options": [
+        {
+          "value": "no-flap",
+          "label": "No intimal flap; CTPA instead shows a pulmonary artery filling defect"
+        },
+        {
+          "value": "bp",
+          "label": "Blood pressure is normal"
+        },
+        {
+          "value": "severe",
+          "label": "The pain is severe"
+        },
+        {
+          "value": "age",
+          "label": "She is 62 years old"
+        }
+      ]
+    },
+    {
+      "id": "pericarditis",
+      "name": "Acute pericarditis",
+      "correct": "no-st",
+      "requires": [
+        "ecg"
+      ],
+      "options": [
+        {
+          "value": "no-st",
+          "label": "ECG shows no diffuse ST elevation or PR depression"
+        },
+        {
+          "value": "positional",
+          "label": "The pain changes with position"
+        },
+        {
+          "value": "trop",
+          "label": "Troponin is mildly raised"
+        },
+        {
+          "value": "afebrile",
+          "label": "She is afebrile"
+        }
+      ]
+    },
+    {
+      "id": "anxiety",
+      "name": "Anxiety / panic attack",
+      "correct": "objective",
+      "requires": [
+        "ctpa"
+      ],
+      "options": [
+        {
+          "value": "objective",
+          "label": "Objective hypoxemia and a filling defect on CTPA"
+        },
+        {
+          "value": "anxious",
+          "label": "She appears anxious and tearful"
+        },
+        {
+          "value": "tachy",
+          "label": "She is tachycardic"
+        },
+        {
+          "value": "sudden",
+          "label": "Symptoms began suddenly"
+        }
+      ]
+    },
+    {
+      "id": "edema",
+      "name": "Acute pulmonary edema",
+      "correct": "no-infiltrates",
+      "requires": [
+        "cxr"
+      ],
+      "options": [
+        {
+          "value": "no-infiltrates",
+          "label": "No alveolar infiltrates on CXR and no orthopnea"
+        },
+        {
+          "value": "hypoxia",
+          "label": "She is hypoxemic"
+        },
+        {
+          "value": "htn",
+          "label": "She has hypertension"
+        },
+        {
+          "value": "trop",
+          "label": "Troponin is mildly raised"
+        }
+      ]
+    },
+    {
+      "id": "gerd",
+      "name": "Gastro-esophageal reflux",
+      "correct": "no-reflux",
+      "requires": [],
+      "options": [
+        {
+          "value": "no-reflux",
+          "label": "No reflux symptoms and pain is pleuritic, not retrosternal"
+        },
+        {
+          "value": "pain",
+          "label": "She has chest pain"
+        },
+        {
+          "value": "sudden",
+          "label": "Symptoms began suddenly"
+        },
+        {
+          "value": "age",
+          "label": "She is in her sixties"
+        }
+      ]
+    },
+    {
+      "id": "migraine",
+      "name": "Migraine with aura",
+      "correct": "no-headache",
+      "requires": [],
+      "options": [
+        {
+          "value": "no-headache",
+          "label": "No headache or visual aura"
+        },
+        {
+          "value": "tachy",
+          "label": "She is tachycardic"
+        },
+        {
+          "value": "anxious",
+          "label": "She is anxious"
+        },
+        {
+          "value": "sudden",
+          "label": "Onset was abrupt"
+        }
+      ]
+    }
+  ],
+  "TREATMENTS": [
+    {
+      "id": "oxygen",
+      "name": "Oxygen to target SpO₂ 94–98%",
+      "cat": "Supportive",
+      "points": 5,
+      "value": "Appropriate",
+      "teaching": "Corrects hypoxemia while definitive treatment is arranged."
+    },
+    {
+      "id": "ivaccess",
+      "name": "Insert IV access",
+      "cat": "Supportive",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "Needed for anticoagulation and any urgent intervention."
+    },
+    {
+      "id": "acetaminophen",
+      "name": "Paracetamol for pleuritic pain",
+      "cat": "Supportive",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "Simple analgesia avoids NSAID-related issues."
+    },
+    {
+      "id": "nsaid",
+      "name": "NSAID analgesia",
+      "cat": "Supportive",
+      "points": -2,
+      "value": "Problematic",
+      "teaching": "Less suitable here — renal perfusion and bleeding risk with anticoagulation."
+    },
+    {
+      "id": "fluids",
+      "name": "Aggressive IV fluid boluses",
+      "cat": "Supportive",
+      "points": -3,
+      "value": "Problematic",
+      "teaching": "Excessive fluids can worsen right ventricular dilation in acute PE."
+    },
+    {
+      "id": "lmwh",
+      "name": "Therapeutic LMWH",
+      "cat": "Anticoagulation",
+      "points": 8,
+      "value": "Appropriate",
+      "teaching": "Appropriate first-line anticoagulation, with dose adjusted for renal function."
+    },
+    {
+      "id": "doac",
+      "name": "DOAC (apixaban / rivaroxaban)",
+      "cat": "Anticoagulation",
+      "points": 8,
+      "value": "Appropriate",
+      "teaching": "Appropriate first-line anticoagulation for intermediate-risk PE."
+    },
+    {
+      "id": "ufh",
+      "name": "IV unfractionated heparin",
+      "cat": "Anticoagulation",
+      "points": 7,
+      "value": "Appropriate",
+      "teaching": "Reasonable if rapid reversibility or possible intervention is anticipated."
+    },
+    {
+      "id": "warfarin",
+      "name": "Warfarin alone",
+      "cat": "Anticoagulation",
+      "points": -2,
+      "value": "Problematic",
+      "teaching": "Warfarin should not be started alone; it needs parenteral overlap until INR is therapeutic."
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin alone",
+      "cat": "Anticoagulation",
+      "points": -8,
+      "value": "Unsafe",
+      "teaching": "Antiplatelet monotherapy is inadequate treatment for acute PE."
+    },
+    {
+      "id": "thrombolysis",
+      "name": "Systemic thrombolysis",
+      "cat": "Reperfusion",
+      "points": -12,
+      "value": "Unsafe",
+      "teaching": "She is normotensive. Bleeding risk outweighs benefit without hemodynamic instability."
+    },
+    {
+      "id": "catheter",
+      "name": "Catheter-directed therapy",
+      "cat": "Reperfusion",
+      "points": -8,
+      "value": "Unsafe",
+      "teaching": "Reserved for deterioration or high-risk PE; not indicated in a stable patient."
+    },
+    {
+      "id": "embolectomy",
+      "name": "Surgical embolectomy",
+      "cat": "Reperfusion",
+      "points": -8,
+      "value": "Unsafe",
+      "teaching": "No indication while she remains hemodynamically stable."
+    },
+    {
+      "id": "ivcfilter",
+      "name": "IVC filter",
+      "cat": "Reperfusion",
+      "points": -6,
+      "value": "Unsafe",
+      "teaching": "Not indicated when anticoagulation is possible and tolerated."
+    },
+    {
+      "id": "admit",
+      "name": "Admit to a monitored ward / HDU",
+      "cat": "Disposition",
+      "points": 5,
+      "value": "Appropriate",
+      "teaching": "Correct disposition for intermediate-risk PE."
+    },
+    {
+      "id": "icu",
+      "name": "Admit to intensive care",
+      "cat": "Disposition",
+      "points": -2,
+      "value": "Low value",
+      "teaching": "ICU is not required while she remains normotensive; a monitored bed is sufficient."
+    },
+    {
+      "id": "obs",
+      "name": "ED observation and review",
+      "cat": "Disposition",
+      "points": -6,
+      "value": "Unsafe",
+      "teaching": "Observation without treatment delays definitive care in confirmed PE."
+    },
+    {
+      "id": "discharge",
+      "name": "Discharge home",
+      "cat": "Disposition",
+      "points": -12,
+      "value": "Unsafe",
+      "teaching": "Discharging an intermediate-risk PE without anticoagulation is unsafe."
+    },
+    {
+      "id": "vitals",
+      "name": "Close monitoring of vitals",
+      "cat": "Monitoring",
+      "points": 4,
+      "value": "Appropriate",
+      "teaching": "Detects early hemodynamic deterioration."
+    },
+    {
+      "id": "serialtrop",
+      "name": "Serial troponin measurements",
+      "cat": "Monitoring",
+      "points": 3,
+      "value": "Appropriate",
+      "teaching": "Trending troponin helps identify right ventricular injury and deterioration."
+    },
+    {
+      "id": "bedsideecho",
+      "name": "Repeat bedside echocardiography",
+      "cat": "Monitoring",
+      "points": 3,
+      "value": "Appropriate",
+      "teaching": "Useful for tracking RV function and response to treatment."
+    },
+    {
+      "id": "repeatddimer",
+      "name": "Repeat D-dimer",
+      "cat": "Monitoring",
+      "points": -4,
+      "value": "Problematic",
+      "teaching": "Once PE is diagnosed and treated, repeat D-dimer does not guide management."
+    },
+    {
+      "id": "pert",
+      "name": "Early PERT / senior review",
+      "cat": "Additional",
+      "points": 3,
+      "value": "Appropriate",
+      "teaching": "Multidisciplinary input is reasonable for intermediate-risk PE."
+    },
+    {
+      "id": "education",
+      "name": "Patient education on anticoagulation",
+      "cat": "Additional",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "Important for adherence, bleeding precautions, and follow-up."
+    },
+    {
+      "id": "followup",
+      "name": "Arrange early follow-up",
+      "cat": "Additional",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "Needed to review anticoagulation and investigate the unprovoked component."
+    }
+  ],
+  "PROVISIONAL_OPTIONS": [
+    {
+      "id": "pe",
+      "name": "Acute pulmonary embolism"
+    },
+    {
+      "id": "pneumonia",
+      "name": "Community-acquired pneumonia"
+    },
+    {
+      "id": "acs",
+      "name": "Acute coronary syndrome"
+    },
+    {
+      "id": "pneumothorax",
+      "name": "Spontaneous pneumothorax"
+    },
+    {
+      "id": "aortic",
+      "name": "Aortic dissection"
+    },
+    {
+      "id": "pericarditis",
+      "name": "Acute pericarditis"
+    },
+    {
+      "id": "anxiety",
+      "name": "Anxiety / panic attack"
+    },
+    {
+      "id": "edema",
+      "name": "Acute pulmonary edema"
+    },
+    {
+      "id": "gerd",
+      "name": "Gastro-esophageal reflux"
+    },
+    {
+      "id": "migraine",
+      "name": "Migraine with aura"
+    },
+    {
+      "id": "other",
+      "name": "Other / uncertain"
+    }
+  ],
+  "REQUIRED_INFO": [
+    "hpi",
+    "vitals",
+    "exam"
+  ],
+  "KEY_DDS": [
+    "pneumonia",
+    "acs",
+    "pneumothorax",
+    "aortic",
+    "pericarditis",
+    "anxiety"
+  ],
+  "STEP_LABELS": [
+    "Chief complaint",
+    "Investigations",
+    "Differential & provisional dx",
+    "Treatment plan",
+    "Review"
+  ]
+}
