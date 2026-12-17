@@ -61,7 +61,7 @@ patientSnapshot { ageSex, setting, arrival, triage }
 chiefComplaint { quote, meta[] }
 info { <id>: { label, hint, html } }
 investigations[] { id, name, cat, points, value, result, interpretation, teaching }
-dds[] { id, name, options[{value,label}], correct, requires[] }
+dds[] { id, name, prompt?, options[{value,label}], correct, requires[] }
 provisionalOptions[] { id, name }
 questions[] { id, prompt, options[], correct, explanation, points }
 treatments[] { id, name, cat, points, value, teaching }
@@ -90,6 +90,16 @@ All case ids must be unique across published cases and local drafts. IDs may con
 5. Reload the pages. `cases/case-bundle.js` is generated — do not edit it by hand.
 
 The generator checks the manifest schema version, missing files, duplicate ids, and id/schema mismatches. `tools/migrate-existing-case.py` documents how the original hardcoded PE case was extracted into schema v1 (`cases/_extracted.json` is the source extract).
+
+## Tests
+
+The zero-dependency test suite uses Node.js built-ins only (`node:test` and `node:assert/strict`) and requires no `package.json` or packages:
+
+```text
+node --test
+```
+
+It lives in `tests/` and covers `case-schema.js`, `cases/pe-post-op-dyspnea.json`, and pure scoring in `scoring.js`. The browser app still loads `scoring.js` as a classic script, so `file://` use is unchanged.
 
 ## Storage
 

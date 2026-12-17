@@ -24,9 +24,10 @@
 |---|---|
 | Languages | HTML5, CSS3, vanilla JavaScript. IIFE modules, `"use strict"`, `var`, function declarations, ES5+/DOM APIs (`Array.prototype.filter/some/every`, `Element.closest`, `URLSearchParams`, `FileReader`, `Blob`). |
 | Pages | `index.html` (simulation), `library.html` (library), `builder.html` (authoring). |
-| Modules | `case-schema.js`, `case-store.js`, `progress-store.js`, `app.js`, `library.js`, `builder.js`. Loaded as plain classic scripts (no ES modules) so `file://` works. |
+| Modules | `case-schema.js`, `case-store.js`, `progress-store.js`, `scoring.js`, `app.js`, `library.js`, `builder.js`. Loaded as plain classic scripts (no ES modules) so `file://` works. |
 | Frameworks/libraries | None. No `package.json`, npm dependencies, CDN links, or external APIs. |
-| Build tools | One optional Python generator: `tools/build-case-bundle.py`. No Node toolchain, no bundler, no linter. |
+| Build tools | One optional Python generator: `tools/build-case-bundle.py`. No bundler or linter. |
+| Tests | Zero-dependency Node.js test suite in `tests/` using built-in `node:test` and `node:assert/strict`; run with `node --test`. Node is not required to run the browser app. |
 | Database/backend | None. `localStorage` only, wrapped in adapter modules. |
 | Python tooling | Any Python 3 works. The generator imports only `json` and `pathlib` from the standard library; no venv or packages are needed, and the web app has no Python dependency. |
 
@@ -41,13 +42,19 @@ D:\medcase-studio\
 ├── index.html               # Simulation shell; loads case modules + app.js
 ├── library.html             # Case library page
 ├── builder.html             # Case authoring page
-├── app.js                   # Simulation engine (state, gates, rendering, scoring)
+├── app.js                   # Simulation engine (state, gates, rendering, UI wiring)
 ├── library.js               # Library UI logic
 ├── builder.js               # Builder UI logic
+├── scoring.js               # Pure case scoring (computeReview) shared by app and tests
 ├── case-schema.js           # Schema v1 validator, normalizer, HTML scrubber
 ├── case-store.js            # Published/draft/import/export adapter
 ├── progress-store.js        # Per-case learner progress adapter
 ├── styles.css               # Shared design system + all page/component styles
+├── tests\
+│   ├── helpers.js           # Node test helpers (load classic scripts, fixtures)
+│   ├── schema.test.js       # Validator, normalizer, sanitizeHtml tests
+│   ├── case.test.js         # Published case validation test
+│   └── scoring.test.js      # computeReview scoring tests
 ├── cases\
 │   ├── manifest.json        # Published case registry
 │   ├── case-bundle.js       # GENERATED offline bundle (do not edit by hand)
@@ -73,7 +80,7 @@ D:\medcase-studio\
 2. `case-schema.js` exposes `window.MedCaseSchema` (`CURRENT_VERSION`, `validate`, `normalize`, `sanitizeHtml`, `deepCopy`).
 3. `case-store.js` exposes `window.MedCaseStore` and is the only module reading published cases and drafts.
 4. `progress-store.js` exposes `window.MedCaseProgress` and is the only module reading learner progress.
-5. `app.js` resolves the active case from `?case=` or the registry default via `MedCaseStore.getCase(id)`, then drives the 5-step engine from case data.
+5. `app.js` resolves the active case from `?case=` or the registry default via `MedCaseStore.getCase(id)`, then drives the 5-step engine from case data. Final review scoring calls `window.MedCaseScoring.computeReview(activeCase, state)` in `scoring.js`.
 6. `library.js` and `builder.js` use the same store adapters, so their views stay consistent with the simulation.
 
 ### Init order in `app.js`
@@ -106,7 +113,7 @@ Saved per case in `medcase-progress-v1`. On load, arrays/objects are revalidated
 
 ### Scoring
 
-`computeReview()` is fully case-driven:
+`computeReview(caseData, state)` is pure and lives in `scoring.js` (exposed as `window.MedCaseScoring.computeReview`), so the simulation and Node tests run the same scoring code:
 
 - Info: `scoring.infoWeights[id]` when present, else `infoPoints.core/pmh/other`; required ids use `core`.
 - Investigations: per-item `points`, plus a missed-high-value penalty from `missedHighValuePenalty` (`default` plus per-id overrides), clamped by `clamps.inv`.
@@ -129,7 +136,7 @@ learningObjectives? (non-empty strings)
 chiefComplaint { quote, meta[] }
 info { <id>: { label, html, hint? } }        // at least one section
 investigations[] { id, name, cat, points, value, result, interpretation, teaching }
-dds[] { id, name, options[{value,label}], correct, requires[] }  // >= 3
+dds[] { id, name, prompt?, options[{value,label}], correct, requires[] }  // >= 2
 provisionalOptions[] { id, name }             // >= 1
 questions?[] { id, prompt, options[], correct, explanation, points? }
 treatments[] { id, name, cat, points, value, teaching }
@@ -141,7 +148,7 @@ scoring {
 disclaimer?, teachingNote?
 ```
 
-Validation checks: version, required fields, unique ids for cases/investigations/dds/treatments/provisional options/questions, duplicate option values, correct values matching an option, `requires` referencing known investigation ids, required info ids matching `info` keys, key DD ids matching `dds`, correct diagnosis present in provisional/dd lists, numeric `minWorkedDd`, clamp pairs, advanced scoring object shapes, and `requiredTreatments` references. Warnings cover missing objectives, external attachment URLs, unusual URLs, and large attachment sets.
+Validation checks: version, required fields, unique ids for cases/investigations/dds/treatments/provisional options/questions, duplicate option values, correct values matching an option, optional `dds[].prompt` strings, `requires` referencing known investigation ids, required info ids matching `info` keys, key DD ids matching `dds`, correct diagnosis present in provisional/dd lists, numeric `minWorkedDd`, clamp pairs, advanced scoring object shapes, and `requiredTreatments` references. Warnings cover missing objectives, `scoring.correctDiagnosis` missing from `dds` (which can give away the answer), external attachment URLs, unusual URLs, and large attachment sets.
 
 `normalize()` fills defaults, arrays, `patientSnapshot`, disclaimer, teaching note, provisional options (including `other`), scoring defaults, and scrubs `info[*].html` with `sanitizeHtml()`. The scrubber removes `script`/`style`/`iframe`/`object`/`embed` elements, `on*` attributes, and `javascript:` URLs; it is intentionally small, not a full sanitizer.
 
@@ -218,6 +225,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - **Install/run:** None. Open the HTML files in Chrome.
 - **Dev server:** None configured. `file://` is the intended environment; a Python static server can be used if desired.
 - **Generator:** `python tools\build-case-bundle.py` from the project root (any Python 3; stdlib only).
+- **Tests:** `node --test` from the project root (Node.js built-in runner; no `package.json`, `node_modules`, or packages).
 - **Environment variables/secrets:** None.
 - **Git:** Repository at `D:\medcase-studio`, remote `origin` = `https://github.com/augustcoding/medcase-studio.git` (private). Push only on explicit instruction.
 - **Deployment:** Copy the whole project (root files + `cases\` + `tools\`). There is no deploy script.
@@ -250,7 +258,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Published cases cannot be edited in the builder; they must be copied to a draft.
 - Dead CSS from the earlier guided version remains in `styles.css`.
 - Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in the sibling `D:\Ds_project` folder, outside this repository.
-- No automated tests, linting, CI, or deployment config.
+- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, and `computeReview()` scoring (`tests/`, run with `node --test`). There is still no linting, CI, or deployment config.
 
 ## 11. Future Backend Considerations
 
@@ -260,7 +268,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Add server-side schema validation and id uniqueness checks mirroring `case-schema.js`.
 - Store attachments as uploaded assets with relative URLs rather than data URLs; the schema already accepts URLs and warns on external ones.
 - Add editorial workflow (review/approve/publish) before cases enter the manifest.
-- Add automated tests around the schema validator, scoring function, and store adapters.
+- Add CI for the existing `node --test` suite around the schema validator, scoring function, and store adapters.
 
 ## 12. Coding Conventions
 
