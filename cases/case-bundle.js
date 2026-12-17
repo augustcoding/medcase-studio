@@ -300,6 +300,33 @@ window.MEDCASE_CASE_BUNDLE = {
       ],
       "dds": [
         {
+          "id": "pe",
+          "name": "Acute pulmonary embolism",
+          "prompt": "What finding or test confirms or rules this out?",
+          "correct": "ctpa-filling-defect",
+          "requires": [
+            "ctpa"
+          ],
+          "options": [
+            {
+              "value": "ctpa-filling-defect",
+              "label": "CTPA shows a filling defect in the right pulmonary artery"
+            },
+            {
+              "value": "ddimer",
+              "label": "D-dimer is elevated"
+            },
+            {
+              "value": "pleuritic",
+              "label": "Pleuritic chest pain after recent knee surgery"
+            },
+            {
+              "value": "hypoxia",
+              "label": "Hypoxemia and tachycardia"
+            }
+          ]
+        },
+        {
           "id": "pneumonia",
           "name": "Community-acquired pneumonia",
           "correct": "no-consolidation",
@@ -796,7 +823,7 @@ window.MEDCASE_CASE_BUNDLE = {
           "pericarditis",
           "anxiety"
         ],
-        "minWorkedDd": 3,
+        "minWorkedDd": 2,
         "normalization": {
           "offset": 75,
           "divisor": 182

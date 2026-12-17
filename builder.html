@@ -117,7 +117,7 @@
 
         <section class="builder-panel" data-panel="differentials" hidden>
           <h2>4 · Differentials</h2>
-          <p>At least three are required. Options are written as <code>value|label</code>, one per line. The correct option is the discriminating finding; <em>requires</em> lists the investigation ids that support it.</p>
+          <p>At least two are required. Options are written as <code>value|label</code>, one per line. The correct option is the discriminating finding; <em>requires</em> lists the investigation ids that support it. A guiding prompt is optional.</p>
           <div id="dd-rows" class="editor-stack"></div>
           <div class="editor-actions"><button class="btn btn-outline btn-sm" id="add-dd" type="button">+ Add differential</button></div>
         </section>
@@ -144,7 +144,7 @@
             <div class="builder-section-body">
               <div class="editor-grid">
                 <div class="field"><label for="score-correct">Correct diagnosis id *</label><input id="score-correct" class="editor-input" placeholder="Must match a provisional option or differential" /></div>
-                <div class="field"><label for="score-min-dd">Minimum worked differentials</label><input id="score-min-dd" class="editor-input" type="number" min="1" value="3" /></div>
+                <div class="field"><label for="score-min-dd">Minimum worked differentials</label><input id="score-min-dd" class="editor-input" type="number" min="1" value="2" /></div>
                 <div class="field"><label for="score-required-info">Required info ids · comma separated</label><input id="score-required-info" class="editor-input" placeholder="hpi,vitals,exam" /></div>
                 <div class="field"><label for="score-key-dds">Key differential ids · comma separated</label><input id="score-key-dds" class="editor-input" placeholder="pneumonia,acs,pneumothorax" /></div>
                 <div class="field full"><label for="score-provisional">Provisional options · <code>id|name</code> per line</label><textarea id="score-provisional" class="editor-input mono" rows="6" placeholder="pe|Acute pulmonary embolism&#10;other|Other / uncertain"></textarea></div>

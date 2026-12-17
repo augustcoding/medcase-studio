@@ -41,7 +41,7 @@
       disclaimer: "Fictional case. Educational use only — not clinical advice.",
       info: {}, investigations: [], dds: [], provisionalOptions: [], questions: [], treatments: [], attachments: [],
       scoring: {
-        correctDiagnosis: "", requiredInfo: [], keyDds: [], minWorkedDd: 3,
+        correctDiagnosis: "", requiredInfo: [], keyDds: [], minWorkedDd: 2,
         normalization: { offset: 75, divisor: 182 },
         clamps: { inv: [-20, 30], dd: [-10, 20], tx: [-30, 30] },
         infoPoints: { core: 3, pmh: 2, other: 1 },
@@ -141,6 +141,7 @@
     var body = '<div class="editor-grid">' +
       fieldInput("dd-id", "Id", data.id, { placeholder: "pneumonia" }) +
       fieldInput("dd-name", "Diagnosis", data.name, { placeholder: "Community-acquired pneumonia" }) +
+      fieldInput("dd-prompt", "Optional guiding question", data.prompt, { full: true, placeholder: "What finding or test best supports or excludes this?" }) +
       fieldInput("dd-correct", "Correct option value", data.correct, { placeholder: "no-consolidation" }) +
       fieldInput("dd-requires", "Supporting investigation ids", (data.requires || []).join(", "), { placeholder: "cxr, ecg" }) +
       fieldInput("dd-options", "Options · value|label per line", options, { full: true, textarea: true, rows: 4, mono: true, placeholder: "no-consolidation|No consolidation on CXR\nfever|She is febrile" }) +
@@ -189,7 +190,7 @@
     else model.investigations.forEach(addInvRow);
 
     $("#dd-rows").innerHTML = "";
-    if (!(model.dds || []).length) { addDdRow(); addDdRow(); addDdRow(); }
+    if (!(model.dds || []).length) { addDdRow(); addDdRow(); }
     else model.dds.forEach(addDdRow);
 
     $("#question-rows").innerHTML = "";
@@ -327,13 +328,16 @@
     });
 
     d.dds = $$("#dd-rows [data-row]").map(function (row, i) {
-      return {
+      var dd = {
         id: trim(row.querySelector(".dd-id").value) || slug(row.querySelector(".dd-name").value, "dd-" + (i + 1)),
         name: trim(row.querySelector(".dd-name").value),
         correct: trim(row.querySelector(".dd-correct").value),
         requires: parseCsv(row.querySelector(".dd-requires").value),
         options: parsePairs(row.querySelector(".dd-options").value)
       };
+      var prompt = trim(row.querySelector(".dd-prompt").value);
+      if (prompt) dd.prompt = prompt;
+      return dd;
     });
 
     d.questions = $$("#question-rows [data-row]").map(function (row, i) {
@@ -370,7 +374,7 @@
       correctDiagnosis: trim(val("#score-correct")),
       requiredInfo: parseCsv(val("#score-required-info")),
       keyDds: parseCsv(val("#score-key-dds")),
-      minWorkedDd: numberOr(val("#score-min-dd"), 3),
+      minWorkedDd: numberOr(val("#score-min-dd"), 2),
       normalization: advanced.normalization || defaults.normalization,
       clamps: advanced.clamps || defaults.clamps,
       infoPoints: advanced.infoPoints || defaults.infoPoints,

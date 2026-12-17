@@ -24,9 +24,21 @@
   var SCORING = activeCase.scoring || {};
   var REQUIRED_INFO = SCORING.requiredInfo || [];
   var KEY_DDS = SCORING.keyDds || [];
-  var MIN_WORKED_DD = typeof SCORING.minWorkedDd === "number" ? SCORING.minWorkedDd : 3;
-  var PROVISIONAL_OPTIONS = activeCase.provisionalOptions || [];
-  var CORRECT_DX = SCORING.correctDiagnosis || (PROVISIONAL_OPTIONS[0] && PROVISIONAL_OPTIONS[0].id) || "other";
+  var MIN_WORKED_DD = typeof SCORING.minWorkedDd === "number" ? SCORING.minWorkedDd : 2;
+  var AUTHORED_PROVISIONAL = activeCase.provisionalOptions || [];
+  var CORRECT_DX = SCORING.correctDiagnosis || (AUTHORED_PROVISIONAL[0] && AUTHORED_PROVISIONAL[0].id) || "other";
+  var PROVISIONAL_OPTIONS = (function () {
+    var list = AUTHORED_PROVISIONAL.slice();
+    function ensure(id, name) {
+      if (!id) return;
+      var exists = list.some(function (o) { return o.id === id; });
+      if (!exists) list.push({ id: id, name: name || id });
+    }
+    DDS.forEach(function (d) { ensure(d.id, d.name); });
+    ensure(CORRECT_DX, CORRECT_DX);
+    ensure("other", "Other / uncertain");
+    return list;
+  })();
 
   var invById = {}, txById = {}, ddById = {};
   INVESTIGATIONS.forEach(function (t) { invById[t.id] = t; });
@@ -376,7 +388,7 @@
           var missing = d.requires.filter(function (r) { return state.ordered.indexOf(r) === -1; });
           status = missing.length
             ? '<span class="dd-status is-warn">Right idea, but no supporting data for: ' + missing.map(function (r) { return esc(invById[r].name); }).join(", ") + "</span>"
-            : '<span class="dd-status is-good">&#10003; Excluded with supporting data</span>';
+            : '<span class="dd-status is-good">&#10003; Supported by ordered data</span>';
         } else {
           status = '<span class="dd-status is-bad">Not convincing - reconsider</span>';
         }
@@ -393,7 +405,7 @@
         '<div class="walk-card"><div class="walk-head"><div><span class="walk-step">WORKING THROUGH ' + (state.walkIndex + 1) + " OF " + state.ddSelected.length + '</span><h4>' + esc(d.name) + "</h4></div>" +
         '<button class="btn btn-outline btn-sm" type="button" data-walk-provisional="' + id + '">' + (state.finalDx === id ? "&#9733; Provisional" : "&#9734; Set as provisional") + "</button></div>" +
         '<div class="walk-dots">' + dots + "</div>" +
-        '<p class="walk-question">What finding or test best rules this out?</p>' +
+        '<p class="walk-question">' + esc(d.prompt || "What finding or test best supports or excludes this?") + '</p>' +
         '<div class="walk-options">' + options + "</div>" +
         (status ? '<div class="walk-status">' + status + "</div>" : "") +
         '<div class="walk-nav"><button class="btn btn-outline btn-sm" type="button" data-walk-prev' + (state.walkIndex === 0 ? " disabled" : "") + ">&larr; Previous</button>" +
@@ -608,7 +620,10 @@
     var ddScore = 0;
     state.ddSelected.forEach(function (id) {
       var d = ddById[id];
-      if (KEY_DDS.indexOf(id) === -1) {
+      if (id === CORRECT_DX) {
+        ddScore += 2;
+        good.push("Considered the correct diagnosis in the differential: " + d.name + ".");
+      } else if (KEY_DDS.indexOf(id) === -1) {
         ddScore -= 2;
         wrong.push(d.name + " was a low-yield differential in this presentation.");
       } else {
@@ -620,17 +635,30 @@
         var missingTests = d.requires.filter(function (r) { return state.ordered.indexOf(r) === -1; });
         if (missingTests.length) {
           ddScore += 1;
-          wrong.push("You excluded " + d.name + " without the supporting test: " + missingTests.map(function (r) { return (invById[r] || {}).name || r; }).join(", ") + ".");
+          var missingNames = missingTests.map(function (r) { return (invById[r] || {}).name || r; }).join(", ");
+          if (id === CORRECT_DX) {
+            wrong.push("You evaluated " + d.name + " without the supporting test: " + missingNames + ".");
+          } else {
+            wrong.push("You excluded " + d.name + " without the supporting test: " + missingNames + ".");
+          }
         } else {
           ddScore += 3;
-          good.push("Correctly excluded " + d.name + " using a discriminating finding.");
+          if (id === CORRECT_DX) {
+            good.push("Correctly confirmed " + d.name + " using a discriminating finding.");
+          } else {
+            good.push("Correctly excluded " + d.name + " using a discriminating finding.");
+          }
         }
       } else if (answer) {
         ddScore -= 1;
-        wrong.push("The reason used to exclude " + d.name + " was not discriminating.");
+        if (id === CORRECT_DX) {
+          wrong.push("The reason used to evaluate " + d.name + " was not discriminating.");
+        } else {
+          wrong.push("The reason used to exclude " + d.name + " was not discriminating.");
+        }
       }
     });
-    KEY_DDS.filter(function (id) { return state.ddSelected.indexOf(id) === -1; }).forEach(function (id) {
+    KEY_DDS.filter(function (id) { return id !== CORRECT_DX && state.ddSelected.indexOf(id) === -1; }).forEach(function (id) {
       ddScore -= 1;
       missed.push("Important mimic not considered: " + ((ddById[id] || {}).name || id) + ".");
     });

@@ -121,7 +121,7 @@
 
     var ddIds = {};
     var dds = caseData.dds;
-    requireField(errors, Array.isArray(dds) && dds.length >= 3, "At least 3 differentials are required (the simulation gate needs 3).");
+    requireField(errors, Array.isArray(dds) && dds.length >= 2, "At least 2 differentials are required (the simulation gate needs 2).");
     if (Array.isArray(dds)) {
       checkUnique(errors, dds, "Differential");
       dds.forEach(function (d, i) {
@@ -129,6 +129,7 @@
         var where = "dds #" + (i + 1);
         requireField(errors, isString(d.id), where + " needs an id.");
         requireField(errors, isString(d.name), where + " needs a name.");
+        requireField(errors, d.prompt === undefined || isString(d.prompt), where + ".prompt must be a non-empty string when provided.");
         requireField(errors, Array.isArray(d.options) && d.options.length >= 2, where + " needs at least 2 exclusion options.");
         var values = {};
         (d.options || []).forEach(function (o, j) {
@@ -206,6 +207,9 @@
       requireField(errors, isString(scoring.correctDiagnosis), "scoring.correctDiagnosis is required.");
       requireField(errors, !!provisionalIds[scoring.correctDiagnosis] || !!ddIds[scoring.correctDiagnosis],
         "scoring.correctDiagnosis must appear in provisionalOptions or dds.");
+      if (isString(scoring.correctDiagnosis) && Array.isArray(dds) && !ddIds[scoring.correctDiagnosis]) {
+        warnings.push("scoring.correctDiagnosis \"" + scoring.correctDiagnosis + "\" is not listed in dds. It will only appear in provisionalOptions, which can give away the answer.");
+      }
       requireField(errors, Array.isArray(scoring.requiredInfo), "scoring.requiredInfo must be an array.");
       (scoring.requiredInfo || []).forEach(function (id) {
         requireField(errors, isObject(info) && !!info[id], "scoring.requiredInfo references unknown info section: " + id + ".");
@@ -302,7 +306,7 @@
     c.scoring.correctDiagnosis = correct;
     c.scoring.requiredInfo = c.scoring.requiredInfo || Object.keys(c.info);
     c.scoring.keyDds = c.scoring.keyDds || c.dds.map(function (d) { return d.id; });
-    c.scoring.minWorkedDd = typeof c.scoring.minWorkedDd === "number" ? c.scoring.minWorkedDd : Math.min(3, c.dds.length);
+    c.scoring.minWorkedDd = typeof c.scoring.minWorkedDd === "number" ? c.scoring.minWorkedDd : Math.min(2, c.dds.length);
     c.scoring.normalization = c.scoring.normalization || { offset: 75, divisor: 182 };
     c.scoring.clamps = c.scoring.clamps || { inv: [-20, 30], dd: [-10, 20], tx: [-30, 30] };
     c.scoring.infoPoints = c.scoring.infoPoints || { core: 3, pmh: 2, other: 1 };
