@@ -107,6 +107,15 @@
           <div id="results-list" class="results-list">
             <div class="empty-state"><span aria-hidden="true">◌</span><p>No investigations ordered yet. Search above and choose your tests.</p></div>
           </div>
+
+          <details class="case-attachments" id="case-attachments" hidden>
+            <summary>
+              <span>Case attachments</span>
+              <span class="hint-chip" id="attachment-count">0 files</span>
+            </summary>
+            <div class="case-attachment-grid" id="case-attachment-list"></div>
+          </details>
+
           <div class="feedback" id="inv-feedback" role="status" aria-live="polite">
             <span class="feedback-icon" aria-hidden="true">◎</span>
             <span>Order at least one investigation to continue.</span>
@@ -148,7 +157,6 @@
             <p class="field-hint" id="dx-hint">Work through at least three bucket diagnoses, then choose a provisional diagnosis to continue.</p>
             <label class="note-label" for="dx-reasoning">Optional &mdash; one-line reasoning (saved in your review)</label>
             <textarea id="dx-reasoning" rows="2" placeholder="e.g. The key finding that supports your provisional diagnosis is ..."></textarea>
-          </div>
           </div>
 
           <div class="questions-panel" id="questions-panel" hidden>

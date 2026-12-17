@@ -513,6 +513,35 @@ body.present-mode .step-heading h2 { font-size: 40px; }
 .result-interp { margin: 0; font-size: 12px; color: var(--muted); }
 .result-interp strong { color: var(--accent-2); }
 
+/* Case attachments (simulation, Step 2) */
+.case-attachments { margin-top: 18px; padding: 4px 16px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.case-attachments summary {
+  display: flex; align-items: center; gap: 10px; padding: 13px 0; cursor: pointer;
+  font-size: 13px; font-weight: 700; letter-spacing: -.01em; color: var(--text); list-style: none;
+}
+.case-attachments summary::-webkit-details-marker { display: none; }
+.case-attachments summary::before { content: "▸"; color: var(--accent); font-size: 11px; transition: transform .15s ease; }
+.case-attachments[open] summary::before { transform: rotate(90deg); }
+.case-attachments summary .hint-chip { margin-left: auto; }
+.case-attachment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.case-attachment {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); text-decoration: none; font-size: 12.5px; transition: border-color .15s ease, background .15s ease;
+}
+.case-attachment.is-link:hover { border-color: var(--accent); background: var(--surface-3); }
+.case-attachment.is-image { display: block; padding: 8px; }
+.case-attachment.is-image img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); }
+.case-attachment.is-image figcaption { padding: 8px 4px 2px; font-size: 11.5px; color: var(--muted); }
+.case-attachment.is-image figcaption strong { display: block; font-size: 12.5px; color: var(--text); }
+.case-attachment.is-unavailable { border-style: dashed; border-color: rgba(251,191,36,.35); }
+.case-attachment.is-unavailable .case-attachment-icon { background: rgba(251,191,36,.12); color: var(--warn); }
+.case-attachment-icon { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; background: rgba(45,212,191,.12); color: var(--accent); font-size: 12px; }
+.case-attachment-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.case-attachment-text strong { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.case-attachment-caption { font-size: 11px; color: var(--muted-2); }
+.case-attachment-note { font-size: 11px; color: var(--warn); }
+
 .chip.is-selected { border-color: var(--accent); background: rgba(45,212,191,.10); color: var(--text); }
 .chip.is-selected .chip-check { opacity: 1; }
 .dd-worklist { display: grid; gap: 10px; }

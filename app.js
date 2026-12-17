@@ -20,6 +20,7 @@
   var DDS = activeCase.dds || [];
   var TREATMENTS = activeCase.treatments || [];
   var QUESTIONS = activeCase.questions || [];
+  var ATTACHMENTS = activeCase.attachments || [];
   var SCORING = activeCase.scoring || {};
   var REQUIRED_INFO = SCORING.requiredInfo || [];
   var KEY_DDS = SCORING.keyDds || [];
@@ -296,6 +297,47 @@
     refresh();
   });
 
+  /* ---------- Case attachments (rendered only when the case has any) ---------- */
+  function safeAttachmentUrl(url) {
+    var u = String(url == null ? "" : url).trim();
+    if (/^(https?:\/\/|\.{0,2}\/|\/)/i.test(u)) return u;
+    if (/^data:(image\/|application\/pdf|text\/)/i.test(u)) return u;
+    return "";
+  }
+
+  function isImageAttachment(a) {
+    var url = String(a.url || "");
+    if (/^image\//i.test(String(a.type || ""))) return true;
+    if (/^data:image\//i.test(url)) return true;
+    return /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(url);
+  }
+
+  function renderAttachments() {
+    var panel = $("#case-attachments");
+    if (!ATTACHMENTS.length) { panel.hidden = true; return; }
+    panel.hidden = false;
+    $("#attachment-count").textContent = ATTACHMENTS.length + (ATTACHMENTS.length === 1 ? " file" : " files");
+    $("#case-attachment-list").innerHTML = ATTACHMENTS.map(function (a) {
+      var name = esc(a.name || "Attachment");
+      var caption = a.caption ? '<span class="case-attachment-caption">' + esc(a.caption) + "</span>" : "";
+      var url = safeAttachmentUrl(a.url);
+      if (!url) {
+        return '<div class="case-attachment is-unavailable"><span class="case-attachment-icon" aria-hidden="true">!</span>' +
+          '<span class="case-attachment-text"><strong>' + name + "</strong>" + caption +
+          '<span class="case-attachment-note">Unavailable link — ask the case author to check it.</span></span></div>';
+      }
+      if (isImageAttachment(a)) {
+        return '<figure class="case-attachment is-image"><img src="' + esc(url) + '" alt="' + esc(a.caption || a.name || "Case attachment") + '" loading="lazy" />' +
+          "<figcaption><strong>" + name + "</strong>" + caption + "</figcaption></figure>";
+      }
+      var isData = /^data:/i.test(url);
+      return '<a class="case-attachment is-link" href="' + esc(url) + '"' +
+        (isData ? ' download="' + esc(a.name || "attachment") + '"' : ' target="_blank" rel="noopener"') +
+        '><span class="case-attachment-icon" aria-hidden="true">&#8599;</span>' +
+        '<span class="case-attachment-text"><strong>' + name + "</strong>" + caption + "</span></a>";
+    }).join("");
+  }
+
   /* ---------- Step 3: differential bucket, guided work-through, provisional diagnosis ---------- */
   function setProvisional(id) {
     state.finalDx = id || null;
@@ -360,8 +402,8 @@
 
     $("#provisional-options").innerHTML = PROVISIONAL_OPTIONS.map(function (o) {
       var chosen = state.finalDx === o.id;
-      var inBucket = o.id === CORRECT_DX || state.ddSelected.indexOf(o.id) !== -1;
-      return '<button class="provisional-option' + (chosen ? " is-chosen" : "") + '" type="button" data-provisional="' + o.id + '" aria-pressed="' + chosen + '"><span class="provisional-star">' + (chosen ? "&#9733;" : "&#9734;") + '</span><span class="provisional-name">' + esc(o.name) + '</span><span class="provisional-tag">' + (o.id === CORRECT_DX ? "answer available" : inBucket ? "in your bucket" : "not in bucket") + "</span></button>";
+      var inBucket = state.ddSelected.indexOf(o.id) !== -1;
+      return '<button class="provisional-option' + (chosen ? " is-chosen" : "") + '" type="button" data-provisional="' + o.id + '" aria-pressed="' + chosen + '"><span class="provisional-star">' + (chosen ? "&#9733;" : "&#9734;") + '</span><span class="provisional-name">' + esc(o.name) + '</span><span class="provisional-tag">' + (inBucket ? "in your bucket" : "not in bucket") + "</span></button>";
     }).join("");
     $("#provisional-status").textContent = state.finalDx ? "Provisional: " + diagnosisName(state.finalDx) : "Not chosen yet";
     var ready = done >= MIN_WORKED_DD;
@@ -729,6 +771,7 @@
   buildFilters("#tx-filters", TREATMENTS);
   renderInfo();
   renderInvestigations();
+  renderAttachments();
   renderDD();
   renderQuestions();
   renderTreatments();
