@@ -10,21 +10,49 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function loadScript(filename, window) {
+function loadScript(filename, globals) {
   var source = fs.readFileSync(path.join(ROOT, filename), "utf8");
-  new Function("window", source)(window);
+  var names = Object.keys(globals || {});
+  var values = names.map(function (name) { return globals[name]; });
+  Function.apply(null, names.concat([source])).apply(null, values);
 }
 
 function loadSchema() {
   var window = { location: { protocol: "file:" } };
-  loadScript("case-schema.js", window);
+  loadScript("case-schema.js", { window: window });
   return window.MedCaseSchema;
 }
 
 function loadScoring() {
   var window = {};
-  loadScript("scoring.js", window);
+  loadScript("scoring.js", { window: window });
   return window.MedCaseScoring;
+}
+
+function createStorage(initial) {
+  var data = {};
+  Object.keys(initial || {}).forEach(function (key) { data[key] = String(initial[key]); });
+  return {
+    getItem: function (key) {
+      return Object.prototype.hasOwnProperty.call(data, key) ? data[key] : null;
+    },
+    setItem: function (key, value) { data[key] = String(value); },
+    removeItem: function (key) { delete data[key]; },
+    clear: function () { data = {}; }
+  };
+}
+
+function loadProgressStore(options) {
+  options = options || {};
+  var storage = options.storage || createStorage(options.initial);
+  var defaultId = options.defaultId === undefined ? "pe-post-op-dyspnea" : options.defaultId;
+  var window = {
+    MedCaseStore: {
+      getDefaultId: function () { return defaultId; }
+    }
+  };
+  loadScript("progress-store.js", { window: window, localStorage: storage });
+  return { progress: window.MedCaseProgress, storage: storage, window: window };
 }
 
 function readPublishedCase() {
@@ -135,6 +163,8 @@ module.exports = {
   clone: clone,
   loadSchema: loadSchema,
   loadScoring: loadScoring,
+  createStorage: createStorage,
+  loadProgressStore: loadProgressStore,
   readPublishedCase: readPublishedCase,
   minimalValidCase: minimalValidCase,
   baseState: baseState

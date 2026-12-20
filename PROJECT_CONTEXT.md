@@ -54,7 +54,8 @@ D:\medcase-studio\
 │   ├── helpers.js           # Node test helpers (load classic scripts, fixtures)
 │   ├── schema.test.js       # Validator, normalizer, sanitizeHtml tests
 │   ├── case.test.js         # Published case validation test
-│   └── scoring.test.js      # computeReview scoring tests
+│   ├── scoring.test.js      # computeReview scoring tests
+│   └── progress-store.test.js  # Learner progress storage tests
 ├── cases\
 │   ├── manifest.json        # Published case registry
 │   ├── case-bundle.js       # GENERATED offline bundle (do not edit by hand)
@@ -258,7 +259,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Published cases cannot be edited in the builder; they must be copied to a draft.
 - Dead CSS from the earlier guided version remains in `styles.css`.
 - Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in the sibling `D:\Ds_project` folder, outside this repository.
-- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, and `computeReview()` scoring (`tests/`, run with `node --test`). There is still no linting, CI, or deployment config.
+- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linting, CI, or deployment config.
 
 ## 11. Future Backend Considerations
 

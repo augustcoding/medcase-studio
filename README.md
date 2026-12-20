@@ -99,7 +99,7 @@ The zero-dependency test suite uses Node.js built-ins only (`node:test` and `nod
 node --test
 ```
 
-It lives in `tests/` and covers `case-schema.js`, `cases/pe-post-op-dyspnea.json`, and pure scoring in `scoring.js`. The browser app still loads `scoring.js` as a classic script, so `file://` use is unchanged.
+It lives in `tests/` and covers `case-schema.js`, `cases/pe-post-op-dyspnea.json`, pure scoring in `scoring.js`, and learner progress persistence in `progress-store.js`. The browser app still loads `scoring.js` as a classic script, so `file://` use is unchanged.
 
 ## Storage
 
