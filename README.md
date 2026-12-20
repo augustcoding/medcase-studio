@@ -12,6 +12,15 @@ Open any page directly in Google Chrome:
 
 Everything works offline from `file://`.
 
+## Live site
+
+Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/> (library: `/library.html`, builder: `/builder.html`).
+
+- The repository is public, so anyone with the link can open the app.
+- Every push to `main` republishes the site automatically.
+- `.nojekyll` tells GitHub Pages to serve the files as-is; there is no build step.
+- Drafts and learner progress remain local to each browser. They do not sync between devices.
+
 ## The simulation
 
 Nothing is revealed by default. The learner makes the decisions:

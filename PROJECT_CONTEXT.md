@@ -6,7 +6,7 @@
 
 - **Project name:** MedCase Studio.
 - **Purpose:** Offline, decision-driven medical education simulations. The learner must request clinical information, order investigations, work through a differential, choose a provisional diagnosis, and build a treatment plan before receiving a scored debrief.
-- **Current stage:** Multi-case platform MVP. One published case (the original PE case) plus unlimited browser-local drafts. No backend, build step, accounts, or deployment configuration.
+- **Current stage:** Multi-case platform MVP. One published case (the original PE case) plus unlimited browser-local drafts. No backend, build step, or accounts; static hosting via GitHub Pages from `main`.
 - **Key upgrade:** Case content is separated from application logic. Cases are versioned JSON documents (`schemaVersion: "1.0.0"`), registered in `cases/manifest.json`, and bundled into `cases/case-bundle.js` for offline `file://` loading. The simulation engine, visual identity, and original clinical content were preserved.
 
 ### Main objectives
@@ -68,6 +68,7 @@ D:\medcase-studio\
 ├── PROJECT_CONTEXT.md
 ├── AGENTS.md                # Agent instructions (issue tracker, triage, domain docs)
 ├── skills-lock.json         # Pinned agent skill versions
+├── .nojekyll                # Tells GitHub Pages to serve files as-is
 ├── .gitignore
 ├── .agents\
 │   └── skills\              # Agent skill definitions
@@ -259,7 +260,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Published cases cannot be edited in the builder; they must be copied to a draft.
 - Dead CSS from the earlier guided version remains in `styles.css`.
 - Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in the sibling `D:\Ds_project` folder, outside this repository.
-- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linting, CI, or deployment config.
+- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linting or CI; deployment is static GitHub Pages hosting from `main` with no build step.
 
 ## 11. Future Backend Considerations
 
