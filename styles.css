@@ -50,7 +50,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 /* ===== Top bar ===== */
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; padding: 20px 0;
+  gap: 16px; padding: 20px 0; flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
 }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -166,7 +166,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 .eyebrow { display: block; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
 .step-heading h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; line-height: 1.15; }
 .step-heading p { margin: 0; color: var(--muted); max-width: 760px; }
-.section-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 12px; }
+.section-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 12px; }
 .section-label-row h3 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
 .hint-chip { font-size: 11px; color: var(--muted-2); border: 1px dashed var(--border-strong); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 
@@ -402,10 +402,10 @@ body.present-mode .step-heading h2 { font-size: 40px; }
   .hero-card { max-width: 520px; }
 }
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; }
-  .step-list { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; }
-  .step-item { flex: none; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; min-width: 0; }
+  .step-list { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; min-width: 0; }
+  .step-item { flex: none; width: auto; }
   .step-link { width: auto; padding: 8px 12px; }
   .step-label { white-space: nowrap; font-size: 12px; }
   .sidebar-tip { display: none; }
@@ -414,6 +414,8 @@ body.present-mode .step-heading h2 { font-size: 40px; }
 @media (max-width: 640px) {
   .app-shell { padding: 0 16px 32px; }
   .topbar { flex-wrap: wrap; }
+  .topbar-actions { width: 100%; flex-wrap: wrap; }
+  .topbar-actions .btn { flex: 1 1 calc(50% - 4px); }
   .brand-tag { display: none; }
   .hero { padding: 30px 0 26px; }
   .two-col, .diagnosis-grid, .takeaway-grid { grid-template-columns: 1fr; }
@@ -601,7 +603,7 @@ body.present-mode .step-heading h2 { font-size: 40px; }
 .review-bad h3 { color: var(--danger); }
 .review-missed h3 { color: var(--warn); }
 .review-details { display: grid; gap: 14px; }
-.review-details .info-card { padding: 18px; }
+.review-details .info-card { padding: 18px; overflow-x: auto; }
 .review-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .review-table th { text-align: left; color: var(--muted-2); font-size: 10px; text-transform: uppercase; letter-spacing: .07em; padding: 6px 8px 8px 0; border-bottom: 1px solid var(--border-strong); }
 .review-table td { padding: 9px 8px 9px 0; border-bottom: 1px dashed var(--border); color: var(--muted); vertical-align: top; }
