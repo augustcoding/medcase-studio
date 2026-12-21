@@ -218,7 +218,8 @@ A future backend can replace the internals of these two adapters while leaving `
 2. Save as `cases/<id>.json`.
 3. Add an entry to `cases/manifest.json`.
 4. Run `python tools\build-case-bundle.py`.
-5. Reload pages. `case-bundle.js` is generated and must not be hand-edited.
+5. Bump the `cases/case-bundle.js?v=<number>` query in `index.html`, `simulation.html`, and `builder.html` so browsers do not keep using a cached bundle. GitHub Pages sends `max-age=600` for static files; query-versioning the bundle plus the main CSS/JS files avoids stale content after a case change.
+6. Reload pages. `case-bundle.js` is generated and must not be hand-edited.
 
 `build-case-bundle.py` validates manifest version, non-empty case list, duplicate manifest ids, missing files, case id mismatch, and case schema version.
 

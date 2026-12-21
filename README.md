@@ -110,7 +110,8 @@ All case ids must be unique across published cases and local drafts. IDs may con
    ```
 
 5. Reload the pages. `cases/case-bundle.js` is generated — do not edit it by hand.
-6. Run `node tools/sync-public-docs.mjs` to update the published `docs/` folder, then `node --test`, commit, and push to `main`; GitHub Pages redeploys from `docs/`.
+6. Bump the `cases/case-bundle.js?v=<number>` query in `index.html`, `simulation.html`, and `builder.html` whenever cases change, so cached browsers fetch the new bundle.
+7. Run `node tools/sync-public-docs.mjs` to update the published `docs/` folder, then `node --test`, commit, and push to `main`; GitHub Pages redeploys from `docs/`.
 
 The generator checks the manifest schema version, missing files, duplicate ids, and id/schema mismatches. `tools/migrate-existing-case.py` documents how the original hardcoded PE case was extracted into schema v1 (`cases/_extracted.json` is the source extract).
 
