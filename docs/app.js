@@ -370,17 +370,6 @@
       var id = state.ddSelected[state.walkIndex];
       var d = ddById[id];
       var answer = state.ddAnswers[id] || "";
-      var status = "";
-      if (answer) {
-        if (answer === d.correct) {
-          var missing = d.requires.filter(function (r) { return state.ordered.indexOf(r) === -1; });
-          status = missing.length
-            ? '<span class="dd-status is-warn">Right idea, but no supporting data for: ' + missing.map(function (r) { return esc(invById[r].name); }).join(", ") + "</span>"
-            : '<span class="dd-status is-good">&#10003; Supported by ordered data</span>';
-        } else {
-          status = '<span class="dd-status is-bad">Not convincing - reconsider</span>';
-        }
-      }
       var dots = state.ddSelected.map(function (sid, i) {
         var cls = "walk-dot" + (i === state.walkIndex ? " is-active" : "") + (state.ddAnswers[sid] ? " is-done" : "");
         return '<span class="' + cls + '" title="' + esc(ddById[sid].name) + '"></span>';
@@ -395,7 +384,6 @@
         '<div class="walk-dots">' + dots + "</div>" +
         '<p class="walk-question">' + esc(d.prompt || "What finding or test best supports or excludes this?") + '</p>' +
         '<div class="walk-options">' + options + "</div>" +
-        (status ? '<div class="walk-status">' + status + "</div>" : "") +
         '<div class="walk-nav"><button class="btn btn-outline btn-sm" type="button" data-walk-prev' + (state.walkIndex === 0 ? " disabled" : "") + ">&larr; Previous</button>" +
         '<button class="btn btn-outline btn-sm" type="button" data-walk-next' + (state.walkIndex === state.ddSelected.length - 1 ? " disabled" : "") + ">Next &rarr;</button></div></div>";
     }
@@ -425,16 +413,8 @@
         var picked = o.value === chosen;
         return '<button class="walk-option' + (picked ? " is-picked" : "") + '" type="button" data-question="' + q.id + '" data-option="' + esc(o.value) + '" aria-pressed="' + picked + '"><span class="walk-option-mark">' + (picked ? "✓" : "○") + "</span>" + esc(o.label) + "</button>";
       }).join("");
-      var feedback = "";
-      if (chosen) {
-        var correct = chosen === q.correct;
-        feedback = '<div class="walk-status">' + (correct
-          ? '<span class="dd-status is-good">✓ Correct</span>'
-          : '<span class="dd-status is-bad">Not the best answer</span>') +
-          '<p class="question-explanation">' + esc(q.explanation || "") + "</p></div>";
-      }
       return '<article class="question-card"><h4>' + (i + 1) + " · " + esc(q.prompt) + "</h4>" +
-        '<div class="walk-options">' + options + "</div>" + feedback + "</article>";
+        '<div class="walk-options">' + options + "</div></article>";
     }).join("");
   }
 
@@ -611,6 +591,13 @@
 
     var custom = state.customActions.length ? "<ul>" + state.customActions.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : '<p class="muted">None added.</p>';
 
+    var checkpointRows = QUESTIONS.map(function (q) {
+      var chosen = state.questionAnswers[q.id];
+      var chosenOption = (q.options || []).filter(function (o) { return o.value === chosen; })[0];
+      var correct = !!chosen && chosen === q.correct;
+      return "<tr><td>" + esc(q.prompt) + "</td><td>" + esc(chosenOption ? chosenOption.label : "Unanswered") + "</td><td class=\"" + (correct ? "ok" : "bad") + "\">" + (chosen ? (correct ? "Correct ✓" : "Incorrect ✗") : "Unanswered") + "</td><td>" + esc(q.explanation || "") + "</td></tr>";
+    }).join("");
+
     $("#review-content").innerHTML =
       '<div class="score-card"><div class="score-main"><div class="score-number"><strong>' + r.score + '</strong><span>/ 100</span></div><div><span class="score-grade">' + esc(r.grade) + '</span><p>' + esc(r.summary) + "</p></div></div>" +
       '<div class="score-bar"><div class="score-fill" style="width:' + r.score + '%"></div></div>' +
@@ -627,6 +614,7 @@
       (state.reasoning.trim() ? "<blockquote>" + esc(state.reasoning) + "</blockquote>" : '<p class="muted">No written reasoning supplied.</p>') + "</article>" +
       '<article class="info-card"><h3>5 · Treatment plan</h3><table class="review-table"><thead><tr><th>Intervention</th><th>Category</th><th>Value</th><th>Why</th></tr></thead><tbody>' + txRows + "</tbody></table>" +
       '<h4 class="subhead">Additional actions you added</h4>' + custom + "</article>" +
+      (QUESTIONS.length ? '<article class="info-card"><h3>6 · Decision checkpoints</h3><table class="review-table"><thead><tr><th>Question</th><th>Your answer</th><th>Result</th><th>Explanation</th></tr></thead><tbody>' + checkpointRows + "</tbody></table></article>" : "") +
       "</div>" +
       '<div class="callout callout-info"><strong>Teaching note</strong><p>' +
       esc(activeCase.teachingNote || "Review the decision points above and replay the case to try a different route.") +

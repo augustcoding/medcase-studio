@@ -35,7 +35,7 @@ Nothing is revealed by default. The learner makes the decisions:
 
 1. **Chief complaint** — only the presenting complaint is visible. Request HPI, vitals, physical exam, past history, and medications as you choose. Core sections affect your score, but **Continue is always available** — you can move on without requesting everything.
 2. **Investigations** — search a case-specific catalogue, filter by category, and order only what you choose. Results appear only after ordering.
-3. **Differential & provisional diagnosis** — build a bucket, work through at least `scoring.minWorkedDd` possibilities with a discriminating finding, then choose a provisional diagnosis from a picker. The provisional choice is starred inside the bucket too. Optional authored decision checkpoints can be added to this step.
+3. **Differential & provisional diagnosis** — build a bucket, work through at least `scoring.minWorkedDd` possibilities with a discriminating finding, then choose a provisional diagnosis from a picker. The provisional choice is starred inside the bucket too. Choosing options in the differential or any authored decision checkpoints highlights them without immediate right/wrong feedback; the evaluation appears in the Review step. Optional authored decision checkpoints can be added to this step.
 4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions.
 5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, and a case-specific teaching note.
 

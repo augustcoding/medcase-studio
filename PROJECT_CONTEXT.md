@@ -184,8 +184,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - Dynamic hero, pills, objectives, snapshot, complaint, and request grid.
 - Request-driven reveal with HTML scrubbing at render time.
 - Searchable/filterable investigation and treatment catalogues.
-- Differential bucket, one-at-a-time walkthrough, provisional picker with starred bucket chip.
-- Optional decision-checkpoint questions with explanations.
+- Differential bucket, one-at-a-time walkthrough and decision checkpoints with silent option selection (no immediate right/wrong feedback; evaluation and explanations appear in Review), provisional picker with starred bucket chip.
 - Steps are strictly sequential through **Previous** / **Continue** buttons; the old clickable step-list/sidebar step navigation was removed so learners cannot jump ahead. The progress block shows current step and percentage (step 1 = 20%, review = 100%).
 - Per-case progress, print, reset/replay, toast.
 - Header has exactly two actions: **Reset case** (confirm, clear this case's answers, restart at step 1) and **Exit case** (link back to `index.html`, the case library; progress is saved automatically). There is no present mode.
