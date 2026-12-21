@@ -361,9 +361,17 @@
   }
 
   function renderDD() {
-    var bucketProvisional = state.finalDx
-      ? '<button class="chip bucket-provisional is-provisional" type="button" data-bucket-provisional><span class="chip-check">&#9733;</span>' + esc(diagnosisName(state.finalDx)) + '<span class="chip-provisional">provisional</span></button>'
-      : '<button class="chip bucket-provisional" type="button" data-bucket-provisional><span class="chip-check">&#9734;</span>No provisional diagnosis yet<span class="chip-provisional">tap to choose</span></button>';
+    // The provisional diagnosis lives in the bucket as a differential chip when possible.
+    if (state.finalDx && ddById[state.finalDx] && state.ddSelected.indexOf(state.finalDx) === -1) {
+      state.ddSelected.push(state.finalDx);
+    }
+    var provisionalInDds = !!(state.finalDx && ddById[state.finalDx]);
+    var bucketProvisional = "";
+    if (state.finalDx && !provisionalInDds) {
+      bucketProvisional = '<button class="chip bucket-provisional is-provisional" type="button" data-bucket-provisional><span class="chip-check">&#9733;</span>' + esc(diagnosisName(state.finalDx)) + '<span class="chip-provisional">provisional</span></button>';
+    } else if (!state.finalDx) {
+      bucketProvisional = '<button class="chip bucket-provisional" type="button" data-bucket-provisional><span class="chip-check">&#9734;</span>No provisional diagnosis yet<span class="chip-provisional">tap to choose</span></button>';
+    }
     $("#dd-list").innerHTML = bucketProvisional + DDS.map(function (d) {
       var on = state.ddSelected.indexOf(d.id) !== -1;
       var provisional = state.finalDx === d.id;
