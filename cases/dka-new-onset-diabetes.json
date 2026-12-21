@@ -231,8 +231,8 @@
     {
       "id": "dka",
       "name": "Diabetic ketoacidosis",
-      "prompt": "Which combination confirms diabetic ketoacidosis?",
-      "correct": "triad",
+      "prompt": "What argues against diabetic ketoacidosis?",
+      "correct": "no-against",
       "requires": [
         "bmp",
         "vbg",
@@ -240,27 +240,54 @@
       ],
       "options": [
         {
-          "value": "triad",
-          "label": "Hyperglycemia, high anion-gap metabolic acidosis, and β-hydroxybutyrate 4.8 mmol/L"
+          "value": "no-against",
+          "label": "Nothing — the marked hyperglycemia, acidosis, and ketonemia all support DKA"
         },
         {
           "value": "glucose",
           "label": "Plasma glucose is 28.4 mmol/L"
         },
         {
-          "value": "urine",
-          "label": "Urine dipstick is positive for ketones"
+          "value": "acidosis",
+          "label": "Venous pH is 7.16 with bicarbonate 9 mmol/L"
         },
         {
-          "value": "vomiting",
-          "label": "Three days of vomiting and weight loss"
+          "value": "ketones",
+          "label": "β-hydroxybutyrate is 4.8 mmol/L"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for diabetic ketoacidosis?",
+        "options": [
+          {
+            "value": "triad",
+            "label": "Hyperglycemia, high anion-gap metabolic acidosis, and β-hydroxybutyrate 4.8 mmol/L"
+          },
+          {
+            "value": "glucose",
+            "label": "Plasma glucose is 28.4 mmol/L"
+          },
+          {
+            "value": "urine",
+            "label": "Urine dipstick is positive for ketones"
+          },
+          {
+            "value": "vomiting",
+            "label": "Three days of vomiting and weight loss"
+          }
+        ],
+        "correct": "triad",
+        "requires": [
+          "bmp",
+          "vbg",
+          "bhb"
+        ]
+      }
     },
     {
       "id": "gastro",
       "name": "Gastroenteritis with dehydration",
-      "prompt": "What best argues against simple gastroenteritis?",
+      "prompt": "What argues against gastroenteritis with dehydration?",
       "correct": "ketoacidosis",
       "requires": [
         "bmp",
@@ -283,7 +310,30 @@
           "value": "dehydration",
           "label": "He is tachycardic and has dry mucous membranes"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for gastroenteritis with dehydration?",
+        "options": [
+          {
+            "value": "support-vomiting-dehydration",
+            "label": "Three days of vomiting with dehydration and tachycardia"
+          },
+          {
+            "value": "support-hyperglycemia",
+            "label": "Glucose is 28.4 mmol/L"
+          },
+          {
+            "value": "support-acidosis",
+            "label": "Venous pH is 7.16 and bicarbonate is 9 mmol/L"
+          },
+          {
+            "value": "support-ketonemia",
+            "label": "β-hydroxybutyrate is 4.8 mmol/L"
+          }
+        ],
+        "correct": "support-vomiting-dehydration",
+        "requires": []
+      }
     },
     {
       "id": "pancreatitis",
@@ -310,12 +360,35 @@
           "value": "ketones",
           "label": "Urine ketones are positive"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for acute pancreatitis?",
+        "options": [
+          {
+            "value": "support-epigastric-pain",
+            "label": "Epigastric pain with repeated vomiting"
+          },
+          {
+            "value": "support-normal-lipase",
+            "label": "Lipase is normal at 61 U/L"
+          },
+          {
+            "value": "support-ketosis",
+            "label": "β-hydroxybutyrate is 4.8 mmol/L"
+          },
+          {
+            "value": "support-glucose",
+            "label": "Glucose is 28.4 mmol/L"
+          }
+        ],
+        "correct": "support-epigastric-pain",
+        "requires": []
+      }
     },
     {
       "id": "surgical",
       "name": "Surgical abdomen / appendicitis",
-      "prompt": "What best argues against a surgical abdomen?",
+      "prompt": "What argues against surgical abdomen / appendicitis?",
       "correct": "no-peritonism",
       "requires": [],
       "options": [
@@ -335,12 +408,35 @@
           "value": "tachycardia",
           "label": "Heart rate is 126 bpm"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for a surgical abdomen?",
+        "options": [
+          {
+            "value": "support-pain-vomiting",
+            "label": "Abdominal pain with vomiting"
+          },
+          {
+            "value": "support-no-peritonism",
+            "label": "Diffuse tenderness without rebound or guarding"
+          },
+          {
+            "value": "support-normal-lipase",
+            "label": "Lipase is normal"
+          },
+          {
+            "value": "support-dka",
+            "label": "Glucose and ketones confirm DKA"
+          }
+        ],
+        "correct": "support-pain-vomiting",
+        "requires": []
+      }
     },
     {
       "id": "sepsis",
       "name": "Sepsis",
-      "prompt": "What argues against sepsis as the primary problem?",
+      "prompt": "What argues against sepsis?",
       "correct": "no-sepsis-source",
       "requires": [
         "cbc",
@@ -363,12 +459,37 @@
           "value": "lactate",
           "label": "Lactate is mildly raised"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for sepsis?",
+        "options": [
+          {
+            "value": "support-tachy-wbc",
+            "label": "Tachycardia, hypotension, and a raised white cell count"
+          },
+          {
+            "value": "support-afebrile",
+            "label": "Afebrile with no infectious source"
+          },
+          {
+            "value": "support-urinalysis",
+            "label": "Urinalysis is normal"
+          },
+          {
+            "value": "support-dka",
+            "label": "Marked ketonemia and hyperglycemia explain the picture"
+          }
+        ],
+        "correct": "support-tachy-wbc",
+        "requires": [
+          "cbc"
+        ]
+      }
     },
     {
       "id": "hhs",
       "name": "Hyperosmolar hyperglycemic state",
-      "prompt": "What distinguishes this from HHS?",
+      "prompt": "What argues against hyperosmolar hyperglycemic state?",
       "correct": "ketoacidosis",
       "requires": [
         "vbg",
@@ -391,7 +512,32 @@
           "value": "age",
           "label": "Hyperosmolar state is more common in older adults"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for hyperosmolar hyperglycemic state?",
+        "options": [
+          {
+            "value": "support-hyperglycemia-dehydration",
+            "label": "Marked hyperglycemia with profound dehydration"
+          },
+          {
+            "value": "support-ketoacidosis",
+            "label": "pH 7.16 and β-hydroxybutyrate 4.8 mmol/L"
+          },
+          {
+            "value": "support-young",
+            "label": "The patient is 24 years old"
+          },
+          {
+            "value": "support-bicarbonate",
+            "label": "Bicarbonate is 9 mmol/L"
+          }
+        ],
+        "correct": "support-hyperglycemia-dehydration",
+        "requires": [
+          "glucose"
+        ]
+      }
     },
     {
       "id": "starvation",
@@ -419,12 +565,35 @@
           "value": "acidosis",
           "label": "There is a high anion-gap metabolic acidosis"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for starvation or alcoholic ketoacidosis?",
+        "options": [
+          {
+            "value": "support-poor-intake",
+            "label": "Three days of vomiting with poor oral intake and weight loss"
+          },
+          {
+            "value": "support-hyperglycemia",
+            "label": "Glucose is 28.4 mmol/L"
+          },
+          {
+            "value": "support-no-alcohol",
+            "label": "No excess alcohol use"
+          },
+          {
+            "value": "support-bhb",
+            "label": "β-hydroxybutyrate is 4.8 mmol/L"
+          }
+        ],
+        "correct": "support-poor-intake",
+        "requires": []
+      }
     },
     {
       "id": "lactic",
       "name": "Primary lactic acidosis",
-      "prompt": "What argues against lactic acidosis as the main cause?",
+      "prompt": "What argues against primary lactic acidosis?",
       "correct": "mild-lactate",
       "requires": [
         "lactate",
@@ -447,12 +616,35 @@
           "value": "ketoacidosis",
           "label": "β-hydroxybutyrate is high"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for primary lactic acidosis?",
+        "options": [
+          {
+            "value": "support-hypoperfusion",
+            "label": "Tachycardia, hypotension, and dehydration suggest hypoperfusion"
+          },
+          {
+            "value": "support-mild-lactate",
+            "label": "Lactate is only 2.3 mmol/L"
+          },
+          {
+            "value": "support-ketones",
+            "label": "β-hydroxybutyrate is 4.8 mmol/L"
+          },
+          {
+            "value": "support-glucose",
+            "label": "Glucose is 28.4 mmol/L"
+          }
+        ],
+        "correct": "support-hypoperfusion",
+        "requires": []
+      }
     },
     {
       "id": "anxiety",
       "name": "Anxiety / hyperventilation",
-      "prompt": "What argues against primary anxiety or hyperventilation?",
+      "prompt": "What argues against anxiety / hyperventilation?",
       "correct": "kussmaul",
       "requires": [],
       "options": [
@@ -472,12 +664,35 @@
           "value": "vomiting",
           "label": "He has been vomiting"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for anxiety or hyperventilation?",
+        "options": [
+          {
+            "value": "support-anxious-breathing",
+            "label": "Anxious appearance with rapid deep breathing and tachycardia"
+          },
+          {
+            "value": "support-kussmaul",
+            "label": "Deep breathing is Kussmaul compensation for pH 7.16"
+          },
+          {
+            "value": "support-acidosis",
+            "label": "High anion-gap metabolic acidosis"
+          },
+          {
+            "value": "support-ketones",
+            "label": "β-hydroxybutyrate is 4.8 mmol/L"
+          }
+        ],
+        "correct": "support-anxious-breathing",
+        "requires": []
+      }
     },
     {
       "id": "toxic",
       "name": "Toxic alcohol ingestion",
-      "prompt": "What argues against toxic alcohol poisoning?",
+      "prompt": "What argues against toxic alcohol ingestion?",
       "correct": "ketones-glucose",
       "requires": [
         "bmp",
@@ -500,12 +715,35 @@
           "value": "gcs",
           "label": "Drowsy but rousable"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for toxic alcohol ingestion?",
+        "options": [
+          {
+            "value": "support-acidosis-drowsy",
+            "label": "Severe high anion-gap acidosis with vomiting and drowsiness"
+          },
+          {
+            "value": "support-ketones-glucose",
+            "label": "Marked hyperglycemia with strongly positive β-hydroxybutyrate"
+          },
+          {
+            "value": "support-no-exposure",
+            "label": "No toxic ingestion reported"
+          },
+          {
+            "value": "support-renal",
+            "label": "Creatinine is only mildly raised"
+          }
+        ],
+        "correct": "support-acidosis-drowsy",
+        "requires": []
+      }
     },
     {
       "id": "addison",
       "name": "Adrenal crisis",
-      "prompt": "What argues against an adrenal crisis?",
+      "prompt": "What argues against adrenal crisis?",
       "correct": "hyperkalemia-hypoglycemia",
       "requires": [
         "bmp"
@@ -527,7 +765,30 @@
           "value": "dehydration",
           "label": "Dehydration"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for adrenal crisis?",
+        "options": [
+          {
+            "value": "support-vomiting-hypotension",
+            "label": "Vomiting, dehydration, and hypotension"
+          },
+          {
+            "value": "support-hypokalemia",
+            "label": "Potassium is low at 3.1 mmol/L"
+          },
+          {
+            "value": "support-hyperglycemia",
+            "label": "Glucose is 28.4 mmol/L"
+          },
+          {
+            "value": "support-acidosis",
+            "label": "High anion-gap metabolic acidosis"
+          }
+        ],
+        "correct": "support-vomiting-hypotension",
+        "requires": []
+      }
     }
   ],
   "treatments": [

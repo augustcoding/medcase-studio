@@ -102,17 +102,26 @@
     el.innerHTML = '<span class="feedback-icon" aria-hidden="true">' + (type === "good" ? "✓" : type === "bad" ? "!" : "◎") + "</span><span>" + text + "</span>";
   }
 
+  function ddQuestionFor(dd, isProvisional) {
+    return window.MedCaseScoring.questionFor(dd, isProvisional);
+  }
+
   /* ---------- gates + navigation ---------- */
   function workedCount() {
-    return state.ddSelected.filter(function (id) { return !!state.ddAnswers[id]; }).length;
+    return state.ddSelected.filter(function (id) {
+      var d = ddById[id];
+      var answer = state.ddAnswers[id];
+      if (!d || !answer) return false;
+      return ddQuestionFor(d, state.finalDx === id).options.some(function (o) { return o.value === answer; });
+    }).length;
   }
   function gate(step) {
     // Chief complaint is always skippable: the learner may continue without requesting everything.
     if (step === 0) return true;
     if (step === 1) return state.ordered.length > 0;
-    if (step === 2) return !!state.finalDx && workedCount() >= MIN_WORKED_DD &&
+    if (step === 2) return !!state.finalDx && workedCount() >= MIN_WORKED_DD;
+    if (step === 3) return state.treatments.length + state.customActions.length > 0 &&
       QUESTIONS.every(function (q) { return !!state.questionAnswers[q.id]; });
-    if (step === 3) return state.treatments.length + state.customActions.length > 0;
     return true;
   }
 
@@ -331,10 +340,23 @@
   }
 
   /* ---------- Step 3: differential bucket, guided work-through, provisional diagnosis ---------- */
+  function pruneDdAnswer(id) {
+    var d = ddById[id];
+    var answer = state.ddAnswers[id];
+    if (!d || !answer) return;
+    var valid = ddQuestionFor(d, state.finalDx === id).options.some(function (o) { return o.value === answer; });
+    if (!valid) delete state.ddAnswers[id];
+  }
+
   function setProvisional(id) {
+    var previous = state.finalDx;
     state.finalDx = id || null;
     // If the chosen provisional is one of the differentials, show it in the bucket too.
     if (id && ddById[id] && state.ddSelected.indexOf(id) === -1) state.ddSelected.push(id);
+    if (previous !== state.finalDx) {
+      pruneDdAnswer(previous);
+      pruneDdAnswer(state.finalDx);
+    }
     renderDD();
     refresh();
     toast("Provisional diagnosis set.");
@@ -369,12 +391,13 @@
       state.walkIndex = Math.max(0, Math.min(state.walkIndex, state.ddSelected.length - 1));
       var id = state.ddSelected[state.walkIndex];
       var d = ddById[id];
+      var ddQuestion = ddQuestionFor(d, state.finalDx === id);
       var answer = state.ddAnswers[id] || "";
       var dots = state.ddSelected.map(function (sid, i) {
         var cls = "walk-dot" + (i === state.walkIndex ? " is-active" : "") + (state.ddAnswers[sid] ? " is-done" : "");
         return '<span class="' + cls + '" title="' + esc(ddById[sid].name) + '"></span>';
       }).join("");
-      var options = d.options.map(function (o) {
+      var options = ddQuestion.options.map(function (o) {
         var picked = o.value === answer;
         return '<button class="walk-option' + (picked ? " is-picked" : "") + '" type="button" data-walk-option="' + o.value + '" aria-pressed="' + picked + '"><span class="walk-option-mark">' + (picked ? "&#9679;" : "&#9675;") + "</span>" + esc(o.label) + "</button>";
       }).join("");
@@ -382,7 +405,7 @@
         '<div class="walk-card"><div class="walk-head"><div><span class="walk-step">WORKING THROUGH ' + (state.walkIndex + 1) + " OF " + state.ddSelected.length + '</span><h4>' + esc(d.name) + "</h4></div>" +
         '<button class="btn btn-outline btn-sm" type="button" data-walk-provisional="' + id + '">' + (state.finalDx === id ? "&#9733; Provisional" : "&#9734; Set as provisional") + "</button></div>" +
         '<div class="walk-dots">' + dots + "</div>" +
-        '<p class="walk-question">' + esc(d.prompt || "What finding or test best supports or excludes this?") + '</p>' +
+        '<p class="walk-question">' + esc(ddQuestion.prompt) + '</p>' +
         '<div class="walk-options">' + options + "</div>" +
         '<div class="walk-nav"><button class="btn btn-outline btn-sm" type="button" data-walk-prev' + (state.walkIndex === 0 ? " disabled" : "") + ">&larr; Previous</button>" +
         '<button class="btn btn-outline btn-sm" type="button" data-walk-next' + (state.walkIndex === state.ddSelected.length - 1 ? " disabled" : "") + ">Next &rarr;</button></div></div>";
@@ -578,9 +601,10 @@
 
     var ddRows = state.ddSelected.length ? state.ddSelected.map(function (id) {
       var d = ddById[id];
+      var question = ddQuestionFor(d, state.finalDx === id);
       var ans = state.ddAnswers[id];
-      var chosen = ans ? (d.options.filter(function (o) { return o.value === ans; })[0] || {}).label : "No reason given";
-      var supported = ans === d.correct && d.requires.every(function (x) { return state.ordered.indexOf(x) !== -1; });
+      var chosen = ans ? (question.options.filter(function (o) { return o.value === ans; })[0] || {}).label : "No reason given";
+      var supported = ans === question.correct && question.requires.every(function (x) { return state.ordered.indexOf(x) !== -1; });
       return "<tr><td>" + esc(d.name) + "</td><td>" + esc(chosen) + "</td><td>" + (supported ? '<span class="ok">Supported ✓</span>' : '<span class="bad">Unsupported / weak ✗</span>') + "</td></tr>";
     }).join("") : '<tr><td colspan="3" class="muted">No differentials were selected.</td></tr>';
 

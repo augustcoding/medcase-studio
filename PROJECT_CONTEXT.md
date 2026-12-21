@@ -113,11 +113,13 @@ Saved per case in `medcase-progress-v1`. On load, arrays/objects are revalidated
 
 - Step 0: always passes — the learner may continue from the chief complaint without requesting all (or any) information; unrequested core sections only affect the score.
 - Step 1: at least one investigation ordered.
-- Step 2: `finalDx` set, at least `scoring.minWorkedDd` bucket diagnoses answered, and all authored `questions` answered.
-- Step 3: at least one treatment or custom action.
+- Step 2: `finalDx` set and at least `scoring.minWorkedDd` bucket diagnoses answered with the question active for their current provisional/non-provisional status.
+- Step 3: at least one treatment or custom action, and all authored `questions` (Decision checkpoints) answered.
 - Step 4: always passes.
 
-`workedCount()` counts answered selected differentials; unworked extras never block progress.
+`workedCount()` counts selected differentials whose saved answer still matches an option in their active provisional or non-provisional question; unworked extras never block progress. Switching `finalDx` clears any affected answer that no longer belongs to the newly active question.
+
+`scoring.js` exports `questionFor(dd, isProvisional)`: non-provisional diagnoses use the DD's default `prompt/options/correct/requires` (what argues against it), while the provisional diagnosis uses `dd.support` when present (what argues for it), falling back to the default fields for older cases.
 
 ### Scoring
 
@@ -125,7 +127,7 @@ Saved per case in `medcase-progress-v1`. On load, arrays/objects are revalidated
 
 - Info: `scoring.infoWeights[id]` when present, else `infoPoints.core/pmh/other`; required ids use `core`.
 - Investigations: per-item `points`, plus a missed-high-value penalty from `missedHighValuePenalty` (`default` plus per-id overrides), clamped by `clamps.inv`.
-- Differentials: key mimics earn points, low-yield selections lose points, correct discriminating answers earn more when `requires` tests were ordered, clamped by `clamps.dd`.
+- Differentials: key mimics earn points, low-yield selections lose points, correct discriminating answers earn more when the active question's `requires` tests were ordered, clamped by `clamps.dd`. The active question depends on whether the diagnosis is the provisional one.
 - Diagnosis: `+15` if `finalDx === scoring.correctDiagnosis`, else `-15`.
 - Treatments: per-item `points` + penalties for missing `requiredTreatments` (supports `anyOf`), clamped by `clamps.tx`.
 - Checkpoints: `question.points` (default 2) for correct answers, negative for incorrect.
@@ -144,7 +146,8 @@ learningObjectives? (non-empty strings)
 chiefComplaint { quote, meta[] }
 info { <id>: { label, html, hint? } }        // at least one section
 investigations[] { id, name, cat, points, value, result, interpretation, teaching }
-dds[] { id, name, prompt?, options[{value,label}], correct, requires[] }  // >= 2
+dds[] { id, name, prompt?, options[{value,label}], correct, requires[],
+        support? { prompt?, options[{value,label}], correct, requires[] } }  // >= 2
 provisionalOptions[] { id, name }             // >= 1
 questions?[] { id, prompt, options[], correct, explanation, points? }
 treatments[] { id, name, cat, points, value, teaching }
@@ -156,7 +159,7 @@ scoring {
 disclaimer?, teachingNote?
 ```
 
-Validation checks: version, required fields, unique ids for cases/investigations/dds/treatments/provisional options/questions, duplicate option values, correct values matching an option, optional `dds[].prompt` strings, `requires` referencing known investigation ids, required info ids matching `info` keys, key DD ids matching `dds`, correct diagnosis present in provisional/dd lists, numeric `minWorkedDd`, clamp pairs, advanced scoring object shapes, and `requiredTreatments` references. Warnings cover missing objectives, `scoring.correctDiagnosis` missing from `dds` (which can give away the answer), external attachment URLs, unusual URLs, and large attachment sets.
+Validation checks: version, required fields, unique ids for cases/investigations/dds/treatments/provisional options/questions, duplicate option values, correct values matching an option, optional `dds[].prompt` strings, optional `dds[].support` question shape (its own options/correct/requires), `requires` referencing known investigation ids, required info ids matching `info` keys, key DD ids matching `dds`, correct diagnosis present in provisional/dd lists, numeric `minWorkedDd`, clamp pairs, advanced scoring object shapes, and `requiredTreatments` references. Warnings cover missing objectives, `scoring.correctDiagnosis` missing from `dds` (which can give away the answer), external attachment URLs, unusual URLs, and large attachment sets.
 
 `normalize()` fills defaults, arrays, `patientSnapshot`, disclaimer, teaching note, provisional options (including `other`), scoring defaults, and scrubs `info[*].html` with `sanitizeHtml()`. The scrubber removes `script`/`style`/`iframe`/`object`/`embed` elements, `on*` attributes, and `javascript:` URLs; it is intentionally small, not a full sanitizer.
 
@@ -184,7 +187,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - Dynamic hero, pills, objectives, snapshot, complaint, and request grid.
 - Request-driven reveal with HTML scrubbing at render time.
 - Searchable/filterable investigation and treatment catalogues.
-- Differential bucket, one-at-a-time walkthrough and decision checkpoints with silent option selection (no immediate right/wrong feedback; evaluation and explanations appear in Review), provisional picker with starred bucket chip.
+- Differential bucket and one-at-a-time walkthrough with silent option selection (no immediate right/wrong feedback; evaluation appears in Review). Non-provisional DDs ask what argues against them; the provisional diagnosis asks what argues for it, switching automatically when the provisional choice changes. Provisional picker with starred bucket chip. Decision checkpoints live on the treatment step, with explanations shown in Review.
 - Steps are strictly sequential through **Previous** / **Continue** buttons; the old clickable step-list/sidebar step navigation was removed so learners cannot jump ahead. The progress block shows current step and percentage (step 1 = 20%, review = 100%).
 - Per-case progress, print, reset/replay, toast.
 - Header has exactly two actions: **Reset case** (confirm, clear this case's answers, restart at step 1) and **Exit case** (link back to `index.html`, the case library; progress is saved automatically). There is no present mode.

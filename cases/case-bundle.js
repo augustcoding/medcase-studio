@@ -311,15 +311,15 @@ window.MEDCASE_CASE_BUNDLE = {
         {
           "id": "pe",
           "name": "Acute pulmonary embolism",
-          "prompt": "What finding or test confirms or rules this out?",
-          "correct": "ctpa-filling-defect",
+          "prompt": "What argues against acute pulmonary embolism?",
+          "correct": "no-against",
           "requires": [
             "ctpa"
           ],
           "options": [
             {
-              "value": "ctpa-filling-defect",
-              "label": "CTPA shows a filling defect in the right pulmonary artery"
+              "value": "no-against",
+              "label": "Nothing — CTPA shows a filling defect, and hypoxemia with pleuritic pain supports PE"
             },
             {
               "value": "ddimer",
@@ -327,13 +327,38 @@ window.MEDCASE_CASE_BUNDLE = {
             },
             {
               "value": "pleuritic",
-              "label": "Pleuritic chest pain after recent knee surgery"
+              "label": "Pleuritic chest pain after recent knee arthroplasty"
             },
             {
               "value": "hypoxia",
               "label": "Hypoxemia and tachycardia"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for acute pulmonary embolism?",
+            "options": [
+              {
+                "value": "ctpa-filling-defect",
+                "label": "CTPA shows a filling defect in the right pulmonary artery"
+              },
+              {
+                "value": "ddimer",
+                "label": "D-dimer is elevated"
+              },
+              {
+                "value": "pleuritic",
+                "label": "Pleuritic chest pain after recent knee surgery"
+              },
+              {
+                "value": "hypoxia",
+                "label": "Hypoxemia and tachycardia"
+              }
+            ],
+            "correct": "ctpa-filling-defect",
+            "requires": [
+              "ctpa"
+            ]
+          }
         },
         {
           "id": "pneumonia",
@@ -359,7 +384,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "trop",
               "label": "Troponin is mildly raised"
             }
-          ]
+          ],
+          "prompt": "What argues against community-acquired pneumonia?",
+          "support": {
+            "prompt": "What argues for community-acquired pneumonia?",
+            "options": [
+              {
+                "value": "support-fever-cough",
+                "label": "Fever, productive cough, and focal crackles"
+              },
+              {
+                "value": "support-no-consolidation",
+                "label": "No consolidation on CXR and she is afebrile"
+              },
+              {
+                "value": "support-pe",
+                "label": "CTPA shows a pulmonary embolism"
+              },
+              {
+                "value": "support-ddimer",
+                "label": "D-dimer is elevated"
+              }
+            ],
+            "correct": "support-fever-cough",
+            "requires": []
+          }
         },
         {
           "id": "acs",
@@ -386,7 +435,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "bp",
               "label": "Blood pressure is normal"
             }
-          ]
+          ],
+          "prompt": "What argues against acute coronary syndrome?",
+          "support": {
+            "prompt": "What argues for acute coronary syndrome?",
+            "options": [
+              {
+                "value": "support-chest-pain-risk",
+                "label": "Chest pain with diabetes and cardiovascular risk factors"
+              },
+              {
+                "value": "support-ecg-trop",
+                "label": "ECG shows S1Q3T3, not ischemic changes; troponin is only mildly raised"
+              },
+              {
+                "value": "support-pleuritic",
+                "label": "Pleuritic pain worsened by breathing"
+              },
+              {
+                "value": "support-no-ischemia",
+                "label": "No ischemic ECG changes"
+              }
+            ],
+            "correct": "support-chest-pain-risk",
+            "requires": []
+          }
         },
         {
           "id": "pneumothorax",
@@ -412,7 +485,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "rr",
               "label": "Respiratory rate is 28"
             }
-          ]
+          ],
+          "prompt": "What argues against spontaneous pneumothorax?",
+          "support": {
+            "prompt": "What argues for spontaneous pneumothorax?",
+            "options": [
+              {
+                "value": "support-sudden-pleuritic",
+                "label": "Sudden pleuritic chest pain and breathlessness"
+              },
+              {
+                "value": "support-no-air",
+                "label": "Chest X-ray shows no pleural air"
+              },
+              {
+                "value": "support-hypoxia",
+                "label": "Hypoxemia"
+              },
+              {
+                "value": "support-tachypnea",
+                "label": "Respiratory rate is 28"
+              }
+            ],
+            "correct": "support-sudden-pleuritic",
+            "requires": []
+          }
         },
         {
           "id": "aortic",
@@ -438,7 +535,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "age",
               "label": "She is 62 years old"
             }
-          ]
+          ],
+          "prompt": "What argues against aortic dissection?",
+          "support": {
+            "prompt": "What argues for aortic dissection?",
+            "options": [
+              {
+                "value": "support-severe-pain-htn",
+                "label": "Severe sudden chest pain with a history of hypertension"
+              },
+              {
+                "value": "support-no-flap",
+                "label": "No intimal flap on CTPA"
+              },
+              {
+                "value": "support-normal-bp",
+                "label": "Blood pressure is normal"
+              },
+              {
+                "value": "support-pleuritic",
+                "label": "Pain is pleuritic"
+              }
+            ],
+            "correct": "support-severe-pain-htn",
+            "requires": []
+          }
         },
         {
           "id": "pericarditis",
@@ -464,7 +585,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "afebrile",
               "label": "She is afebrile"
             }
-          ]
+          ],
+          "prompt": "What argues against acute pericarditis?",
+          "support": {
+            "prompt": "What argues for acute pericarditis?",
+            "options": [
+              {
+                "value": "support-positional",
+                "label": "Chest pain that changes with position"
+              },
+              {
+                "value": "support-no-st",
+                "label": "ECG shows no diffuse ST elevation or PR depression"
+              },
+              {
+                "value": "support-afebrile",
+                "label": "She is afebrile"
+              },
+              {
+                "value": "support-trop",
+                "label": "Troponin is mildly raised"
+              }
+            ],
+            "correct": "support-positional",
+            "requires": []
+          }
         },
         {
           "id": "anxiety",
@@ -490,7 +635,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "sudden",
               "label": "Symptoms began suddenly"
             }
-          ]
+          ],
+          "prompt": "What argues against anxiety / panic attack?",
+          "support": {
+            "prompt": "What argues for anxiety or a panic attack?",
+            "options": [
+              {
+                "value": "support-anxious-tearful",
+                "label": "Anxious, tearful, tachycardic, and tachypneic"
+              },
+              {
+                "value": "support-objective",
+                "label": "Objective hypoxemia and a filling defect on CTPA"
+              },
+              {
+                "value": "support-sudden",
+                "label": "Symptoms began suddenly"
+              },
+              {
+                "value": "support-pleuritic",
+                "label": "Pleuritic chest pain"
+              }
+            ],
+            "correct": "support-anxious-tearful",
+            "requires": []
+          }
         },
         {
           "id": "edema",
@@ -516,7 +685,33 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "trop",
               "label": "Troponin is mildly raised"
             }
-          ]
+          ],
+          "prompt": "What argues against acute pulmonary edema?",
+          "support": {
+            "prompt": "What argues for acute pulmonary edema?",
+            "options": [
+              {
+                "value": "support-htn-hypoxia",
+                "label": "Hypertension, hypoxemia, and a mildly raised troponin"
+              },
+              {
+                "value": "support-no-infiltrates",
+                "label": "No alveolar infiltrates on CXR and no orthopnea"
+              },
+              {
+                "value": "support-pe",
+                "label": "CTPA shows a pulmonary embolism"
+              },
+              {
+                "value": "support-no-fever",
+                "label": "No fever or productive cough"
+              }
+            ],
+            "correct": "support-htn-hypoxia",
+            "requires": [
+              "cxr"
+            ]
+          }
         },
         {
           "id": "gerd",
@@ -540,7 +735,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "age",
               "label": "She is in her sixties"
             }
-          ]
+          ],
+          "prompt": "What argues against gastro-esophageal reflux?",
+          "support": {
+            "prompt": "What argues for gastro-oesophageal reflux?",
+            "options": [
+              {
+                "value": "support-chest-discomfort",
+                "label": "Chest discomfort in a patient with diabetes"
+              },
+              {
+                "value": "support-no-reflux",
+                "label": "No reflux symptoms and pain is pleuritic"
+              },
+              {
+                "value": "support-pleuritic",
+                "label": "Pain is pleuritic, not retrosternal"
+              },
+              {
+                "value": "support-pe",
+                "label": "CTPA shows a pulmonary embolism"
+              }
+            ],
+            "correct": "support-chest-discomfort",
+            "requires": []
+          }
         },
         {
           "id": "migraine",
@@ -564,7 +783,31 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "sudden",
               "label": "Onset was abrupt"
             }
-          ]
+          ],
+          "prompt": "What argues against migraine with aura?",
+          "support": {
+            "prompt": "What argues for migraine with aura?",
+            "options": [
+              {
+                "value": "support-anxious-tachy",
+                "label": "Anxious appearance with tachycardia"
+              },
+              {
+                "value": "support-no-headache",
+                "label": "No headache or visual aura"
+              },
+              {
+                "value": "support-sudden",
+                "label": "Abrupt onset"
+              },
+              {
+                "value": "support-pe",
+                "label": "Hypoxemia and a filling defect on CTPA"
+              }
+            ],
+            "correct": "support-anxious-tachy",
+            "requires": []
+          }
         }
       ],
       "treatments": [
@@ -1134,8 +1377,8 @@ window.MEDCASE_CASE_BUNDLE = {
         {
           "id": "dka",
           "name": "Diabetic ketoacidosis",
-          "prompt": "Which combination confirms diabetic ketoacidosis?",
-          "correct": "triad",
+          "prompt": "What argues against diabetic ketoacidosis?",
+          "correct": "no-against",
           "requires": [
             "bmp",
             "vbg",
@@ -1143,27 +1386,54 @@ window.MEDCASE_CASE_BUNDLE = {
           ],
           "options": [
             {
-              "value": "triad",
-              "label": "Hyperglycemia, high anion-gap metabolic acidosis, and β-hydroxybutyrate 4.8 mmol/L"
+              "value": "no-against",
+              "label": "Nothing — the marked hyperglycemia, acidosis, and ketonemia all support DKA"
             },
             {
               "value": "glucose",
               "label": "Plasma glucose is 28.4 mmol/L"
             },
             {
-              "value": "urine",
-              "label": "Urine dipstick is positive for ketones"
+              "value": "acidosis",
+              "label": "Venous pH is 7.16 with bicarbonate 9 mmol/L"
             },
             {
-              "value": "vomiting",
-              "label": "Three days of vomiting and weight loss"
+              "value": "ketones",
+              "label": "β-hydroxybutyrate is 4.8 mmol/L"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for diabetic ketoacidosis?",
+            "options": [
+              {
+                "value": "triad",
+                "label": "Hyperglycemia, high anion-gap metabolic acidosis, and β-hydroxybutyrate 4.8 mmol/L"
+              },
+              {
+                "value": "glucose",
+                "label": "Plasma glucose is 28.4 mmol/L"
+              },
+              {
+                "value": "urine",
+                "label": "Urine dipstick is positive for ketones"
+              },
+              {
+                "value": "vomiting",
+                "label": "Three days of vomiting and weight loss"
+              }
+            ],
+            "correct": "triad",
+            "requires": [
+              "bmp",
+              "vbg",
+              "bhb"
+            ]
+          }
         },
         {
           "id": "gastro",
           "name": "Gastroenteritis with dehydration",
-          "prompt": "What best argues against simple gastroenteritis?",
+          "prompt": "What argues against gastroenteritis with dehydration?",
           "correct": "ketoacidosis",
           "requires": [
             "bmp",
@@ -1186,7 +1456,30 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "dehydration",
               "label": "He is tachycardic and has dry mucous membranes"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for gastroenteritis with dehydration?",
+            "options": [
+              {
+                "value": "support-vomiting-dehydration",
+                "label": "Three days of vomiting with dehydration and tachycardia"
+              },
+              {
+                "value": "support-hyperglycemia",
+                "label": "Glucose is 28.4 mmol/L"
+              },
+              {
+                "value": "support-acidosis",
+                "label": "Venous pH is 7.16 and bicarbonate is 9 mmol/L"
+              },
+              {
+                "value": "support-ketonemia",
+                "label": "β-hydroxybutyrate is 4.8 mmol/L"
+              }
+            ],
+            "correct": "support-vomiting-dehydration",
+            "requires": []
+          }
         },
         {
           "id": "pancreatitis",
@@ -1213,12 +1506,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "ketones",
               "label": "Urine ketones are positive"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for acute pancreatitis?",
+            "options": [
+              {
+                "value": "support-epigastric-pain",
+                "label": "Epigastric pain with repeated vomiting"
+              },
+              {
+                "value": "support-normal-lipase",
+                "label": "Lipase is normal at 61 U/L"
+              },
+              {
+                "value": "support-ketosis",
+                "label": "β-hydroxybutyrate is 4.8 mmol/L"
+              },
+              {
+                "value": "support-glucose",
+                "label": "Glucose is 28.4 mmol/L"
+              }
+            ],
+            "correct": "support-epigastric-pain",
+            "requires": []
+          }
         },
         {
           "id": "surgical",
           "name": "Surgical abdomen / appendicitis",
-          "prompt": "What best argues against a surgical abdomen?",
+          "prompt": "What argues against surgical abdomen / appendicitis?",
           "correct": "no-peritonism",
           "requires": [],
           "options": [
@@ -1238,12 +1554,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "tachycardia",
               "label": "Heart rate is 126 bpm"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for a surgical abdomen?",
+            "options": [
+              {
+                "value": "support-pain-vomiting",
+                "label": "Abdominal pain with vomiting"
+              },
+              {
+                "value": "support-no-peritonism",
+                "label": "Diffuse tenderness without rebound or guarding"
+              },
+              {
+                "value": "support-normal-lipase",
+                "label": "Lipase is normal"
+              },
+              {
+                "value": "support-dka",
+                "label": "Glucose and ketones confirm DKA"
+              }
+            ],
+            "correct": "support-pain-vomiting",
+            "requires": []
+          }
         },
         {
           "id": "sepsis",
           "name": "Sepsis",
-          "prompt": "What argues against sepsis as the primary problem?",
+          "prompt": "What argues against sepsis?",
           "correct": "no-sepsis-source",
           "requires": [
             "cbc",
@@ -1266,12 +1605,37 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "lactate",
               "label": "Lactate is mildly raised"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for sepsis?",
+            "options": [
+              {
+                "value": "support-tachy-wbc",
+                "label": "Tachycardia, hypotension, and a raised white cell count"
+              },
+              {
+                "value": "support-afebrile",
+                "label": "Afebrile with no infectious source"
+              },
+              {
+                "value": "support-urinalysis",
+                "label": "Urinalysis is normal"
+              },
+              {
+                "value": "support-dka",
+                "label": "Marked ketonemia and hyperglycemia explain the picture"
+              }
+            ],
+            "correct": "support-tachy-wbc",
+            "requires": [
+              "cbc"
+            ]
+          }
         },
         {
           "id": "hhs",
           "name": "Hyperosmolar hyperglycemic state",
-          "prompt": "What distinguishes this from HHS?",
+          "prompt": "What argues against hyperosmolar hyperglycemic state?",
           "correct": "ketoacidosis",
           "requires": [
             "vbg",
@@ -1294,7 +1658,32 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "age",
               "label": "Hyperosmolar state is more common in older adults"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for hyperosmolar hyperglycemic state?",
+            "options": [
+              {
+                "value": "support-hyperglycemia-dehydration",
+                "label": "Marked hyperglycemia with profound dehydration"
+              },
+              {
+                "value": "support-ketoacidosis",
+                "label": "pH 7.16 and β-hydroxybutyrate 4.8 mmol/L"
+              },
+              {
+                "value": "support-young",
+                "label": "The patient is 24 years old"
+              },
+              {
+                "value": "support-bicarbonate",
+                "label": "Bicarbonate is 9 mmol/L"
+              }
+            ],
+            "correct": "support-hyperglycemia-dehydration",
+            "requires": [
+              "glucose"
+            ]
+          }
         },
         {
           "id": "starvation",
@@ -1322,12 +1711,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "acidosis",
               "label": "There is a high anion-gap metabolic acidosis"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for starvation or alcoholic ketoacidosis?",
+            "options": [
+              {
+                "value": "support-poor-intake",
+                "label": "Three days of vomiting with poor oral intake and weight loss"
+              },
+              {
+                "value": "support-hyperglycemia",
+                "label": "Glucose is 28.4 mmol/L"
+              },
+              {
+                "value": "support-no-alcohol",
+                "label": "No excess alcohol use"
+              },
+              {
+                "value": "support-bhb",
+                "label": "β-hydroxybutyrate is 4.8 mmol/L"
+              }
+            ],
+            "correct": "support-poor-intake",
+            "requires": []
+          }
         },
         {
           "id": "lactic",
           "name": "Primary lactic acidosis",
-          "prompt": "What argues against lactic acidosis as the main cause?",
+          "prompt": "What argues against primary lactic acidosis?",
           "correct": "mild-lactate",
           "requires": [
             "lactate",
@@ -1350,12 +1762,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "ketoacidosis",
               "label": "β-hydroxybutyrate is high"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for primary lactic acidosis?",
+            "options": [
+              {
+                "value": "support-hypoperfusion",
+                "label": "Tachycardia, hypotension, and dehydration suggest hypoperfusion"
+              },
+              {
+                "value": "support-mild-lactate",
+                "label": "Lactate is only 2.3 mmol/L"
+              },
+              {
+                "value": "support-ketones",
+                "label": "β-hydroxybutyrate is 4.8 mmol/L"
+              },
+              {
+                "value": "support-glucose",
+                "label": "Glucose is 28.4 mmol/L"
+              }
+            ],
+            "correct": "support-hypoperfusion",
+            "requires": []
+          }
         },
         {
           "id": "anxiety",
           "name": "Anxiety / hyperventilation",
-          "prompt": "What argues against primary anxiety or hyperventilation?",
+          "prompt": "What argues against anxiety / hyperventilation?",
           "correct": "kussmaul",
           "requires": [],
           "options": [
@@ -1375,12 +1810,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "vomiting",
               "label": "He has been vomiting"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for anxiety or hyperventilation?",
+            "options": [
+              {
+                "value": "support-anxious-breathing",
+                "label": "Anxious appearance with rapid deep breathing and tachycardia"
+              },
+              {
+                "value": "support-kussmaul",
+                "label": "Deep breathing is Kussmaul compensation for pH 7.16"
+              },
+              {
+                "value": "support-acidosis",
+                "label": "High anion-gap metabolic acidosis"
+              },
+              {
+                "value": "support-ketones",
+                "label": "β-hydroxybutyrate is 4.8 mmol/L"
+              }
+            ],
+            "correct": "support-anxious-breathing",
+            "requires": []
+          }
         },
         {
           "id": "toxic",
           "name": "Toxic alcohol ingestion",
-          "prompt": "What argues against toxic alcohol poisoning?",
+          "prompt": "What argues against toxic alcohol ingestion?",
           "correct": "ketones-glucose",
           "requires": [
             "bmp",
@@ -1403,12 +1861,35 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "gcs",
               "label": "Drowsy but rousable"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for toxic alcohol ingestion?",
+            "options": [
+              {
+                "value": "support-acidosis-drowsy",
+                "label": "Severe high anion-gap acidosis with vomiting and drowsiness"
+              },
+              {
+                "value": "support-ketones-glucose",
+                "label": "Marked hyperglycemia with strongly positive β-hydroxybutyrate"
+              },
+              {
+                "value": "support-no-exposure",
+                "label": "No toxic ingestion reported"
+              },
+              {
+                "value": "support-renal",
+                "label": "Creatinine is only mildly raised"
+              }
+            ],
+            "correct": "support-acidosis-drowsy",
+            "requires": []
+          }
         },
         {
           "id": "addison",
           "name": "Adrenal crisis",
-          "prompt": "What argues against an adrenal crisis?",
+          "prompt": "What argues against adrenal crisis?",
           "correct": "hyperkalemia-hypoglycemia",
           "requires": [
             "bmp"
@@ -1430,7 +1911,30 @@ window.MEDCASE_CASE_BUNDLE = {
               "value": "dehydration",
               "label": "Dehydration"
             }
-          ]
+          ],
+          "support": {
+            "prompt": "What argues for adrenal crisis?",
+            "options": [
+              {
+                "value": "support-vomiting-hypotension",
+                "label": "Vomiting, dehydration, and hypotension"
+              },
+              {
+                "value": "support-hypokalemia",
+                "label": "Potassium is low at 3.1 mmol/L"
+              },
+              {
+                "value": "support-hyperglycemia",
+                "label": "Glucose is 28.4 mmol/L"
+              },
+              {
+                "value": "support-acidosis",
+                "label": "High anion-gap metabolic acidosis"
+              }
+            ],
+            "correct": "support-vomiting-hypotension",
+            "requires": []
+          }
         }
       ],
       "treatments": [

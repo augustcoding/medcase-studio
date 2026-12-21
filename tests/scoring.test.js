@@ -19,7 +19,9 @@ test("computeReview() gives an optimal run 100 and grade Excellent", function ()
   var allInfo = Object.keys(caseData.info);
   var ddSelected = caseData.scoring.keyDds.concat([caseData.scoring.correctDiagnosis]);
   var ddAnswers = {};
-  ddSelected.forEach(function (id) { ddAnswers[id] = ddById(id).correct; });
+  ddSelected.forEach(function (id) {
+    ddAnswers[id] = scoring.questionFor(ddById(id), id === caseData.scoring.correctDiagnosis).correct;
+  });
   var appropriateTreatments = caseData.treatments
     .filter(function (t) { return t.points > 0; })
     .map(function (t) { return t.id; });
@@ -131,8 +133,9 @@ test("DKA case gives an optimal run 100 and an unsafe run 0", function () {
   var supportingTests = {};
   ddSelected.forEach(function (id) {
     var dd = ddFor(id);
-    ddAnswers[id] = dd.correct;
-    dd.requires.forEach(function (testId) { supportingTests[testId] = true; });
+    var active = scoring.questionFor(dd, id === dka.scoring.correctDiagnosis);
+    ddAnswers[id] = active.correct;
+    active.requires.forEach(function (testId) { supportingTests[testId] = true; });
   });
   var orderedIds = dka.investigations
     .filter(function (t) { return t.value === "High value" || supportingTests[t.id]; })
@@ -174,4 +177,35 @@ test("DKA case gives an optimal run 100 and an unsafe run 0", function () {
   }));
   assert.equal(unsafe.score, 0);
   assert.equal(unsafe.grade, "High-risk gaps");
+});
+
+test("questionFor() asks what argues against a DD, and what argues for it only when provisional", function () {
+  var dka = schema.normalize(helpers.readCase("dka-new-onset-diabetes"));
+  var dkaDd = dka.dds.filter(function (d) { return d.id === "dka"; })[0];
+
+  var against = scoring.questionFor(dkaDd, false);
+  var support = scoring.questionFor(dkaDd, true);
+  assert.equal(against.prompt, "What argues against diabetic ketoacidosis?");
+  assert.equal(against.correct, "no-against");
+  assert.equal(support.prompt, "What argues for diabetic ketoacidosis?");
+  assert.equal(support.correct, "triad");
+  assert.notDeepEqual(against.options, support.options);
+});
+
+test("computeReview() scores the active provisional or non-provisional DD question", function () {
+  var dka = schema.normalize(helpers.readCase("dka-new-onset-diabetes"));
+  var against = scoring.computeReview(dka, helpers.baseState({
+    ordered: ["bmp", "vbg", "bhb"],
+    ddSelected: ["dka"],
+    ddAnswers: { dka: "no-against" },
+    finalDx: "gastro"
+  }));
+  var wrongMode = scoring.computeReview(dka, helpers.baseState({
+    ordered: ["bmp", "vbg", "bhb"],
+    ddSelected: ["dka"],
+    ddAnswers: { dka: "triad" },
+    finalDx: "gastro"
+  }));
+  assert.equal(against.ddScore, wrongMode.ddScore + 4);
+  assert.ok(against.good.indexOf("Correctly reasoned about Diabetic ketoacidosis using a discriminating finding.") !== -1);
 });

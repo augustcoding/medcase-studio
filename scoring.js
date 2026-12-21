@@ -4,6 +4,17 @@
 
   function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
+  function questionFor(dd, isProvisional) {
+    var active = isProvisional && dd.support ? dd.support : dd;
+    var fallback = (isProvisional ? "What argues for " : "What argues against ") + dd.name + "?";
+    return {
+      prompt: active.prompt || fallback,
+      options: active.options || [],
+      correct: active.correct,
+      requires: active.requires || []
+    };
+  }
+
   function buildProvisionalOptions(caseData, correctDx) {
     var list = (caseData.provisionalOptions || []).slice();
     function ensure(id, name) {
@@ -89,9 +100,11 @@
         ddScore += 2;
         good.push("Considered a relevant mimic: " + d.name + ".");
       }
+      var isProvisional = state.finalDx === id;
+      var ddQuestion = questionFor(d, isProvisional);
       var answer = state.ddAnswers[id];
-      if (answer === d.correct) {
-        var missingTests = d.requires.filter(function (r) { return state.ordered.indexOf(r) === -1; });
+      if (answer === ddQuestion.correct) {
+        var missingTests = ddQuestion.requires.filter(function (r) { return state.ordered.indexOf(r) === -1; });
         if (missingTests.length) {
           ddScore += 1;
           var missingNames = missingTests.map(function (r) { return (invById[r] || {}).name || r; }).join(", ");
@@ -102,8 +115,12 @@
           }
         } else {
           ddScore += 3;
-          if (id === CORRECT_DX) {
+          if (id === CORRECT_DX && isProvisional) {
             good.push("Correctly confirmed " + d.name + " using a discriminating finding.");
+          } else if (id === CORRECT_DX) {
+            good.push("Correctly reasoned about " + d.name + " using a discriminating finding.");
+          } else if (isProvisional) {
+            good.push("Correctly argued for provisional diagnosis " + d.name + " using a discriminating finding.");
           } else {
             good.push("Correctly excluded " + d.name + " using a discriminating finding.");
           }
@@ -112,6 +129,8 @@
         ddScore -= 1;
         if (id === CORRECT_DX) {
           wrong.push("The reason used to evaluate " + d.name + " was not discriminating.");
+        } else if (isProvisional) {
+          wrong.push("The reason used to support provisional diagnosis " + d.name + " was not discriminating.");
         } else {
           wrong.push("The reason used to exclude " + d.name + " was not discriminating.");
         }
@@ -167,5 +186,5 @@
       questionScore: questionScore };
   }
 
-  window.MedCaseScoring = { computeReview: computeReview };
+  window.MedCaseScoring = { computeReview: computeReview, questionFor: questionFor };
 })();

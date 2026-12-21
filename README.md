@@ -35,11 +35,11 @@ Nothing is revealed by default. The learner makes the decisions:
 
 1. **Chief complaint** — only the presenting complaint is visible. Request HPI, vitals, physical exam, past history, and medications as you choose. Core sections affect your score, but **Continue is always available** — you can move on without requesting everything.
 2. **Investigations** — search a case-specific catalogue, filter by category, and order only what you choose. Results appear only after ordering.
-3. **Differential & provisional diagnosis** — build a bucket, work through at least `scoring.minWorkedDd` possibilities with a discriminating finding, then choose a provisional diagnosis from a picker. The provisional choice is starred inside the bucket too. Choosing options in the differential or any authored decision checkpoints highlights them without immediate right/wrong feedback; the evaluation appears in the Review step. Optional authored decision checkpoints can be added to this step.
-4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions.
-5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, and a case-specific teaching note.
+3. **Differential & provisional diagnosis** — build a bucket, work through at least `scoring.minWorkedDd` possibilities with a discriminating finding, then choose a provisional diagnosis from a picker. The provisional choice is starred inside the bucket too. Each bucket diagnosis asks **what argues against it** unless it is your provisional diagnosis, in which case it asks **what argues for it**; changing the provisional swaps the question and options. Choosing an option highlights it without immediate right/wrong feedback; the evaluation appears in the Review step.
+4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions. Optional authored **Decision checkpoints** live here and also use silent selection with explanations deferred to Review.
+5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, checkpoint explanations, and a case-specific teaching note.
 
-Steps are sequential: there is no clickable step list. Use **Continue** (and **Previous** to revisit an earlier step) at the bottom; later steps stay locked until the current step's requirement is met (for investigations, at least one test ordered; for differential, provisional diagnosis + minimum worked differentials + checkpoints; for treatment, at least one intervention or custom action). Progress is saved per case. The case header has two actions:
+Steps are sequential: there is no clickable step list. Use **Continue** (and **Previous** to revisit an earlier step) at the bottom; later steps stay locked until the current step's requirement is met (for investigations, at least one test ordered; for differential, provisional diagnosis + minimum worked differentials; for treatment, at least one intervention or custom action + all authored checkpoints answered). Progress is saved per case. The case header has two actions:
 
 - **Reset case** — clears this case's saved answers and restarts it at step 1 (asks for confirmation first).
 - **Exit case** — returns to the case library; current progress is saved automatically.
@@ -62,7 +62,7 @@ Print/PDF export is available from the review step.
 The builder edits **local drafts only**. It cannot modify published cases. It runs locally from `builder.html` and is excluded from the public GitHub Pages deployment.
 
 - Sectioned editor: details, request-driven information, investigations, differentials, decision checkpoints, treatments, scoring, attachments, preview, and JSON export.
-- Repeatable rows for investigations, differentials, questions, and treatments; ids can be left blank and are generated from names.
+- Repeatable rows for investigations, differentials (including the optional provisional support question/options for "what argues for it"), questions, and treatments; ids can be left blank and are generated from names.
 - Attachments are embedded as data URLs (small files only) so they travel with exported JSON.
 - **Validate** reports useful errors (missing fields, duplicate ids, invalid references, advanced JSON syntax) and warnings (external URLs, missing objectives).
 - **Preview** renders a read-only case sheet and can save-and-open the case in the simulation.
@@ -83,7 +83,8 @@ patientSnapshot { ageSex, setting, arrival, triage }
 chiefComplaint { quote, meta[] }
 info { <id>: { label, hint, html } }
 investigations[] { id, name, cat, points, value, result, interpretation, teaching }
-dds[] { id, name, prompt?, options[{value,label}], correct, requires[] }
+dds[] { id, name, prompt?, options[{value,label}], correct, requires[],
+        support? { prompt?, options[], correct, requires[] } }
 provisionalOptions[] { id, name }
 questions[] { id, prompt, options[], correct, explanation, points }
 treatments[] { id, name, cat, points, value, teaching }

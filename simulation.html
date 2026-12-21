@@ -155,15 +155,6 @@
             <label class="note-label" for="dx-reasoning">Optional &mdash; one-line reasoning (saved in your review)</label>
             <textarea id="dx-reasoning" rows="2" placeholder="e.g. The key finding that supports your provisional diagnosis is ..."></textarea>
           </div>
-
-          <div class="questions-panel" id="questions-panel" hidden>
-            <div class="section-label-row">
-              <h3>Decision checkpoints</h3>
-              <span class="hint-chip" id="question-count">0 of 0 answered</span>
-            </div>
-            <p class="exercise-prompt">These authored questions test the key decisions in this case. Explanations appear after you answer.</p>
-            <div id="questions-list" class="questions-list"></div>
-          </div>
         </section>
 
         <!-- STEP 4: treatments -->
@@ -201,6 +192,16 @@
             </div>
             <div id="custom-list" class="custom-list"></div>
           </div>
+
+          <div class="questions-panel" id="questions-panel" hidden>
+            <div class="section-label-row">
+              <h3>Decision checkpoints</h3>
+              <span class="hint-chip" id="question-count">0 of 0 answered</span>
+            </div>
+            <p class="exercise-prompt">These authored questions test the key management decisions in this case. Their explanations appear in the review.</p>
+            <div id="questions-list" class="questions-list"></div>
+          </div>
+
           <div class="feedback" id="tx-feedback" role="status" aria-live="polite">
             <span class="feedback-icon" aria-hidden="true">◎</span>
             <span>Select at least one intervention to finish the case.</span>
@@ -236,11 +237,11 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="cases/case-bundle.js?v=2"></script>
-  <script src="case-schema.js"></script>
+  <script src="cases/case-bundle.js?v=3"></script>
+  <script src="case-schema.js?v=2"></script>
   <script src="case-store.js"></script>
   <script src="progress-store.js"></script>
-  <script src="scoring.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="scoring.js?v=2"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

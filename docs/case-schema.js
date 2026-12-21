@@ -145,6 +145,28 @@
         (d.requires || []).forEach(function (r) {
           requireField(errors, !!investigationIds[r], where + ".requires references unknown investigation: " + r + ".");
         });
+        if (d.support !== undefined) {
+          var supportWhere = where + ".support";
+          requireField(errors, isObject(d.support), supportWhere + " must be an object.");
+          if (isObject(d.support)) {
+            requireField(errors, d.support.prompt === undefined || isString(d.support.prompt), supportWhere + ".prompt must be a non-empty string when provided.");
+            requireField(errors, Array.isArray(d.support.options) && d.support.options.length >= 2, supportWhere + " needs at least 2 options.");
+            var supportValues = {};
+            (d.support.options || []).forEach(function (o, j) {
+              requireField(errors, isString(o.value), supportWhere + " option #" + (j + 1) + " needs a value.");
+              requireField(errors, isString(o.label), supportWhere + " option #" + (j + 1) + " needs a label.");
+              if (isString(o.value)) {
+                if (supportValues[o.value]) errors.push(supportWhere + " has duplicate option value: " + o.value + ".");
+                supportValues[o.value] = true;
+              }
+            });
+            requireField(errors, isString(d.support.correct) && !!supportValues[d.support.correct], supportWhere + ".correct must match one of its option values.");
+            requireField(errors, Array.isArray(d.support.requires), supportWhere + ".requires must be an array of investigation ids.");
+            (d.support.requires || []).forEach(function (r) {
+              requireField(errors, !!investigationIds[r], supportWhere + ".requires references unknown investigation: " + r + ".");
+            });
+          }
+        }
       });
     }
 
@@ -290,6 +312,13 @@
     });
     c.investigations = c.investigations || [];
     c.dds = c.dds || [];
+    c.dds.forEach(function (d) {
+      if (!d) return;
+      d.requires = Array.isArray(d.requires) ? d.requires : [];
+      if (d.support && typeof d.support === "object") {
+        d.support.requires = Array.isArray(d.support.requires) ? d.support.requires : [];
+      }
+    });
     c.treatments = c.treatments || [];
     c.questions = c.questions || [];
     c.attachments = c.attachments || [];

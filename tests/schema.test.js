@@ -125,6 +125,35 @@ test("validate() catches broken references", function () {
   var badAnyOf = helpers.minimalValidCase();
   badAnyOf.scoring.requiredTreatments.push({ id: "lmwh", anyOf: ["lmwh", "ghost-any"], points: -2 });
   hasError(schema.validate(badAnyOf).errors, "scoring.requiredTreatments #2.anyOf references unknown treatment: ghost-any.");
+
+  var badSupportRequires = helpers.minimalValidCase();
+  badSupportRequires.dds[0].support = {
+    options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }],
+    correct: "yes",
+    requires: ["ghost-test"]
+  };
+  hasError(schema.validate(badSupportRequires).errors, "dds #1.support.requires references unknown investigation: ghost-test.");
+});
+
+test("validate() accepts and checks provisional support questions", function () {
+  var valid = helpers.minimalValidCase();
+  valid.dds[0].support = {
+    prompt: "What argues for pulmonary embolism?",
+    options: [{ value: "ctpa", label: "CTPA filling defect" }, { value: "ddimer", label: "D-dimer" }],
+    correct: "ctpa",
+    requires: ["ctpa"]
+  };
+  var accepted = schema.validate(valid);
+  assert.equal(accepted.valid, true);
+  assert.deepEqual(accepted.errors, []);
+
+  var badCorrect = helpers.clone(valid);
+  badCorrect.dds[0].support.correct = "missing";
+  hasError(schema.validate(badCorrect).errors, "dds #1.support.correct must match one of its option values.");
+
+  var duplicate = helpers.clone(valid);
+  duplicate.dds[0].support.options[1].value = "ctpa";
+  hasError(schema.validate(duplicate).errors, "dds #1.support has duplicate option value: ctpa.");
 });
 
 test("validate() warns when correctDiagnosis is missing from dds", function () {

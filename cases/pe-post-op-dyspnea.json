@@ -282,15 +282,15 @@
     {
       "id": "pe",
       "name": "Acute pulmonary embolism",
-      "prompt": "What finding or test confirms or rules this out?",
-      "correct": "ctpa-filling-defect",
+      "prompt": "What argues against acute pulmonary embolism?",
+      "correct": "no-against",
       "requires": [
         "ctpa"
       ],
       "options": [
         {
-          "value": "ctpa-filling-defect",
-          "label": "CTPA shows a filling defect in the right pulmonary artery"
+          "value": "no-against",
+          "label": "Nothing — CTPA shows a filling defect, and hypoxemia with pleuritic pain supports PE"
         },
         {
           "value": "ddimer",
@@ -298,13 +298,38 @@
         },
         {
           "value": "pleuritic",
-          "label": "Pleuritic chest pain after recent knee surgery"
+          "label": "Pleuritic chest pain after recent knee arthroplasty"
         },
         {
           "value": "hypoxia",
           "label": "Hypoxemia and tachycardia"
         }
-      ]
+      ],
+      "support": {
+        "prompt": "What argues for acute pulmonary embolism?",
+        "options": [
+          {
+            "value": "ctpa-filling-defect",
+            "label": "CTPA shows a filling defect in the right pulmonary artery"
+          },
+          {
+            "value": "ddimer",
+            "label": "D-dimer is elevated"
+          },
+          {
+            "value": "pleuritic",
+            "label": "Pleuritic chest pain after recent knee surgery"
+          },
+          {
+            "value": "hypoxia",
+            "label": "Hypoxemia and tachycardia"
+          }
+        ],
+        "correct": "ctpa-filling-defect",
+        "requires": [
+          "ctpa"
+        ]
+      }
     },
     {
       "id": "pneumonia",
@@ -330,7 +355,31 @@
           "value": "trop",
           "label": "Troponin is mildly raised"
         }
-      ]
+      ],
+      "prompt": "What argues against community-acquired pneumonia?",
+      "support": {
+        "prompt": "What argues for community-acquired pneumonia?",
+        "options": [
+          {
+            "value": "support-fever-cough",
+            "label": "Fever, productive cough, and focal crackles"
+          },
+          {
+            "value": "support-no-consolidation",
+            "label": "No consolidation on CXR and she is afebrile"
+          },
+          {
+            "value": "support-pe",
+            "label": "CTPA shows a pulmonary embolism"
+          },
+          {
+            "value": "support-ddimer",
+            "label": "D-dimer is elevated"
+          }
+        ],
+        "correct": "support-fever-cough",
+        "requires": []
+      }
     },
     {
       "id": "acs",
@@ -357,7 +406,31 @@
           "value": "bp",
           "label": "Blood pressure is normal"
         }
-      ]
+      ],
+      "prompt": "What argues against acute coronary syndrome?",
+      "support": {
+        "prompt": "What argues for acute coronary syndrome?",
+        "options": [
+          {
+            "value": "support-chest-pain-risk",
+            "label": "Chest pain with diabetes and cardiovascular risk factors"
+          },
+          {
+            "value": "support-ecg-trop",
+            "label": "ECG shows S1Q3T3, not ischemic changes; troponin is only mildly raised"
+          },
+          {
+            "value": "support-pleuritic",
+            "label": "Pleuritic pain worsened by breathing"
+          },
+          {
+            "value": "support-no-ischemia",
+            "label": "No ischemic ECG changes"
+          }
+        ],
+        "correct": "support-chest-pain-risk",
+        "requires": []
+      }
     },
     {
       "id": "pneumothorax",
@@ -383,7 +456,31 @@
           "value": "rr",
           "label": "Respiratory rate is 28"
         }
-      ]
+      ],
+      "prompt": "What argues against spontaneous pneumothorax?",
+      "support": {
+        "prompt": "What argues for spontaneous pneumothorax?",
+        "options": [
+          {
+            "value": "support-sudden-pleuritic",
+            "label": "Sudden pleuritic chest pain and breathlessness"
+          },
+          {
+            "value": "support-no-air",
+            "label": "Chest X-ray shows no pleural air"
+          },
+          {
+            "value": "support-hypoxia",
+            "label": "Hypoxemia"
+          },
+          {
+            "value": "support-tachypnea",
+            "label": "Respiratory rate is 28"
+          }
+        ],
+        "correct": "support-sudden-pleuritic",
+        "requires": []
+      }
     },
     {
       "id": "aortic",
@@ -409,7 +506,31 @@
           "value": "age",
           "label": "She is 62 years old"
         }
-      ]
+      ],
+      "prompt": "What argues against aortic dissection?",
+      "support": {
+        "prompt": "What argues for aortic dissection?",
+        "options": [
+          {
+            "value": "support-severe-pain-htn",
+            "label": "Severe sudden chest pain with a history of hypertension"
+          },
+          {
+            "value": "support-no-flap",
+            "label": "No intimal flap on CTPA"
+          },
+          {
+            "value": "support-normal-bp",
+            "label": "Blood pressure is normal"
+          },
+          {
+            "value": "support-pleuritic",
+            "label": "Pain is pleuritic"
+          }
+        ],
+        "correct": "support-severe-pain-htn",
+        "requires": []
+      }
     },
     {
       "id": "pericarditis",
@@ -435,7 +556,31 @@
           "value": "afebrile",
           "label": "She is afebrile"
         }
-      ]
+      ],
+      "prompt": "What argues against acute pericarditis?",
+      "support": {
+        "prompt": "What argues for acute pericarditis?",
+        "options": [
+          {
+            "value": "support-positional",
+            "label": "Chest pain that changes with position"
+          },
+          {
+            "value": "support-no-st",
+            "label": "ECG shows no diffuse ST elevation or PR depression"
+          },
+          {
+            "value": "support-afebrile",
+            "label": "She is afebrile"
+          },
+          {
+            "value": "support-trop",
+            "label": "Troponin is mildly raised"
+          }
+        ],
+        "correct": "support-positional",
+        "requires": []
+      }
     },
     {
       "id": "anxiety",
@@ -461,7 +606,31 @@
           "value": "sudden",
           "label": "Symptoms began suddenly"
         }
-      ]
+      ],
+      "prompt": "What argues against anxiety / panic attack?",
+      "support": {
+        "prompt": "What argues for anxiety or a panic attack?",
+        "options": [
+          {
+            "value": "support-anxious-tearful",
+            "label": "Anxious, tearful, tachycardic, and tachypneic"
+          },
+          {
+            "value": "support-objective",
+            "label": "Objective hypoxemia and a filling defect on CTPA"
+          },
+          {
+            "value": "support-sudden",
+            "label": "Symptoms began suddenly"
+          },
+          {
+            "value": "support-pleuritic",
+            "label": "Pleuritic chest pain"
+          }
+        ],
+        "correct": "support-anxious-tearful",
+        "requires": []
+      }
     },
     {
       "id": "edema",
@@ -487,7 +656,33 @@
           "value": "trop",
           "label": "Troponin is mildly raised"
         }
-      ]
+      ],
+      "prompt": "What argues against acute pulmonary edema?",
+      "support": {
+        "prompt": "What argues for acute pulmonary edema?",
+        "options": [
+          {
+            "value": "support-htn-hypoxia",
+            "label": "Hypertension, hypoxemia, and a mildly raised troponin"
+          },
+          {
+            "value": "support-no-infiltrates",
+            "label": "No alveolar infiltrates on CXR and no orthopnea"
+          },
+          {
+            "value": "support-pe",
+            "label": "CTPA shows a pulmonary embolism"
+          },
+          {
+            "value": "support-no-fever",
+            "label": "No fever or productive cough"
+          }
+        ],
+        "correct": "support-htn-hypoxia",
+        "requires": [
+          "cxr"
+        ]
+      }
     },
     {
       "id": "gerd",
@@ -511,7 +706,31 @@
           "value": "age",
           "label": "She is in her sixties"
         }
-      ]
+      ],
+      "prompt": "What argues against gastro-esophageal reflux?",
+      "support": {
+        "prompt": "What argues for gastro-oesophageal reflux?",
+        "options": [
+          {
+            "value": "support-chest-discomfort",
+            "label": "Chest discomfort in a patient with diabetes"
+          },
+          {
+            "value": "support-no-reflux",
+            "label": "No reflux symptoms and pain is pleuritic"
+          },
+          {
+            "value": "support-pleuritic",
+            "label": "Pain is pleuritic, not retrosternal"
+          },
+          {
+            "value": "support-pe",
+            "label": "CTPA shows a pulmonary embolism"
+          }
+        ],
+        "correct": "support-chest-discomfort",
+        "requires": []
+      }
     },
     {
       "id": "migraine",
@@ -535,7 +754,31 @@
           "value": "sudden",
           "label": "Onset was abrupt"
         }
-      ]
+      ],
+      "prompt": "What argues against migraine with aura?",
+      "support": {
+        "prompt": "What argues for migraine with aura?",
+        "options": [
+          {
+            "value": "support-anxious-tachy",
+            "label": "Anxious appearance with tachycardia"
+          },
+          {
+            "value": "support-no-headache",
+            "label": "No headache or visual aura"
+          },
+          {
+            "value": "support-sudden",
+            "label": "Abrupt onset"
+          },
+          {
+            "value": "support-pe",
+            "label": "Hypoxemia and a filling defect on CTPA"
+          }
+        ],
+        "correct": "support-anxious-tachy",
+        "requires": []
+      }
     }
   ],
   "treatments": [

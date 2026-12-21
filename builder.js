@@ -138,13 +138,19 @@
   function addDdRow(data) {
     data = data || {};
     var options = (data.options || []).map(function (o) { return o.value + "|" + o.label; }).join("\n");
+    var support = data.support || {};
+    var supportOptions = (support.options || []).map(function (o) { return o.value + "|" + o.label; }).join("\n");
     var body = '<div class="editor-grid">' +
       fieldInput("dd-id", "Id", data.id, { placeholder: "pneumonia" }) +
       fieldInput("dd-name", "Diagnosis", data.name, { placeholder: "Community-acquired pneumonia" }) +
-      fieldInput("dd-prompt", "Optional guiding question", data.prompt, { full: true, placeholder: "What finding or test best supports or excludes this?" }) +
+      fieldInput("dd-prompt", "Guiding question (argues against)", data.prompt, { full: true, placeholder: "What argues against community-acquired pneumonia?" }) +
       fieldInput("dd-correct", "Correct option value", data.correct, { placeholder: "no-consolidation" }) +
-      fieldInput("dd-requires", "Supporting investigation ids", (data.requires || []).join(", "), { placeholder: "cxr, ecg" }) +
+      fieldInput("dd-requires", "Required investigation ids", (data.requires || []).join(", "), { placeholder: "cxr, ecg" }) +
       fieldInput("dd-options", "Options · value|label per line", options, { full: true, textarea: true, rows: 4, mono: true, placeholder: "no-consolidation|No consolidation on CXR\nfever|She is febrile" }) +
+      fieldInput("dd-support-prompt", "Provisional support question (argues for)", support.prompt, { full: true, placeholder: "What argues for community-acquired pneumonia?" }) +
+      fieldInput("dd-support-correct", "Provisional correct option value", support.correct) +
+      fieldInput("dd-support-requires", "Provisional required investigation ids", (support.requires || []).join(", "), { placeholder: "cxr" }) +
+      fieldInput("dd-support-options", "Provisional options · value|label per line", supportOptions, { full: true, textarea: true, rows: 4, mono: true }) +
       "</div>";
     $("#dd-rows").insertAdjacentHTML("beforeend", rowShell("Differential", body));
   }
@@ -337,6 +343,16 @@
       };
       var prompt = trim(row.querySelector(".dd-prompt").value);
       if (prompt) dd.prompt = prompt;
+      var supportOptions = parsePairs(row.querySelector(".dd-support-options").value);
+      if (supportOptions.length) {
+        dd.support = {
+          correct: trim(row.querySelector(".dd-support-correct").value),
+          requires: parseCsv(row.querySelector(".dd-support-requires").value),
+          options: supportOptions
+        };
+        var supportPrompt = trim(row.querySelector(".dd-support-prompt").value);
+        if (supportPrompt) dd.support.prompt = supportPrompt;
+      }
       return dd;
     });
 
@@ -474,8 +490,10 @@
     }), "No investigations authored.");
     var ddHtml = list(c.dds.map(function (d) {
       var correct = (d.options || []).filter(function (o) { return o.value === d.correct; })[0];
+      var supportCorrect = d.support ? (d.support.options || []).filter(function (o) { return o.value === d.support.correct; })[0] : null;
       return "<strong>" + esc(d.name) + "</strong> — " + esc(correct ? correct.label : d.correct) +
-        (d.requires.length ? " <span class=\"muted\">(requires: " + esc(d.requires.join(", ")) + ")</span>" : "");
+        (d.requires.length ? " <span class=\"muted\">(requires: " + esc(d.requires.join(", ")) + ")</span>" : "") +
+        (d.support ? '<br><span class="muted">If provisional: ' + esc(supportCorrect ? supportCorrect.label : d.support.correct) + "</span>" : "");
     }), "No differentials authored.");
     var qHtml = list(c.questions.map(function (q) {
       var correct = (q.options || []).filter(function (o) { return o.value === q.correct; })[0];
