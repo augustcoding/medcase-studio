@@ -120,3 +120,58 @@ test("computeReview() applies missing requiredTreatment penalties and supports a
     return /No therapeutic anticoagulation|Oxygen for hypoxemia|No appropriate admission|No explicit monitoring/.test(message);
   }));
 });
+
+test("DKA case gives an optimal run 100 and an unsafe run 0", function () {
+  var dka = schema.normalize(helpers.readCase("dka-new-onset-diabetes"));
+  function ddFor(id) {
+    return dka.dds.filter(function (d) { return d.id === id; })[0];
+  }
+  var ddSelected = dka.scoring.keyDds.concat([dka.scoring.correctDiagnosis]);
+  var ddAnswers = {};
+  var supportingTests = {};
+  ddSelected.forEach(function (id) {
+    var dd = ddFor(id);
+    ddAnswers[id] = dd.correct;
+    dd.requires.forEach(function (testId) { supportingTests[testId] = true; });
+  });
+  var orderedIds = dka.investigations
+    .filter(function (t) { return t.value === "High value" || supportingTests[t.id]; })
+    .map(function (t) { return t.id; });
+  var questionAnswers = {};
+  dka.questions.forEach(function (q) { questionAnswers[q.id] = q.correct; });
+  var appropriateTreatments = dka.treatments
+    .filter(function (t) { return t.points > 0; })
+    .map(function (t) { return t.id; });
+
+  var optimal = scoring.computeReview(dka, helpers.baseState({
+    requestedInfo: Object.keys(dka.info),
+    ordered: orderedIds,
+    ddSelected: ddSelected,
+    ddAnswers: ddAnswers,
+    finalDx: dka.scoring.correctDiagnosis,
+    treatments: appropriateTreatments,
+    questionAnswers: questionAnswers
+  }));
+  assert.equal(optimal.score, 100);
+  assert.equal(optimal.grade, "Excellent");
+  assert.equal(optimal.infoScore, 12);
+  assert.equal(optimal.invScore, 30);
+  assert.equal(optimal.ddScore, 20);
+  assert.equal(optimal.dxScore, 15);
+  assert.equal(optimal.txScore, 30);
+  assert.equal(optimal.questionScore, 4);
+  assert.deepEqual(optimal.wrong, []);
+  assert.deepEqual(optimal.missed, []);
+
+  var unsafe = scoring.computeReview(dka, helpers.baseState({
+    requestedInfo: ["hpi"],
+    ordered: ["ctabdomen", "cthead", "bloodcultures", "preg"],
+    ddSelected: ["anxiety", "toxic"],
+    ddAnswers: { anxiety: "anxious", toxic: "acidosis" },
+    finalDx: "anxiety",
+    treatments: ["bicarb", "subq", "discharge", "stopinsulin"],
+    questionAnswers: { "fluid-choice": "dextrose", "potassium-choice": "start" }
+  }));
+  assert.equal(unsafe.score, 0);
+  assert.equal(unsafe.grade, "High-risk gaps");
+});

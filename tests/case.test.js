@@ -12,3 +12,10 @@ test("cases/pe-post-op-dyspnea.json passes validation with zero errors and zero 
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings, []);
 });
+
+test("cases/dka-new-onset-diabetes.json passes validation with zero errors and zero warnings", function () {
+  var result = schema.validate(helpers.readCase("dka-new-onset-diabetes"));
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings, []);
+});

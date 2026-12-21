@@ -6,7 +6,7 @@
 
 - **Project name:** MedCase Studio.
 - **Purpose:** Offline, decision-driven medical education simulations. The learner must request clinical information, order investigations, work through a differential, choose a provisional diagnosis, and build a treatment plan before receiving a scored debrief.
-- **Current stage:** Multi-case platform MVP. One published case (the original PE case) plus unlimited browser-local drafts. No backend, build step, or accounts; static hosting via GitHub Pages from the `docs/` folder. Public copies of the learner pages are synced with `tools/sync-public-docs.mjs`, which excludes the builder so it stays local.
+- **Current stage:** Multi-case platform MVP. Two published cases (the original PE case and a new-onset DKA case) plus unlimited browser-local drafts. No backend, build step, or accounts; static hosting via GitHub Pages from the `docs/` folder. Public copies of the learner pages are synced with `tools/sync-public-docs.mjs`, which excludes the builder so it stays local.
 - **Key upgrade:** Case content is separated from application logic. Cases are versioned JSON documents (`schemaVersion: "1.0.0"`), registered in `cases/manifest.json`, and bundled into `cases/case-bundle.js` for offline `file://` loading. The simulation engine, visual identity, and original clinical content were preserved.
 
 ### Main objectives
@@ -61,7 +61,8 @@ D:\medcase-studio\
 ├── cases\
 │   ├── manifest.json        # Published case registry
 │   ├── case-bundle.js       # GENERATED offline bundle (do not edit by hand)
-│   ├── pe-post-op-dyspnea.json  # Migrated original case, schema v1
+│   ├── pe-post-op-dyspnea.json  # Migrated original PE case, schema v1
+│   ├── dka-new-onset-diabetes.json  # New-onset DKA case, schema v1
 │   └── _extracted.json      # Legacy constants extract used by migration script
 ├── docs\
 │   ├── agents\              # Issue tracker, triage labels, domain docs
@@ -246,6 +247,8 @@ A future backend can replace the internals of these two adapters while leaving `
 
 Browser checks used the OpenCode in-app Chromium preview (no console errors observed):
 
+- Both published cases (`pe-post-op-dyspnea` and `dka-new-onset-diabetes`) pass schema validation with zero errors and zero warnings.
+- DKA optimal run (all info, glucose/β-hydroxybutyrate/VBG/BMP plus supporting tests for every worked differential, key mimics excluded with supporting tests, DKA chosen, appropriate treatments and both checkpoints): **100/100 "Excellent"** with no errors or missed items. Unsafe run: **0/100 "High-risk gaps"**.
 - `simulation.html` loads the PE case dynamically: title, hero, objectives, snapshot, complaint, 5 request buttons, 5 investigation filters, 7 treatment filters.
 - Optimal run (all info, troponin/ABG/ECG/CXR/CTPA, six key mimics excluded with supporting tests, PE chosen, 11 appropriate treatments): **100/100 "Excellent"**, breakdown Info 12 / Tests 30 / Differential 20 / Diagnosis 15 / Treatment 30.
 - Unsafe run (core info only, low-yield tests, weak exclusions, wrong diagnosis, harmful treatments): **14/100 "High-risk gaps"**.
@@ -270,7 +273,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Published cases cannot be edited in the builder; they must be copied to a draft.
 - Dead CSS from the earlier guided version remains in `styles.css`.
 - Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in the sibling `D:\Ds_project` folder, outside this repository.
-- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linter or CI. The public GitHub Pages site excludes `builder.html`/`builder.js` from `docs/` (the repo is public, so the builder code itself is not secret and can be run locally by anyone who clones it).
+- Automated tests cover schema validation/normalization/sanitization, validation of both published case files, `computeReview()` scoring for both cases, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linter or CI. The public GitHub Pages site excludes `builder.html`/`builder.js` from `docs/` (the repo is public, so the builder code itself is not secret and can be run locally by anyone who clones it).
 
 ## 11. Future Backend Considerations
 

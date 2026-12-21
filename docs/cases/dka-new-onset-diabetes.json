@@ -1,0 +1,865 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dka-new-onset-diabetes",
+  "caseCode": "CASE 015",
+  "title": "Thirst, vomiting and weight loss",
+  "specialty": "Endocrinology",
+  "secondarySpecialty": "Emergency medicine",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 15,
+  "description": "A 24-year-old man presents with three days of vomiting and abdominal pain after several weeks of thirst, polyuria, and weight loss. Request information selectively, order targeted tests, work through the differential, and build a safe initial management plan.",
+  "learningObjectives": [
+    "Recognise diabetic ketoacidosis from the clinical picture and biochemistry",
+    "Exclude important mimics of a high anion-gap metabolic acidosis",
+    "Prioritise fluids, potassium, and insulin safely"
+  ],
+  "patientSnapshot": {
+    "ageSex": "24 · Male",
+    "setting": "Emergency dept.",
+    "arrival": "Brought in by partner",
+    "triage": "3 days of vomiting"
+  },
+  "chiefComplaint": {
+    "quote": "I can't stop vomiting and I'm so thirsty.",
+    "meta": [
+      "24-year-old man",
+      "3 days of vomiting",
+      "Drowsy but rousable"
+    ]
+  },
+  "disclaimer": "Fictional case. Educational use only — not clinical advice.",
+  "info": {
+    "hpi": {
+      "label": "History of present illness",
+      "hint": "Ask about the current episode",
+      "html": "<h3>History of present illness</h3><ul class=\"timeline\"><li><span class=\"time\">3 weeks</span><p>Progressive thirst, frequent urination, and about 5 kg of unintentional weight loss. No known diabetes.</p></li><li><span class=\"time\">3 days</span><p>Nausea and repeated vomiting, now unable to keep fluids down. Generalized abdominal pain, worst when vomiting.</p></li><li><span class=\"time\">Today</span><p>Partner noticed drowsiness, deep rapid breathing, and a fruity smell on his breath.</p></li><li><span class=\"time\">Review of systems</span><p>No fever, diarrhea, chest pain, dysuria, headache, or head injury. No toxic ingestion.</p></li></ul>"
+    },
+    "vitals": {
+      "label": "Vital signs",
+      "hint": "Request the nursing observations",
+      "html": "<h3>Vital signs</h3><div class=\"vitals-grid\"><div class=\"vital\"><span class=\"vital-name\">Temperature</span><span class=\"vital-value\">36.7<small>°C</small></span><span class=\"vital-foot\">Oral</span></div><div class=\"vital\"><span class=\"vital-name\">Heart rate</span><span class=\"vital-value\">126<small>bpm</small></span><span class=\"vital-foot\">Regular</span></div><div class=\"vital\"><span class=\"vital-name\">Respiratory rate</span><span class=\"vital-value\">30<small>/min</small></span><span class=\"vital-foot\">Deep</span></div><div class=\"vital\"><span class=\"vital-name\">Blood pressure</span><span class=\"vital-value\">96/60<small>mmHg</small></span><span class=\"vital-foot\">Low</span></div><div class=\"vital\"><span class=\"vital-name\">SpO₂</span><span class=\"vital-value\">98<small>%</small></span><span class=\"vital-foot\">Room air</span></div></div>"
+    },
+    "exam": {
+      "label": "Physical examination",
+      "hint": "Perform and document the exam",
+      "html": "<h3>Physical examination</h3><dl class=\"exam-list\"><div><dt>General</dt><dd>Drowsy but rousable; dry mucous membranes; capillary refill 3 seconds</dd></div><div><dt>Respiratory</dt><dd>Deep, sighing (Kussmaul) breathing; lungs clear to auscultation</dd></div><div><dt>Cardiovascular</dt><dd>Tachycardic; no murmur; warm peripheries with weak pulses</dd></div><div><dt>Abdomen</dt><dd>Diffuse tenderness without rebound or guarding; no organomegaly</dd></div><div><dt>Neurological</dt><dd>Follows commands; no focal deficit or meningism</dd></div></dl>"
+    },
+    "pmh": {
+      "label": "Past medical, family & social history",
+      "hint": "Ask about prior illness, family history, and social context",
+      "html": "<h3>Past medical, family &amp; social history</h3><dl class=\"exam-list\"><div><dt>Diabetes</dt><dd>No known diabetes; brother has type 1 diabetes</dd></div><div><dt>Past history</dt><dd>Otherwise well; no pancreatitis, kidney disease, or previous surgery</dd></div><div><dt>Social</dt><dd>Works in a warehouse; no excess alcohol, illicit drug use, or recent travel</dd></div></dl>"
+    },
+    "meds": {
+      "label": "Medications & allergies",
+      "hint": "Check the drug history and allergies",
+      "html": "<h3>Medications &amp; allergies</h3><dl class=\"exam-list\"><div><dt>Regular medicines</dt><dd>None; no insulin, SGLT2 inhibitor, steroid, or diuretic</dd></div><div><dt>Recent</dt><dd>Paracetamol and an antacid for abdominal pain; no glucose-lowering medication</dd></div><div><dt>Allergies</dt><dd>No known drug allergies</dd></div></dl>"
+    }
+  },
+  "investigations": [
+    {
+      "id": "glucose",
+      "name": "Plasma glucose",
+      "cat": "Laboratory",
+      "points": 6,
+      "value": "High value",
+      "result": "28.4 mmol/L (512 mg/dL) — markedly elevated.",
+      "interpretation": "Severe hyperglycemia.",
+      "teaching": "Hyperglycemia alone does not distinguish DKA from HHS; interpret it with acid-base status and ketones."
+    },
+    {
+      "id": "bhb",
+      "name": "β-hydroxybutyrate",
+      "cat": "Laboratory",
+      "points": 9,
+      "value": "High value",
+      "result": "4.8 mmol/L (reference < 0.6) — markedly elevated.",
+      "interpretation": "Marked ketonemia.",
+      "teaching": "β-hydroxybutyrate is the preferred ketone test in DKA and tracks the response to insulin."
+    },
+    {
+      "id": "vbg",
+      "name": "Venous blood gas",
+      "cat": "Laboratory",
+      "points": 8,
+      "value": "High value",
+      "result": "pH 7.16, pCO₂ 22 mmHg, HCO₃⁻ 9 mmol/L.",
+      "interpretation": "High anion-gap metabolic acidosis with respiratory compensation.",
+      "teaching": "A venous blood gas is adequate to confirm the acidosis and guide monitoring."
+    },
+    {
+      "id": "bmp",
+      "name": "Urea, electrolytes & creatinine",
+      "cat": "Laboratory",
+      "points": 8,
+      "value": "High value",
+      "result": "Na⁺ 130 mmol/L, K⁺ 3.1 mmol/L, Cl⁻ 97 mmol/L, HCO₃⁻ 9 mmol/L, urea 9.4 mmol/L, creatinine 1.15 mg/dL, glucose 28.4 mmol/L; anion gap 24.",
+      "interpretation": "High anion-gap acidosis, hypokalemia, and mild prerenal impairment.",
+      "teaching": "Potassium must be checked before insulin; insulin can precipitously lower serum K⁺."
+    },
+    {
+      "id": "hba1c",
+      "name": "HbA1c",
+      "cat": "Laboratory",
+      "points": 3,
+      "value": "Reasonable",
+      "result": "12.8%.",
+      "interpretation": "Chronic hyperglycemia consistent with newly diagnosed diabetes.",
+      "teaching": "Useful for confirming previously unrecognised diabetes and planning long-term care; it does not diagnose DKA."
+    },
+    {
+      "id": "cbc",
+      "name": "Full blood count",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "Hb 16.4 g/dL, WBC 14.2 ×10⁹/L (neutrophilia), platelets 300 ×10⁹/L.",
+      "interpretation": "Hemoconcentration and stress leukocytosis.",
+      "teaching": "A raised white cell count is common in DKA and does not by itself indicate infection."
+    },
+    {
+      "id": "lipase",
+      "name": "Lipase",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "61 U/L (reference 10–140) — normal.",
+      "interpretation": "No biochemical evidence of acute pancreatitis.",
+      "teaching": "Vomiting and abdominal pain are common in DKA; lipase helps exclude pancreatitis."
+    },
+    {
+      "id": "urinalysis",
+      "name": "Urinalysis",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "Glucose 4+, ketones 3+, nitrites negative, leukocyte esterase negative; 0–2 WBC/hpf.",
+      "interpretation": "Ketonuria and glycosuria without evidence of urinary infection.",
+      "teaching": "Urine dipstick supports the diagnosis but can lag behind blood ketones; β-hydroxybutyrate is more reliable."
+    },
+    {
+      "id": "lactate",
+      "name": "Serum lactate",
+      "cat": "Laboratory",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "2.3 mmol/L.",
+      "interpretation": "Mild hyperlactatemia, likely from dehydration and hypoperfusion.",
+      "teaching": "A mild rise does not explain the large anion gap; trend it after fluids."
+    },
+    {
+      "id": "ecg",
+      "name": "12-lead ECG",
+      "cat": "ECG",
+      "points": 2,
+      "value": "Reasonable",
+      "result": "Sinus tachycardia 126 bpm; flattened T waves with U waves; no ischemic ST changes.",
+      "interpretation": "Tachycardia and hypokalemic features.",
+      "teaching": "Potassium 3.1 mmol/L can produce ECG changes; monitor closely during repletion."
+    },
+    {
+      "id": "lfts",
+      "name": "Liver function tests",
+      "cat": "Laboratory",
+      "points": -1,
+      "value": "Low yield",
+      "result": "ALT 34 U/L, AST 30 U/L, bilirubin 0.6 mg/dL — normal.",
+      "interpretation": "No hepatic dysfunction.",
+      "teaching": "Not needed unless liver disease is suspected; abdominal pain here is explained by DKA."
+    },
+    {
+      "id": "osmol",
+      "name": "Serum osmolality",
+      "cat": "Laboratory",
+      "points": -1,
+      "value": "Low yield",
+      "result": "296 mOsm/kg.",
+      "interpretation": "Not helpful for distinguishing DKA from HHS in this case.",
+      "teaching": "The pH and β-hydroxybutyrate already establish DKA; serum osmolality is primarily used when HHS is suspected."
+    },
+    {
+      "id": "cxr",
+      "name": "Chest X-ray",
+      "cat": "Imaging",
+      "points": -1,
+      "value": "Low yield",
+      "result": "Clear lungs; normal heart size.",
+      "interpretation": "No pneumonia or pulmonary edema.",
+      "teaching": "No respiratory symptoms or hypoxemia; chest X-ray is not indicated routinely."
+    },
+    {
+      "id": "ctabdomen",
+      "name": "CT abdomen / pelvis",
+      "cat": "Imaging",
+      "points": -2,
+      "value": "Low yield",
+      "result": "No acute surgical pathology; no free air or appendiceal inflammation.",
+      "interpretation": "No structural cause for abdominal pain.",
+      "teaching": "DKA can mimic a surgical abdomen; with diffuse tenderness and no peritonism, CT delays treatment and is not indicated."
+    },
+    {
+      "id": "cthead",
+      "name": "CT head",
+      "cat": "Imaging",
+      "points": -2,
+      "value": "Unnecessary",
+      "result": "Normal.",
+      "interpretation": "No intracranial cause for drowsiness.",
+      "teaching": "Drowsiness with a clear metabolic explanation and no focal deficit does not require head CT."
+    },
+    {
+      "id": "bloodcultures",
+      "name": "Blood cultures",
+      "cat": "Laboratory",
+      "points": -2,
+      "value": "Unnecessary",
+      "result": "No growth at 48 hours.",
+      "interpretation": "Negative.",
+      "teaching": "Afebrile with no infectious source; blood cultures are not routine in DKA without signs of sepsis."
+    },
+    {
+      "id": "preg",
+      "name": "β-hCG",
+      "cat": "Laboratory",
+      "points": -2,
+      "value": "Unnecessary",
+      "result": "Not applicable — patient is male.",
+      "interpretation": "No indication.",
+      "teaching": "Order sets should be adapted to the patient; testing β-hCG is not indicated here."
+    }
+  ],
+  "dds": [
+    {
+      "id": "dka",
+      "name": "Diabetic ketoacidosis",
+      "prompt": "Which combination confirms diabetic ketoacidosis?",
+      "correct": "triad",
+      "requires": [
+        "bmp",
+        "vbg",
+        "bhb"
+      ],
+      "options": [
+        {
+          "value": "triad",
+          "label": "Hyperglycemia, high anion-gap metabolic acidosis, and β-hydroxybutyrate 4.8 mmol/L"
+        },
+        {
+          "value": "glucose",
+          "label": "Plasma glucose is 28.4 mmol/L"
+        },
+        {
+          "value": "urine",
+          "label": "Urine dipstick is positive for ketones"
+        },
+        {
+          "value": "vomiting",
+          "label": "Three days of vomiting and weight loss"
+        }
+      ]
+    },
+    {
+      "id": "gastro",
+      "name": "Gastroenteritis with dehydration",
+      "prompt": "What best argues against simple gastroenteritis?",
+      "correct": "ketoacidosis",
+      "requires": [
+        "bmp",
+        "bhb"
+      ],
+      "options": [
+        {
+          "value": "ketoacidosis",
+          "label": "Glucose 28.4 mmol/L and β-hydroxybutyrate 4.8 mmol/L point to insulin deficiency, not simple gastroenteritis"
+        },
+        {
+          "value": "vomiting",
+          "label": "He has vomited for three days"
+        },
+        {
+          "value": "ketonuria",
+          "label": "Urine dipstick shows ketones"
+        },
+        {
+          "value": "dehydration",
+          "label": "He is tachycardic and has dry mucous membranes"
+        }
+      ]
+    },
+    {
+      "id": "pancreatitis",
+      "name": "Acute pancreatitis",
+      "prompt": "What argues against acute pancreatitis?",
+      "correct": "normal-lipase",
+      "requires": [
+        "lipase"
+      ],
+      "options": [
+        {
+          "value": "normal-lipase",
+          "label": "Lipase is normal at 61 U/L"
+        },
+        {
+          "value": "pain",
+          "label": "He has epigastric pain and vomiting"
+        },
+        {
+          "value": "glucose",
+          "label": "Glucose is elevated"
+        },
+        {
+          "value": "ketones",
+          "label": "Urine ketones are positive"
+        }
+      ]
+    },
+    {
+      "id": "surgical",
+      "name": "Surgical abdomen / appendicitis",
+      "prompt": "What best argues against a surgical abdomen?",
+      "correct": "no-peritonism",
+      "requires": [],
+      "options": [
+        {
+          "value": "no-peritonism",
+          "label": "Diffuse tenderness without rebound or guarding, and symptoms are explained by DKA"
+        },
+        {
+          "value": "pain",
+          "label": "He has abdominal pain and vomiting"
+        },
+        {
+          "value": "wbc",
+          "label": "White cell count is raised"
+        },
+        {
+          "value": "tachycardia",
+          "label": "Heart rate is 126 bpm"
+        }
+      ]
+    },
+    {
+      "id": "sepsis",
+      "name": "Sepsis",
+      "prompt": "What argues against sepsis as the primary problem?",
+      "correct": "no-sepsis-source",
+      "requires": [
+        "cbc",
+        "urinalysis"
+      ],
+      "options": [
+        {
+          "value": "no-sepsis-source",
+          "label": "Afebrile with normal urinalysis and no infectious source; leukocytosis fits the stress response"
+        },
+        {
+          "value": "wbc",
+          "label": "White cell count is raised"
+        },
+        {
+          "value": "tachy",
+          "label": "Heart rate is 126 bpm"
+        },
+        {
+          "value": "lactate",
+          "label": "Lactate is mildly raised"
+        }
+      ]
+    },
+    {
+      "id": "hhs",
+      "name": "Hyperosmolar hyperglycemic state",
+      "prompt": "What distinguishes this from HHS?",
+      "correct": "ketoacidosis",
+      "requires": [
+        "vbg",
+        "bhb"
+      ],
+      "options": [
+        {
+          "value": "ketoacidosis",
+          "label": "pH 7.16 and β-hydroxybutyrate 4.8 mmol/L indicate ketoacidosis, not HHS"
+        },
+        {
+          "value": "glucose",
+          "label": "Glucose is 28.4 mmol/L"
+        },
+        {
+          "value": "dehydration",
+          "label": "He is dehydrated and tachycardic"
+        },
+        {
+          "value": "age",
+          "label": "Hyperosmolar state is more common in older adults"
+        }
+      ]
+    },
+    {
+      "id": "starvation",
+      "name": "Starvation or alcoholic ketoacidosis",
+      "prompt": "What argues against starvation or alcoholic ketoacidosis?",
+      "correct": "marked-hyperglycemia",
+      "requires": [
+        "bmp",
+        "bhb"
+      ],
+      "options": [
+        {
+          "value": "marked-hyperglycemia",
+          "label": "Marked hyperglycemia (28.4 mmol/L) is not typical of starvation or alcoholic ketoacidosis"
+        },
+        {
+          "value": "vomiting",
+          "label": "He has been vomiting and unable to eat"
+        },
+        {
+          "value": "ketones",
+          "label": "β-hydroxybutyrate is high"
+        },
+        {
+          "value": "acidosis",
+          "label": "There is a high anion-gap metabolic acidosis"
+        }
+      ]
+    },
+    {
+      "id": "lactic",
+      "name": "Primary lactic acidosis",
+      "prompt": "What argues against lactic acidosis as the main cause?",
+      "correct": "mild-lactate",
+      "requires": [
+        "lactate",
+        "bmp"
+      ],
+      "options": [
+        {
+          "value": "mild-lactate",
+          "label": "Lactate is only 2.3 mmol/L and cannot explain the anion gap of 24"
+        },
+        {
+          "value": "tachy",
+          "label": "He is tachycardic and hypotensive"
+        },
+        {
+          "value": "dehydration",
+          "label": "He is clinically dehydrated"
+        },
+        {
+          "value": "ketoacidosis",
+          "label": "β-hydroxybutyrate is high"
+        }
+      ]
+    },
+    {
+      "id": "anxiety",
+      "name": "Anxiety / hyperventilation",
+      "prompt": "What argues against primary anxiety or hyperventilation?",
+      "correct": "kussmaul",
+      "requires": [],
+      "options": [
+        {
+          "value": "kussmaul",
+          "label": "Deep breathing is Kussmaul compensation for a pH of 7.16, not primary anxiety"
+        },
+        {
+          "value": "anxious",
+          "label": "He appears anxious"
+        },
+        {
+          "value": "tachy",
+          "label": "He is tachycardic"
+        },
+        {
+          "value": "vomiting",
+          "label": "He has been vomiting"
+        }
+      ]
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic alcohol ingestion",
+      "prompt": "What argues against toxic alcohol poisoning?",
+      "correct": "ketones-glucose",
+      "requires": [
+        "bmp",
+        "bhb"
+      ],
+      "options": [
+        {
+          "value": "ketones-glucose",
+          "label": "Strongly positive β-hydroxybutyrate with marked hyperglycemia and no toxic exposure"
+        },
+        {
+          "value": "acidosis",
+          "label": "High anion-gap acidosis"
+        },
+        {
+          "value": "vomiting",
+          "label": "Vomiting and dehydration"
+        },
+        {
+          "value": "gcs",
+          "label": "Drowsy but rousable"
+        }
+      ]
+    },
+    {
+      "id": "addison",
+      "name": "Adrenal crisis",
+      "prompt": "What argues against an adrenal crisis?",
+      "correct": "hyperkalemia-hypoglycemia",
+      "requires": [
+        "bmp"
+      ],
+      "options": [
+        {
+          "value": "hyperkalemia-hypoglycemia",
+          "label": "Potassium is low and glucose is high; adrenal crisis typically causes hyperkalemia and hypoglycemia"
+        },
+        {
+          "value": "vomiting",
+          "label": "Vomiting and hypotension"
+        },
+        {
+          "value": "acidosis",
+          "label": "Metabolic acidosis"
+        },
+        {
+          "value": "dehydration",
+          "label": "Dehydration"
+        }
+      ]
+    }
+  ],
+  "treatments": [
+    {
+      "id": "fluids",
+      "name": "Isotonic crystalloid bolus, then reassess and repeat",
+      "cat": "Fluids & electrolytes",
+      "points": 8,
+      "value": "Appropriate",
+      "teaching": "DKA causes profound volume depletion; isotonic crystalloid is the first priority."
+    },
+    {
+      "id": "potassium",
+      "name": "Potassium chloride repletion before insulin (K⁺ 3.1)",
+      "cat": "Fluids & electrolytes",
+      "points": 8,
+      "value": "Appropriate",
+      "teaching": "With K⁺ below 3.3 mmol/L, replete potassium and reassess before starting insulin."
+    },
+    {
+      "id": "dextrose",
+      "name": "Add 5% dextrose to IV fluids when glucose falls below 13.9 mmol/L",
+      "cat": "Fluids & electrolytes",
+      "points": 4,
+      "value": "Appropriate",
+      "teaching": "Dextrose prevents hypoglycemia while insulin continues to clear ketones and close the anion gap."
+    },
+    {
+      "id": "bicarb",
+      "name": "Routine sodium bicarbonate infusion",
+      "cat": "Fluids & electrolytes",
+      "points": -8,
+      "value": "Problematic",
+      "teaching": "Bicarbonate is not routine in DKA; it can worsen hypokalemia and does not improve outcomes except in severe acidemia."
+    },
+    {
+      "id": "phosphate",
+      "name": "Routine phosphate replacement",
+      "cat": "Fluids & electrolytes",
+      "points": -2,
+      "value": "Low value",
+      "teaching": "Phosphate is not replaced routinely; consider it only for severe hypophosphatemia or cardiac/respiratory compromise."
+    },
+    {
+      "id": "insulin",
+      "name": "IV regular insulin infusion (0.1 units/kg/h)",
+      "cat": "Insulin",
+      "points": 8,
+      "value": "Appropriate",
+      "teaching": "Start the insulin infusion after initial fluids and potassium assessment."
+    },
+    {
+      "id": "insulinbolus",
+      "name": "IV insulin bolus before starting fluids",
+      "cat": "Insulin",
+      "points": -3,
+      "value": "Problematic",
+      "teaching": "A bolus is unnecessary and may worsen hypokalemia and hypotension before volume resuscitation."
+    },
+    {
+      "id": "subq",
+      "name": "Subcutaneous sliding-scale insulin alone",
+      "cat": "Insulin",
+      "points": -8,
+      "value": "Unsafe",
+      "teaching": "Subcutaneous sliding-scale insulin is inadequate for DKA; an IV infusion is required."
+    },
+    {
+      "id": "stopinsulin",
+      "name": "Stop insulin once glucose reaches normal",
+      "cat": "Insulin",
+      "points": -8,
+      "value": "Unsafe",
+      "teaching": "Continue insulin with dextrose until ketoacidosis resolves (closed anion gap, pH > 7.3, β-hydroxybutyrate < 0.6 mmol/L)."
+    },
+    {
+      "id": "monitor",
+      "name": "Hourly capillary glucose and potassium monitoring",
+      "cat": "Monitoring",
+      "points": 5,
+      "value": "Appropriate",
+      "teaching": "Frequent glucose and potassium checks are essential during insulin therapy."
+    },
+    {
+      "id": "ecgmonitor",
+      "name": "Continuous cardiac monitoring",
+      "cat": "Monitoring",
+      "points": 3,
+      "value": "Reasonable",
+      "teaching": "Reasonable with hypokalemia and ECG changes while potassium is corrected."
+    },
+    {
+      "id": "recheck",
+      "name": "Recheck electrolytes, renal function, and acid-base status regularly",
+      "cat": "Monitoring",
+      "points": 3,
+      "value": "Reasonable",
+      "teaching": "Serial tests track resolution of the anion gap and guide dextrose and potassium adjustment."
+    },
+    {
+      "id": "admiticu",
+      "name": "Admit to ICU / high-dependency unit",
+      "cat": "Disposition",
+      "points": 6,
+      "value": "Appropriate",
+      "teaching": "DKA requiring an insulin infusion and frequent electrolyte monitoring needs a monitored bed."
+    },
+    {
+      "id": "ward",
+      "name": "Admit to a general ward without an insulin infusion",
+      "cat": "Disposition",
+      "points": -6,
+      "value": "Unsafe",
+      "teaching": "A general ward without an insulin infusion and frequent monitoring is not appropriate for DKA."
+    },
+    {
+      "id": "discharge",
+      "name": "Discharge home with oral fluids",
+      "cat": "Disposition",
+      "points": -10,
+      "value": "Unsafe",
+      "teaching": "DKA is a medical emergency requiring inpatient treatment."
+    },
+    {
+      "id": "precipitant",
+      "name": "Look for and treat a precipitant",
+      "cat": "Additional",
+      "points": 3,
+      "value": "Reasonable",
+      "teaching": "New-onset diabetes is the likely precipitant here; still assess for infection, infarction, and other triggers."
+    },
+    {
+      "id": "education",
+      "name": "Diabetes education and insulin skills before discharge",
+      "cat": "Additional",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "New insulin-dependent diabetes requires practical education and a clear follow-up plan."
+    },
+    {
+      "id": "endoref",
+      "name": "Endocrinology / diabetes team review",
+      "cat": "Additional",
+      "points": 2,
+      "value": "Reasonable",
+      "teaching": "Specialist input supports insulin initiation, sick-day rules, and ongoing type 1 diabetes care."
+    }
+  ],
+  "provisionalOptions": [
+    {
+      "id": "dka",
+      "name": "Diabetic ketoacidosis"
+    },
+    {
+      "id": "gastro",
+      "name": "Gastroenteritis with dehydration"
+    },
+    {
+      "id": "pancreatitis",
+      "name": "Acute pancreatitis"
+    },
+    {
+      "id": "surgical",
+      "name": "Surgical abdomen / appendicitis"
+    },
+    {
+      "id": "sepsis",
+      "name": "Sepsis"
+    },
+    {
+      "id": "hhs",
+      "name": "Hyperosmolar hyperglycemic state"
+    },
+    {
+      "id": "starvation",
+      "name": "Starvation or alcoholic ketoacidosis"
+    },
+    {
+      "id": "lactic",
+      "name": "Primary lactic acidosis"
+    },
+    {
+      "id": "anxiety",
+      "name": "Anxiety / hyperventilation"
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic alcohol ingestion"
+    },
+    {
+      "id": "addison",
+      "name": "Adrenal crisis"
+    },
+    {
+      "id": "other",
+      "name": "Other / uncertain"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fluid-choice",
+      "prompt": "Which initial fluid strategy is most appropriate?",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Isotonic crystalloid (0.9% saline or balanced crystalloid), reassessing and repeating according to hemodynamics"
+        },
+        {
+          "value": "dextrose",
+          "label": "5% dextrose in water as the first resuscitation fluid"
+        },
+        {
+          "value": "restrict",
+          "label": "Restrict fluids until the glucose falls"
+        },
+        {
+          "value": "bicarb",
+          "label": "Sodium bicarbonate infusion as first-line therapy"
+        }
+      ],
+      "correct": "balanced",
+      "explanation": "DKA causes profound volume depletion; isotonic crystalloid is first. Dextrose is added later when glucose falls, and bicarbonate is not routine.",
+      "points": 2
+    },
+    {
+      "id": "potassium-choice",
+      "prompt": "His potassium is 3.1 mmol/L. What should be done before starting the insulin infusion?",
+      "options": [
+        {
+          "value": "replete",
+          "label": "Replete potassium and confirm K⁺ is above 3.3 mmol/L"
+        },
+        {
+          "value": "start",
+          "label": "Start insulin immediately; potassium will correct itself"
+        },
+        {
+          "value": "bicarb",
+          "label": "Give bicarbonate to shift potassium into cells"
+        },
+        {
+          "value": "hold",
+          "label": "Withhold all fluids until potassium is normal"
+        }
+      ],
+      "correct": "replete",
+      "explanation": "Insulin shifts potassium into cells and can precipitate dangerous hypokalemia. Replete potassium first and monitor closely.",
+      "points": 2
+    }
+  ],
+  "attachments": [],
+  "scoring": {
+    "correctDiagnosis": "dka",
+    "requiredInfo": [
+      "hpi",
+      "vitals",
+      "exam"
+    ],
+    "keyDds": [
+      "gastro",
+      "pancreatitis",
+      "surgical",
+      "sepsis",
+      "hhs",
+      "starvation",
+      "lactic"
+    ],
+    "minWorkedDd": 2,
+    "normalization": {
+      "offset": 75,
+      "divisor": 186
+    },
+    "clamps": {
+      "inv": [
+        -20,
+        30
+      ],
+      "dd": [
+        -10,
+        20
+      ],
+      "tx": [
+        -30,
+        30
+      ]
+    },
+    "infoPoints": {
+      "core": 3,
+      "pmh": 2,
+      "other": 1
+    },
+    "missedHighValuePenalty": {
+      "default": 3,
+      "glucose": 4,
+      "bhb": 6,
+      "vbg": 5,
+      "bmp": 5
+    },
+    "infoWeights": {
+      "hpi": 3,
+      "vitals": 3,
+      "exam": 3,
+      "pmh": 2,
+      "meds": 1
+    },
+    "requiredTreatments": [
+      {
+        "id": "fluids",
+        "points": -6,
+        "message": "No initial fluid resuscitation was planned."
+      },
+      {
+        "id": "insulin",
+        "points": -8,
+        "message": "No IV insulin infusion was planned."
+      },
+      {
+        "id": "potassium",
+        "points": -8,
+        "message": "Potassium was not repleted before insulin despite K⁺ 3.1 mmol/L."
+      },
+      {
+        "id": "monitor",
+        "points": -4,
+        "message": "No explicit glucose and potassium monitoring plan was chosen."
+      },
+      {
+        "id": "admiticu",
+        "points": -4,
+        "message": "No appropriate monitored-bed admission was planned."
+      }
+    ]
+  },
+  "teachingNote": "In DKA, start with isotonic crystalloid and check potassium before insulin. With K⁺ 3.1 mmol/L, replete potassium first. Then use an IV insulin infusion with hourly glucose and potassium monitoring, add dextrose when glucose falls, and continue insulin until the ketoacidosis resolves. Bicarbonate, routine phosphate, and subcutaneous sliding-scale insulin are not appropriate routine care."
+}

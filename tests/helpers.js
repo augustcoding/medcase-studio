@@ -55,8 +55,12 @@ function loadProgressStore(options) {
   return { progress: window.MedCaseProgress, storage: storage, window: window };
 }
 
+function readCase(id) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "cases", id + ".json"), "utf8"));
+}
+
 function readPublishedCase() {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, "cases", "pe-post-op-dyspnea.json"), "utf8"));
+  return readCase("pe-post-op-dyspnea");
 }
 
 function minimalValidCase() {
@@ -164,6 +168,7 @@ module.exports = {
   loadScoring: loadScoring,
   createStorage: createStorage,
   loadProgressStore: loadProgressStore,
+  readCase: readCase,
   readPublishedCase: readPublishedCase,
   minimalValidCase: minimalValidCase,
   baseState: baseState

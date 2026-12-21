@@ -7,7 +7,7 @@ A decision-driven medical education platform built with plain HTML, CSS, and Jav
 Open any page directly in Google Chrome:
 
 - `index.html` — the **case library** and home page. It lists every published case and local draft; click a case card to start it.
-- `simulation.html` — the case simulation. Add `?case=<case-id>` to open a specific case (for example `simulation.html?case=pe-post-op-dyspnea`).
+- `simulation.html` — the case simulation. Add `?case=<case-id>` to open a specific case (for example `simulation.html?case=pe-post-op-dyspnea` or `simulation.html?case=dka-new-onset-diabetes`).
 - `library.html` — redirects to `index.html`; old library links keep working.
 - `builder.html` — author cases as local drafts, validate, preview, and export JSON. This page is for local authoring and is **not** published on the public site.
 
@@ -23,6 +23,11 @@ Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/>. Th
 - The builder remains available locally by opening `builder.html` from the repository. Draft cards in the library show their **Edit** link only when the builder is available (`file://` or localhost). It is not secret code — anyone who clones the public repository can run it locally — but it is not deployed or linked from the public pages.
 - After changing public files or cases, run `node tools/sync-public-docs.mjs`, run `node --test`, and push to `main`; GitHub Pages republishes from `docs/`.
 - Drafts and learner progress remain local to each browser. They do not sync between devices.
+
+## Published cases
+
+- **Sudden shortness of breath** (`pe-post-op-dyspnea`) — intermediate pulmonology/emergency case: post-operative dyspnea, risk stratification, and anticoagulation.
+- **Thirst, vomiting and weight loss** (`dka-new-onset-diabetes`) — intermediate endocrinology/emergency case: new-onset diabetic ketoacidosis, high anion-gap acidosis, hypokalemia, and initial management.
 
 ## The simulation
 
@@ -117,7 +122,7 @@ The zero-dependency test suite uses Node.js built-ins only (`node:test` and `nod
 node --test
 ```
 
-It lives in `tests/` and covers `case-schema.js`, `cases/pe-post-op-dyspnea.json`, pure scoring in `scoring.js`, and learner progress persistence in `progress-store.js`. The browser app still loads `scoring.js` as a classic script, so `file://` use is unchanged.
+It lives in `tests/` and covers `case-schema.js`, both published case files, pure scoring in `scoring.js` (including optimal and unsafe runs for each case), and learner progress persistence in `progress-store.js`. The browser app still loads `scoring.js` as a classic script, so `file://` use is unchanged.
 
 ## Storage
 

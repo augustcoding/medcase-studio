@@ -11,6 +11,15 @@
       "difficulty": "Intermediate",
       "description": "A 62-year-old woman with abrupt breathlessness and pleuritic chest pain five days after knee arthroplasty.",
       "estimatedMinutes": 15
+    },
+    {
+      "id": "dka-new-onset-diabetes",
+      "file": "dka-new-onset-diabetes.json",
+      "title": "Thirst, vomiting and weight loss",
+      "specialty": "Endocrinology",
+      "difficulty": "Intermediate",
+      "description": "A 24-year-old man with three days of vomiting and abdominal pain after weeks of thirst, polyuria, and weight loss.",
+      "estimatedMinutes": 15
     }
   ]
 }
