@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="An interactive medical simulation where you decide what to ask, investigate, and treat." />
   <title>Case simulation — MedCase Studio</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -38,13 +38,12 @@
     </section>
 
     <div class="layout">
-      <aside class="sidebar" aria-label="Case navigation">
+      <aside class="sidebar" aria-label="Case progress">
         <div class="progress-block">
           <div class="progress-top"><span>Your progress</span><strong id="progress-label">0%</strong></div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
           <p id="progress-caption">Step 1 of 5 · Chief complaint</p>
         </div>
-        <ol class="step-list" id="step-list"></ol>
         <div class="sidebar-tip">
           <span aria-hidden="true">✦</span>
           <p>Every piece of information, test, and treatment is chosen by you. Nothing appears until you ask for it.</p>
@@ -242,6 +241,6 @@
   <script src="case-store.js"></script>
   <script src="progress-store.js"></script>
   <script src="scoring.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

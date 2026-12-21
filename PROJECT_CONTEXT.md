@@ -92,7 +92,7 @@ D:\medcase-studio\
 
 ### Init order in `app.js`
 
-`buildStepList()` → `applyCaseMeta()` → `buildRequestGrid()` → `buildFilters("#inv-filters", INVESTIGATIONS)` → `buildFilters("#tx-filters", TREATMENTS)` → `renderInfo()` → `renderInvestigations()` → `renderDD()` → `renderQuestions()` → `renderTreatments()` → `showStep(state.step, false)`.
+`applyCaseMeta()` → `buildRequestGrid()` → `buildFilters("#inv-filters", INVESTIGATIONS)` → `buildFilters("#tx-filters", TREATMENTS)` → `renderInfo()` → `renderInvestigations()` → `renderDD()` → `renderQuestions()` → `renderTreatments()` → `showStep(state.step, false)`.
 
 `applyCaseMeta()` sets document title, hero copy, pills, learning objectives, patient snapshot, disclaimer, complaint, and the info prompt from the active case. Without these calls the shell stays at its static "Loading case…" placeholders.
 
@@ -110,7 +110,7 @@ Saved per case in `medcase-progress-v1`. On load, arrays/objects are revalidated
 
 ### Gates
 
-- Step 0: all `scoring.requiredInfo` ids requested.
+- Step 0: always passes — the learner may continue from the chief complaint without requesting all (or any) information; unrequested core sections only affect the score.
 - Step 1: at least one investigation ordered.
 - Step 2: `finalDx` set, at least `scoring.minWorkedDd` bucket diagnoses answered, and all authored `questions` answered.
 - Step 3: at least one treatment or custom action.
@@ -185,6 +185,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - Searchable/filterable investigation and treatment catalogues.
 - Differential bucket, one-at-a-time walkthrough, provisional picker with starred bucket chip.
 - Optional decision-checkpoint questions with explanations.
+- Steps are strictly sequential through **Previous** / **Continue** buttons; the old clickable step-list/sidebar step navigation was removed so learners cannot jump ahead. The progress block shows current step and percentage (step 1 = 20%, review = 100%).
 - Per-case progress, print, reset/replay, toast.
 - Header has exactly two actions: **Reset case** (confirm, clear this case's answers, restart at step 1) and **Exit case** (link back to `index.html`, the case library; progress is saved automatically). There is no present mode.
 - Scored review with detailed tables, domain breakdowns, teaching note.
@@ -223,7 +224,7 @@ A future backend can replace the internals of these two adapters while leaving `
 ## 7. UI/UX Design
 
 - Design tokens in `:root` unchanged from the original app: `--bg #0b1220`, `--bg-soft #0e1728`, `--surface #142033`, `--surface-2 #19273e`, `--surface-3 #1e2e49`, `--border rgba(151,176,210,.14)`, `--border-strong rgba(151,176,210,.28)`, `--text #eaf1fb`, `--muted #9bb0cc`, `--muted-2 #7489a6`, `--accent #2dd4bf`, `--accent-2 #38bdf8`, `--accent-deep #0f766e`, `--blue #60a5fa`, `--warn #fbbf24`, `--danger #fb7185`, `--success #34d399`, radii 18px/12px, `--font` system sans, `--mono` numeric stack.
-- Shared top bar with brand and "Multi-case edition" tag (tag hidden on phones). The simulation header has only **Reset case** and **Exit case** (two equal buttons on phones); the library header has no navigation actions; the local builder and 404 pages have a single **Case library** link. There is no present mode or mobile page nav row.
+- Shared top bar with brand and "Multi-case edition" tag (tag hidden on phones). The simulation header has only **Reset case** and **Exit case** (two equal buttons on phones); the library header has no navigation actions; the local builder and 404 pages have a single **Case library** link. There is no present mode, mobile page nav row, or clickable step list.
 - Case builder is local-only and excluded from the public GitHub Pages deployment.
 - Library: hero, toolbar, 3-column case grid (2 columns ≤1050px, 1 column ≤640px).
 - Builder: sticky toolbar and left section nav; panel area collapses to a horizontal scroll nav ≤900px; editor grids collapse to one column ≤640px.

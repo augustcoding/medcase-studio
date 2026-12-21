@@ -107,7 +107,8 @@
     return state.ddSelected.filter(function (id) { return !!state.ddAnswers[id]; }).length;
   }
   function gate(step) {
-    if (step === 0) return REQUIRED_INFO.every(function (id) { return state.requestedInfo.indexOf(id) !== -1; });
+    // Chief complaint is always skippable: the learner may continue without requesting everything.
+    if (step === 0) return true;
     if (step === 1) return state.ordered.length > 0;
     if (step === 2) return !!state.finalDx && workedCount() >= MIN_WORKED_DD &&
       QUESTIONS.every(function (q) { return !!state.questionAnswers[q.id]; });
@@ -115,36 +116,15 @@
     return true;
   }
 
-  var stepList = $("#step-list"), sections = $$(".step");
+  var sections = $$(".step");
   var prevBtn = $("#prev-btn"), nextBtn = $("#next-btn"), navStatus = $("#nav-status");
   var progressFill = $("#progress-fill"), progressLabel = $("#progress-label"), progressCaption = $("#progress-caption");
 
-  function buildStepList() {
-    stepList.innerHTML = STEP_LABELS.map(function (label, i) {
-      return '<li class="step-item"><button class="step-link" type="button" data-step="' + i + '"><span class="step-num">' + (i + 1) + '</span><span class="step-label">' + label + "</span></button></li>";
-    }).join("");
-    $$(".step-link", stepList).forEach(function (btn) {
-      btn.addEventListener("click", function () { showStep(Number(btn.getAttribute("data-step"))); });
-    });
-  }
-
-  function completedCount() {
-    var n = [0, 1, 2, 3].filter(gate).length;
-    if (state.reviewSeen) n += 1;
-    return n;
-  }
-
   function updateProgress() {
-    var pct = Math.round((completedCount() / TOTAL_STEPS) * 100);
+    var pct = Math.round(((state.step + 1) / TOTAL_STEPS) * 100);
     progressFill.style.width = pct + "%";
     progressLabel.textContent = pct + "%";
     progressCaption.textContent = "Step " + (state.step + 1) + " of " + TOTAL_STEPS + " · " + STEP_LABELS[state.step];
-    $$(".step-link", stepList).forEach(function (btn, i) {
-      btn.classList.toggle("is-active", i === state.step);
-      btn.classList.toggle("is-complete", i < state.step && gate(i));
-      btn.setAttribute("aria-current", i === state.step ? "step" : "false");
-      $(".step-num", btn).textContent = i < state.step && gate(i) ? "✓" : String(i + 1);
-    });
   }
 
   function showStep(index, scroll) {
@@ -204,8 +184,8 @@
     $("#complaint-quote").textContent = "“" + (activeCase.chiefComplaint || {}).quote + "”";
     $("#complaint-meta").innerHTML = ((activeCase.chiefComplaint || {}).meta || []).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
     $("#info-prompt").textContent = "Choose what to ask or review. " +
-      (REQUIRED_INFO.length ? "Required here: " + REQUIRED_INFO.map(function (id) { return (INFO[id] || {}).label || id; }).join(", ") + ". " : "") +
-      "The rest are your clinical judgement.";
+      (REQUIRED_INFO.length ? "Core sections affect your score: " + REQUIRED_INFO.map(function (id) { return (INFO[id] || {}).label || id; }).join(", ") + ". " : "") +
+      "You can continue at any time; the rest are your clinical judgement.";
   }
 
   function buildRequestGrid() {
@@ -247,9 +227,9 @@
 
     var missing = REQUIRED_INFO.filter(function (id) { return state.requestedInfo.indexOf(id) === -1; });
     if (!missing.length) {
-      setFeedback($("#info-feedback"), "good", "Required information gathered. You can still request the optional sections — your call.");
+      setFeedback($("#info-feedback"), "good", "Core information gathered. You can still request the optional sections — your call.");
     } else {
-      setFeedback($("#info-feedback"), "", "Required before continuing: " + missing.map(function (id) { return ((INFO[id] || {}).label || id).toLowerCase(); }).join(", ") + ".");
+      setFeedback($("#info-feedback"), "", "Not yet requested (affects your score, but you can continue): " + missing.map(function (id) { return ((INFO[id] || {}).label || id).toLowerCase(); }).join(", ") + ".");
     }
   }
 
@@ -672,7 +652,6 @@
   $("#print-btn").addEventListener("click", function () { window.print(); });
 
   /* ---------- Init ---------- */
-  buildStepList();
   applyCaseMeta();
   buildRequestGrid();
   buildFilters("#inv-filters", INVESTIGATIONS);

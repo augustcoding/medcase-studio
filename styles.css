@@ -136,23 +136,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 .progress-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin: 10px 0 8px; }
 .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .35s ease; }
 #progress-caption { margin: 0; font-size: 11.5px; color: var(--muted-2); }
-.step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.step-item { width: 100%; }
-.step-link {
-  width: 100%; display: flex; align-items: center; gap: 11px; text-align: left;
-  background: transparent; border: 1px solid transparent; color: var(--muted);
-  padding: 10px 11px; border-radius: 10px; cursor: pointer; transition: all .16s ease;
-}
-.step-link:hover { background: rgba(255,255,255,.04); color: var(--text); }
-.step-link.is-active { background: rgba(45,212,191,.10); border-color: rgba(45,212,191,.28); color: var(--text); }
-.step-link.is-complete .step-num { background: rgba(52,211,153,.16); border-color: rgba(52,211,153,.45); color: var(--success); }
-.step-num {
-  width: 27px; height: 27px; flex: none; display: grid; place-items: center;
-  border-radius: 8px; border: 1px solid var(--border-strong); font-size: 11px; font-weight: 750;
-  font-family: var(--mono); color: var(--muted);
-}
-.step-link.is-active .step-num { background: var(--accent); border-color: var(--accent); color: #04141a; }
-.step-label { font-size: 13px; font-weight: 600; line-height: 1.25; }
 .sidebar-tip { display: flex; gap: 10px; margin-top: 18px; padding: 13px; border-radius: 10px; background: rgba(56,189,248,.06); border: 1px solid rgba(56,189,248,.14); }
 .sidebar-tip span { color: var(--accent-2); }
 .sidebar-tip p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
@@ -397,10 +380,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; min-width: 0; }
-  .step-list { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; min-width: 0; }
-  .step-item { flex: none; width: auto; }
-  .step-link { width: auto; padding: 8px 12px; }
-  .step-label { white-space: nowrap; font-size: 12px; }
   .sidebar-tip { display: none; }
   .imaging-grid { grid-template-columns: 1fr; }
 }
