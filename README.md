@@ -8,17 +8,18 @@ Open any page directly in Google Chrome:
 
 - `index.html` — the simulation. Add `?case=<case-id>` to open a specific case (for example `index.html?case=pe-post-op-dyspnea`).
 - `library.html` — browse, search, filter, start, copy, import, and export cases.
-- `builder.html` — author cases as local drafts, validate, preview, and export JSON.
+- `builder.html` — author cases as local drafts, validate, preview, and export JSON. This page is for local authoring and is **not** published on the public site.
 
 Everything works offline from `file://`.
 
 ## Live site
 
-Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/> (library: `/library.html`, builder: `/builder.html`).
+Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/> (library: `/library.html`).
 
-- The repository is public, so anyone with the link can open the app.
-- Every push to `main` republishes the site automatically.
-- `.nojekyll` tells GitHub Pages to serve the files as-is; there is no build step.
+- The repository is public, so anyone with the link can open the simulation and library.
+- Only learner-facing files are published. GitHub Pages serves the `docs/` folder, which `node tools/sync-public-docs.mjs` fills from `index.html`, `library.html`, their scripts/styles, and `cases/`. **`builder.html` and `builder.js` are never copied**, so the builder URL returns the friendly `404.html` explanation instead of the editor.
+- The builder remains available locally by opening `builder.html` from the repository. Draft cards in the library show their **Edit** link only when the builder is available (`file://` or localhost). It is not secret code — anyone who clones the public repository can run it locally — but it is not deployed or linked from the public pages.
+- After changing public files or cases, run `node tools/sync-public-docs.mjs`, run `node --test`, and push to `main`; GitHub Pages republishes from `docs/`.
 - Drafts and learner progress remain local to each browser. They do not sync between devices.
 
 ## The simulation
@@ -44,9 +45,9 @@ Progress is saved per case. Present mode and print/PDF export are included.
 - **Export** downloads registry-compatible JSON.
 - **Import JSON** validates schema v1, required fields, duplicate ids, and reference integrity before saving a new local draft.
 
-## Case builder
+## Case builder (local only)
 
-The builder edits **local drafts only**. It cannot modify published cases.
+The builder edits **local drafts only**. It cannot modify published cases. It runs locally from `builder.html` and is excluded from the public GitHub Pages deployment.
 
 - Sectioned editor: details, request-driven information, investigations, differentials, decision checkpoints, treatments, scoring, attachments, preview, and JSON export.
 - Repeatable rows for investigations, differentials, questions, and treatments; ids can be left blank and are generated from names.
@@ -97,6 +98,7 @@ All case ids must be unique across published cases and local drafts. IDs may con
    ```
 
 5. Reload the pages. `cases/case-bundle.js` is generated — do not edit it by hand.
+6. Run `node tools/sync-public-docs.mjs` to update the published `docs/` folder, then `node --test`, commit, and push to `main`; GitHub Pages redeploys from `docs/`.
 
 The generator checks the manifest schema version, missing files, duplicate ids, and id/schema mismatches. `tools/migrate-existing-case.py` documents how the original hardcoded PE case was extracted into schema v1 (`cases/_extracted.json` is the source extract).
 

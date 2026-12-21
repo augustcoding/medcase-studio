@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Browse and launch MedCase Studio cases." />
   <title>Case Library — MedCase Studio</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -19,7 +19,6 @@
       </div>
       <div class="topbar-actions">
         <a class="btn btn-ghost btn-sm" href="index.html">Simulation</a>
-        <a class="btn btn-outline btn-sm" href="builder.html">Case builder</a>
       </div>
     </header>
 
@@ -70,11 +69,16 @@
     </footer>
   </div>
 
+  <nav class="mobile-tabbar" aria-label="Pages">
+    <a class="tab-item" href="index.html">Simulation</a>
+    <a class="tab-item is-current" href="library.html" aria-current="page">Case library</a>
+  </nav>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="cases/case-bundle.js"></script>
   <script src="case-schema.js"></script>
   <script src="case-store.js"></script>
   <script src="progress-store.js"></script>
-  <script src="library.js"></script>
+  <script src="library.js?v=3"></script>
 </body>
 </html>

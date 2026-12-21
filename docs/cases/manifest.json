@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "MedCase Studio static case registry",
+  "description": "Published cases bundled with the website. Local drafts live in browser storage and are never listed here.",
+  "cases": [
+    {
+      "id": "pe-post-op-dyspnea",
+      "file": "pe-post-op-dyspnea.json",
+      "title": "Sudden shortness of breath",
+      "specialty": "Pulmonology",
+      "difficulty": "Intermediate",
+      "description": "A 62-year-old woman with abrupt breathlessness and pleuritic chest pain five days after knee arthroplasty.",
+      "estimatedMinutes": 15
+    }
+  ]
+}

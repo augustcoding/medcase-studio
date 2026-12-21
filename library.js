@@ -29,6 +29,12 @@
     el.textContent = "";
   }
 
+  // The builder is local-only and is not deployed to the public site.
+  function builderAvailable() {
+    var loc = window.location;
+    return loc.protocol === "file:" || loc.hostname === "localhost" || loc.hostname === "127.0.0.1" || loc.hostname === "[::1]";
+  }
+
   function uniqueSorted(values) {
     var seen = {}, out = [];
     values.forEach(function (v) { if (v && !seen[v]) { seen[v] = true; out.push(v); } });
@@ -79,7 +85,7 @@
       cases.filter(function (c) { return c._source === "draft"; }).length + " local draft" + (cases.filter(function (c) { return c._source === "draft"; }).length === 1 ? "" : "s");
 
     if (!filtered.length) {
-      $("#case-grid").innerHTML = '<div class="empty-state"><span aria-hidden="true">⌕</span><p>No cases match these filters. Try a different search, or create a draft in the case builder.</p></div>';
+      $("#case-grid").innerHTML = '<div class="empty-state"><span aria-hidden="true">⌕</span><p>No cases match these filters. Try a different search or clear the filters.</p></div>';
       return;
     }
 
@@ -92,7 +98,7 @@
         (c._source === "draft" ? '<span class="pill pill-warn">Local draft</span>' : '<span class="pill">Published</span>');
       var actions = '<a class="btn btn-primary btn-sm" href="index.html?case=' + enc + '">' + (progress.started ? "Continue case" : "Start case") + "</a>";
       if (c._source === "draft") {
-        actions += '<a class="btn btn-outline btn-sm" href="builder.html?case=' + enc + '">Edit</a>';
+        if (builderAvailable()) actions += '<a class="btn btn-outline btn-sm" href="builder.html?case=' + enc + '">Edit</a>';
         actions += '<button class="btn btn-ghost btn-sm" type="button" data-export>Export</button>';
         actions += '<button class="btn btn-ghost btn-sm btn-danger" type="button" data-delete>Delete</button>';
       } else {

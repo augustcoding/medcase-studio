@@ -6,7 +6,7 @@
 
 - **Project name:** MedCase Studio.
 - **Purpose:** Offline, decision-driven medical education simulations. The learner must request clinical information, order investigations, work through a differential, choose a provisional diagnosis, and build a treatment plan before receiving a scored debrief.
-- **Current stage:** Multi-case platform MVP. One published case (the original PE case) plus unlimited browser-local drafts. No backend, build step, or accounts; static hosting via GitHub Pages from `main`.
+- **Current stage:** Multi-case platform MVP. One published case (the original PE case) plus unlimited browser-local drafts. No backend, build step, or accounts; static hosting via GitHub Pages from the `docs/` folder. Public copies of the learner pages are synced with `tools/sync-public-docs.mjs`, which excludes the builder so it stays local.
 - **Key upgrade:** Case content is separated from application logic. Cases are versioned JSON documents (`schemaVersion: "1.0.0"`), registered in `cases/manifest.json`, and bundled into `cases/case-bundle.js` for offline `file://` loading. The simulation engine, visual identity, and original clinical content were preserved.
 
 ### Main objectives
@@ -41,7 +41,8 @@ Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in 
 D:\medcase-studio\
 ├── index.html               # Simulation shell; loads case modules + app.js
 ├── library.html             # Case library page
-├── builder.html             # Case authoring page
+├── builder.html             # Case authoring page (local-only, not deployed)
+├── 404.html                 # Friendly public 404 page (explains builder is local)
 ├── app.js                   # Simulation engine (state, gates, rendering, UI wiring)
 ├── library.js               # Library UI logic
 ├── builder.js               # Builder UI logic
@@ -61,8 +62,11 @@ D:\medcase-studio\
 │   ├── case-bundle.js       # GENERATED offline bundle (do not edit by hand)
 │   ├── pe-post-op-dyspnea.json  # Migrated original case, schema v1
 │   └── _extracted.json      # Legacy constants extract used by migration script
+├── docs\
+│   ├── agents\              # Issue tracker, triage labels, domain docs
+│   └── (public site copies) # Synced by tools/sync-public-docs.mjs; no builder files
 ├── tools\
-│   ├── build-case-bundle.py # Manifest -> bundle generator
+│   ├── sync-public-docs.mjs # Copies learner pages/cases into docs/ for Pages
 │   └── migrate-existing-case.py  # Legacy app.js constants -> schema v1
 ├── README.md
 ├── PROJECT_CONTEXT.md
@@ -188,7 +192,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - Cards for published cases and local drafts; badges for source and progress.
 - Search by title/description/specialty/difficulty/caseCode/id.
 - Specialty, difficulty, and source selects.
-- Start/Continue link to `index.html?case=<id>`, Edit link to `builder.html?case=<id>` for drafts.
+- Start/Continue link to `index.html?case=<id>`. Draft Edit links to `builder.html?case=<id>` only when the builder is available (`file://` or localhost); on the public site the builder is not deployed.
 - Copy-to-draft, Export, Delete (drafts), Import JSON.
 - Import validates before saving; errors shown in a validation panel.
 
@@ -215,7 +219,8 @@ A future backend can replace the internals of these two adapters while leaving `
 ## 7. UI/UX Design
 
 - Design tokens in `:root` unchanged from the original app: `--bg #0b1220`, `--bg-soft #0e1728`, `--surface #142033`, `--surface-2 #19273e`, `--surface-3 #1e2e49`, `--border rgba(151,176,210,.14)`, `--border-strong rgba(151,176,210,.28)`, `--text #eaf1fb`, `--muted #9bb0cc`, `--muted-2 #7489a6`, `--accent #2dd4bf`, `--accent-2 #38bdf8`, `--accent-deep #0f766e`, `--blue #60a5fa`, `--warn #fbbf24`, `--danger #fb7185`, `--success #34d399`, radii 18px/12px, `--font` system sans, `--mono` numeric stack.
-- Shared top bar with brand, "Multi-case edition" tag, and page links.
+- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Simulation/Library only, and a fixed mobile tab bar keeps page switching reachable on small screens.
+- Case builder is local-only and excluded from the public GitHub Pages deployment.
 - Library: hero, toolbar, 3-column case grid (2 columns ≤1050px, 1 column ≤640px).
 - Builder: sticky toolbar and left section nav; panel area collapses to a horizontal scroll nav ≤900px; editor grids collapse to one column ≤640px.
 - New components: `.page-hero`, `.library-toolbar`, `.case-grid/.case-card`, `.builder-toolbar`, `.builder-layout/.builder-nav/.builder-panel`, `.builder-section`, `.editor-grid/.editor-row`, `.validation-panel`, `.attachment-list`, `.preview-sheet/.preview-json`, `.questions-panel/.question-card`, `.pill-warn`.
@@ -229,8 +234,8 @@ A future backend can replace the internals of these two adapters while leaving `
 - **Generator:** `python tools\build-case-bundle.py` from the project root (any Python 3; stdlib only).
 - **Tests:** `node --test` from the project root (Node.js built-in runner; no `package.json`, `node_modules`, or packages).
 - **Environment variables/secrets:** None.
-- **Git:** Repository at `D:\medcase-studio`, remote `origin` = `https://github.com/augustcoding/medcase-studio.git` (private). Push only on explicit instruction.
-- **Deployment:** Copy the whole project (root files + `cases\` + `tools\`). There is no deploy script.
+- **Git:** Repository at `D:\medcase-studio`, remote `origin` = `https://github.com/augustcoding/medcase-studio.git` (public). Push only on explicit instruction.
+- **Deployment:** GitHub Pages serves the `docs/` folder on `main`. `node tools/sync-public-docs.mjs` copies only the learner-facing files (`index.html`, `library.html`, `404.html`, scripts, styles, `cases/`, `.nojekyll`) into `docs/`; `docs/cases/` is rebuilt from the manifest. `builder.html` and `builder.js` are never copied, so the builder URL shows the friendly 404 page; the builder stays usable locally from the repository, and the library hides draft Edit links on the public site. Run the sync script and `node --test` after changing public files or cases.
 
 ## 9. Verification Performed
 
@@ -260,7 +265,7 @@ Browser checks used the OpenCode in-app Chromium preview (no console errors obse
 - Published cases cannot be edited in the builder; they must be copied to a draft.
 - Dead CSS from the earlier guided version remains in `styles.css`.
 - Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in the sibling `D:\Ds_project` folder, outside this repository.
-- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linting or CI; deployment is static GitHub Pages hosting from `main` with no build step.
+- Automated tests cover schema validation/normalization/sanitization, the published PE case validation, `computeReview()` scoring, and `progress-store.js` persistence/migration (`tests/`, run with `node --test`). There is still no linter or CI. The public GitHub Pages site excludes `builder.html`/`builder.js` from `docs/` (the repo is public, so the builder code itself is not secret and can be run locally by anyone who clones it).
 
 ## 11. Future Backend Considerations
 

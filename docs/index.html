@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An interactive medical simulation where you decide what to ask, investigate, and treat." />
+  <title>MedCase Studio — Interactive case simulation</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M13 3h6v10h10v6H19v10h-6V19H3v-6h10z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">MedCase<span>Studio</span></span>
+        <span class="brand-tag">Multi-case edition</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="library.html">Case library</a>
+        <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">Reset case</button>
+        <button class="btn btn-outline btn-sm" id="present-btn" type="button" aria-pressed="false">Present mode</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-meta" id="hero-meta"></div>
+        <h1 id="hero-title">Loading case…</h1>
+        <p class="hero-sub" id="hero-sub">You are the clinician. Nothing is handed to you — request the history and examination you need, choose your own investigations, work through a differential, and build your treatment plan.</p>
+        <div class="objectives" id="hero-objectives"></div>
+      </div>
+      <div class="hero-card" aria-label="Initial information">
+        <div class="hero-card-head"><span class="dot"></span> What you know so far</div>
+        <dl id="hero-snapshot"></dl>
+        <p class="hero-card-note" id="hero-disclaimer"></p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Case navigation">
+        <div class="progress-block">
+          <div class="progress-top"><span>Your progress</span><strong id="progress-label">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <p id="progress-caption">Step 1 of 5 · Chief complaint</p>
+        </div>
+        <ol class="step-list" id="step-list"></ol>
+        <div class="sidebar-tip">
+          <span aria-hidden="true">✦</span>
+          <p>Every piece of information, test, and treatment is chosen by you. Nothing appears until you ask for it.</p>
+        </div>
+      </aside>
+
+      <main class="content" id="content">
+        <!-- STEP 1: chief complaint + request-driven information -->
+        <section class="step is-active" data-step="0" aria-labelledby="s1-title">
+          <div class="step-heading">
+            <span class="eyebrow">Step 01 · Initial assessment</span>
+            <h2 id="s1-title">Chief complaint</h2>
+            <p>This is all you know at triage. Request the information you want; it will appear only when you ask for it.</p>
+          </div>
+
+          <div class="complaint-card">
+            <div class="complaint-label">Presenting complaint</div>
+            <p id="complaint-quote"></p>
+            <div class="complaint-meta" id="complaint-meta"></div>
+          </div>
+
+          <div class="section-label-row">
+            <h3>Request information</h3>
+            <span class="hint-chip" id="info-count">0 of 5 available</span>
+          </div>
+          <p class="exercise-prompt" id="info-prompt">Choose what to ask or review. The rest are your clinical judgement.</p>
+          <div class="request-grid" id="request-grid"></div>
+
+          <div id="info-results" class="info-results"></div>
+          <div class="feedback" id="info-feedback" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">◎</span>
+            <span>Start by requesting the information you need.</span>
+          </div>
+        </section>
+
+        <!-- STEP 2: searchable investigations -->
+        <section class="step" data-step="1" aria-labelledby="s2-title" hidden>
+          <div class="step-heading">
+            <span class="eyebrow">Step 02 · Investigations</span>
+            <h2 id="s2-title">Order your workup</h2>
+            <p>Search the catalogue and order whatever you think is needed. Results appear only for tests you order — and every choice is scored in the final review.</p>
+          </div>
+
+          <div class="search-wrap">
+            <label class="search-box" for="inv-search">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="inv-search" type="search" placeholder="Search investigations — name or category…" autocomplete="off" />
+            </label>
+            <div class="filter-row" id="inv-filters" role="group" aria-label="Filter investigations"></div>
+          </div>
+
+          <div class="catalog" id="inv-catalog" aria-label="Investigation catalogue"></div>
+
+          <div class="section-label-row">
+            <h3>Ordered results</h3>
+            <span class="hint-chip" id="inv-count">0 tests ordered</span>
+          </div>
+          <div id="results-list" class="results-list">
+            <div class="empty-state"><span aria-hidden="true">◌</span><p>No investigations ordered yet. Search above and choose your tests.</p></div>
+          </div>
+
+          <details class="case-attachments" id="case-attachments" hidden>
+            <summary>
+              <span>Case attachments</span>
+              <span class="hint-chip" id="attachment-count">0 files</span>
+            </summary>
+            <div class="case-attachment-grid" id="case-attachment-list"></div>
+          </details>
+
+          <div class="feedback" id="inv-feedback" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">◎</span>
+            <span>Order at least one investigation to continue.</span>
+          </div>
+        </section>
+
+        <!-- STEP 3: differential bucket + guided work-through + provisional diagnosis -->
+        <section class="step" data-step="2" aria-labelledby="s3-title" hidden>
+          <div class="step-heading">
+            <span class="eyebrow">Step 03 · Clinical reasoning</span>
+            <h2 id="s3-title">Differential &amp; provisional diagnosis</h2>
+            <p>Build a bucket of possibilities, work through each one with a guiding question, then choose the diagnosis you would provisionally treat as correct. Everything lives in this one step — you can change the provisional diagnosis at any time.</p>
+          </div>
+
+          <div class="bucket-board">
+            <div class="section-label-row">
+              <h3>Your differential bucket</h3>
+              <span class="hint-chip" id="dd-count">0 selected &middot; minimum 2</span>
+            </div>
+            <p class="exercise-prompt">Add the alternatives you want to consider. Your provisional diagnosis will appear here too.</p>
+            <div class="chip-grid" id="dd-list"></div>
+          </div>
+
+          <div class="walkthrough-head">
+            <h3>Work through the bucket</h3>
+            <span class="hint-chip" id="walk-count">0 of 0 worked through</span>
+          </div>
+          <div class="walkthrough" id="walkthrough">
+            <div class="empty-state"><span aria-hidden="true">&#9678;</span><p>Add at least one diagnosis to the bucket to start working through it.</p></div>
+          </div>
+
+          <div class="provisional-picker">
+            <div class="section-label-row">
+              <h3>Choose one provisional diagnosis</h3>
+              <span class="hint-chip" id="provisional-status">Not chosen yet</span>
+            </div>
+            <p class="exercise-prompt">After working through the bucket, commit to one provisional diagnosis. This is the diagnosis you commit to at this point. It can be changed later.</p>
+            <div class="provisional-grid" id="provisional-options"></div>
+            <p class="field-hint" id="dx-hint">Work through at least two bucket diagnoses, then choose a provisional diagnosis to continue.</p>
+            <label class="note-label" for="dx-reasoning">Optional &mdash; one-line reasoning (saved in your review)</label>
+            <textarea id="dx-reasoning" rows="2" placeholder="e.g. The key finding that supports your provisional diagnosis is ..."></textarea>
+          </div>
+
+          <div class="questions-panel" id="questions-panel" hidden>
+            <div class="section-label-row">
+              <h3>Decision checkpoints</h3>
+              <span class="hint-chip" id="question-count">0 of 0 answered</span>
+            </div>
+            <p class="exercise-prompt">These authored questions test the key decisions in this case. Explanations appear after you answer.</p>
+            <div id="questions-list" class="questions-list"></div>
+          </div>
+        </section>
+
+        <!-- STEP 4: treatments -->
+        <section class="step" data-step="3" aria-labelledby="s4-title" hidden>
+          <div class="step-heading">
+            <span class="eyebrow">Step 04 · Management plan</span>
+            <h2 id="s4-title">Build the treatment plan</h2>
+            <p>Search the treatment catalogue and select everything you would actually do. You can remove an item at any time. Your final plan is what gets reviewed.</p>
+          </div>
+
+          <div class="search-wrap">
+            <label class="search-box" for="tx-search">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="tx-search" type="search" placeholder="Search treatments — name or category…" autocomplete="off" />
+            </label>
+            <div class="filter-row" id="tx-filters" role="group" aria-label="Filter treatments"></div>
+          </div>
+
+          <div class="catalog" id="tx-catalog" aria-label="Treatment catalogue"></div>
+
+          <div class="section-label-row">
+            <h3>Your selected plan</h3>
+            <span class="hint-chip" id="tx-count">0 interventions selected</span>
+          </div>
+          <div id="tx-plan" class="plan-list">
+            <div class="empty-state"><span aria-hidden="true">◌</span><p>Select treatments above to build your plan.</p></div>
+          </div>
+
+          <div class="custom-action">
+            <div class="section-label-row"><h3>Additional things I can do</h3></div>
+            <p class="exercise-prompt">Something not in the catalogue? Add your own action — it will be recorded and shown in your review.</p>
+            <div class="custom-row">
+              <input id="custom-tx" type="text" maxlength="120" placeholder="e.g. Discuss case with senior / PERT team, arrange follow-up in 1 week…" />
+              <button class="btn btn-outline btn-sm" id="add-custom" type="button">Add action</button>
+            </div>
+            <div id="custom-list" class="custom-list"></div>
+          </div>
+          <div class="feedback" id="tx-feedback" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">◎</span>
+            <span>Select at least one intervention to finish the case.</span>
+          </div>
+        </section>
+
+        <!-- STEP 5: review -->
+        <section class="step" data-step="4" aria-labelledby="s5-title" hidden>
+          <div class="step-heading">
+            <span class="eyebrow">Step 05 · Debrief</span>
+            <h2 id="s5-title">How did you do?</h2>
+            <p>An honest review of your information gathering, investigations, differential reasoning, diagnosis, and management.</p>
+          </div>
+          <div id="review-content"></div>
+          <div class="action-row end-actions">
+            <button class="btn btn-ghost" id="print-btn" type="button">Print / save as PDF</button>
+            <button class="btn btn-primary" id="replay-btn" type="button">Replay the case</button>
+          </div>
+        </section>
+
+        <nav class="step-nav" aria-label="Step navigation">
+          <button class="btn btn-outline" id="prev-btn" type="button">← Previous</button>
+          <span id="nav-status">Step 1 of 5</span>
+          <button class="btn btn-primary" id="next-btn" type="button">Continue →</button>
+        </nav>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>Educational simulation only.</strong> Fictional patient, values, and illustration. Not for clinical decision-making.</p>
+      <p>MedCase Studio · Multi-case interactive education platform</p>
+    </footer>
+  </div>
+
+  <nav class="mobile-tabbar" aria-label="Pages">
+    <a class="tab-item is-current" href="index.html" aria-current="page">Simulation</a>
+    <a class="tab-item" href="library.html">Case library</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="cases/case-bundle.js"></script>
+  <script src="case-schema.js"></script>
+  <script src="case-store.js"></script>
+  <script src="progress-store.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

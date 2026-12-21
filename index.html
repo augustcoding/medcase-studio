@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="An interactive medical simulation where you decide what to ask, investigate, and treat." />
   <title>MedCase Studio — Interactive case simulation</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -19,7 +19,6 @@
       </div>
       <div class="topbar-actions">
         <a class="btn btn-ghost btn-sm" href="library.html">Case library</a>
-        <a class="btn btn-outline btn-sm" href="builder.html">Case builder</a>
         <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">Reset case</button>
         <button class="btn btn-outline btn-sm" id="present-btn" type="button" aria-pressed="false">Present mode</button>
       </div>
@@ -238,12 +237,17 @@
     </footer>
   </div>
 
+  <nav class="mobile-tabbar" aria-label="Pages">
+    <a class="tab-item is-current" href="index.html" aria-current="page">Simulation</a>
+    <a class="tab-item" href="library.html">Case library</a>
+  </nav>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="cases/case-bundle.js"></script>
   <script src="case-schema.js"></script>
   <script src="case-store.js"></script>
   <script src="progress-store.js"></script>
   <script src="scoring.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
