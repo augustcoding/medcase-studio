@@ -23,7 +23,7 @@
 | Area | Implementation |
 |---|---|
 | Languages | HTML5, CSS3, vanilla JavaScript. IIFE modules, `"use strict"`, `var`, function declarations, ES5+/DOM APIs (`Array.prototype.filter/some/every`, `Element.closest`, `URLSearchParams`, `FileReader`, `Blob`). |
-| Pages | `index.html` (simulation), `library.html` (library), `builder.html` (authoring). |
+| Pages | `index.html` (case library home), `simulation.html` (case simulation), `library.html` (redirect to `index.html`), `builder.html` (local authoring). |
 | Modules | `case-schema.js`, `case-store.js`, `progress-store.js`, `scoring.js`, `app.js`, `library.js`, `builder.js`. Loaded as plain classic scripts (no ES modules) so `file://` works. |
 | Frameworks/libraries | None. No `package.json`, npm dependencies, CDN links, or external APIs. |
 | Build tools | One optional Python generator: `tools/build-case-bundle.py`. No bundler or linter. |
@@ -39,8 +39,9 @@ Data-science leftovers (`ds_project1.py`, `test.ipnyb`, `pytorch_env\`) live in 
 
 ```text
 D:\medcase-studio\
-├── index.html               # Simulation shell; loads case modules + app.js
-├── library.html             # Case library page
+├── index.html               # Case library home page; loads case modules + library.js
+├── simulation.html          # Case simulation shell; loads case modules + app.js
+├── library.html             # Redirect to index.html for old library links
 ├── builder.html             # Case authoring page (local-only, not deployed)
 ├── 404.html                 # Friendly public 404 page (explains builder is local)
 ├── app.js                   # Simulation engine (state, gates, rendering, UI wiring)
@@ -91,7 +92,7 @@ D:\medcase-studio\
 
 ### Init order in `app.js`
 
-`buildStepList()` → `applyCaseMeta()` → `buildRequestGrid()` → `buildFilters("#inv-filters", INVESTIGATIONS)` → `buildFilters("#tx-filters", TREATMENTS)` → `renderInfo()` → `renderInvestigations()` → `renderDD()` → `renderQuestions()` → `renderTreatments()` → `applyPresent()` → `showStep(state.step, false)`.
+`buildStepList()` → `applyCaseMeta()` → `buildRequestGrid()` → `buildFilters("#inv-filters", INVESTIGATIONS)` → `buildFilters("#tx-filters", TREATMENTS)` → `renderInfo()` → `renderInvestigations()` → `renderDD()` → `renderQuestions()` → `renderTreatments()` → `showStep(state.step, false)`.
 
 `applyCaseMeta()` sets document title, hero copy, pills, learning objectives, patient snapshot, disclaimer, complaint, and the info prompt from the active case. Without these calls the shell stays at its static "Loading case…" placeholders.
 
@@ -101,7 +102,7 @@ D:\medcase-studio\
 {
   step, requestedInfo[], ordered[], ddSelected[], ddAnswers{}, finalDx,
   walkIndex, reasoning, treatments[], customActions[],
-  questionAnswers{}, reviewSeen, present
+  questionAnswers{}, reviewSeen
 }
 ```
 
@@ -177,7 +178,7 @@ A future backend can replace the internals of these two adapters while leaving `
 
 ## 6. Pages and Features
 
-### `index.html` / `app.js` — simulation
+### `simulation.html` / `app.js` — case simulation
 
 - Dynamic hero, pills, objectives, snapshot, complaint, and request grid.
 - Request-driven reveal with HTML scrubbing at render time.
@@ -185,15 +186,17 @@ A future backend can replace the internals of these two adapters while leaving `
 - Differential bucket, one-at-a-time walkthrough, provisional picker with starred bucket chip.
 - Optional decision-checkpoint questions with explanations.
 - Per-case progress, print, reset/replay, toast.
-- Present mode is a display-only toggle: hides header/sidebar/footer, enlarges headings for presenting, and keeps a fixed **Case library** link plus **Exit present mode** button on screen (`Esc` also exits). It stays available on the review step.
+- Header has exactly two actions: **Reset case** (confirm, clear this case's answers, restart at step 1) and **Exit case** (link back to `index.html`, the case library; progress is saved automatically). There is no present mode.
 - Scored review with detailed tables, domain breakdowns, teaching note.
 
-### `library.html` / `library.js` — case library
+### `index.html` / `library.js` — case library (home page)
 
+- The root URL opens the case library; all published cases and local drafts are listed.
 - Cards for published cases and local drafts; badges for source and progress.
 - Search by title/description/specialty/difficulty/caseCode/id.
 - Specialty, difficulty, and source selects.
-- Start/Continue link to `index.html?case=<id>`; tapping/clicking anywhere else on the card also starts/continues the case, while action buttons keep their own behavior. Draft Edit links to `builder.html?case=<id>` only when the builder is available (`file://` or localhost); on the public site the builder is not deployed.
+- Start/Continue link to `simulation.html?case=<id>`; clicking anywhere else on the card also starts/continues the case, while action buttons keep their own behavior. Draft Edit links to `builder.html?case=<id>` only when the builder is available (`file://` or localhost); on the public site the builder is not deployed.
+- Backward compatibility: `library.html` redirects to `index.html` (preserving query/hash), and `index.html?case=<id>` redirects to `simulation.html?case=<id>` so old simulation links still work.
 - Copy-to-draft, Export, Delete (drafts), Import JSON.
 - Import validates before saving; errors shown in a validation panel.
 
@@ -220,7 +223,7 @@ A future backend can replace the internals of these two adapters while leaving `
 ## 7. UI/UX Design
 
 - Design tokens in `:root` unchanged from the original app: `--bg #0b1220`, `--bg-soft #0e1728`, `--surface #142033`, `--surface-2 #19273e`, `--surface-3 #1e2e49`, `--border rgba(151,176,210,.14)`, `--border-strong rgba(151,176,210,.28)`, `--text #eaf1fb`, `--muted #9bb0cc`, `--muted-2 #7489a6`, `--accent #2dd4bf`, `--accent-2 #38bdf8`, `--accent-deep #0f766e`, `--blue #60a5fa`, `--warn #fbbf24`, `--danger #fb7185`, `--success #34d399`, radii 18px/12px, `--font` system sans, `--mono` numeric stack.
-- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Play case/Library only. On phones (≤640px) a sticky in-flow page nav row directly below the header provides large Play case/Case library tabs (plus Builder for local authoring), so page switching does not depend on fixed-bottom positioning or topbar links. The page tab is named "Play case" to distinguish it from Present mode, which is a display toggle inside the case.
+- Shared top bar with brand and "Multi-case edition" tag (tag hidden on phones). The simulation header has only **Reset case** and **Exit case** (two equal buttons on phones); the library header has no navigation actions; the local builder and 404 pages have a single **Case library** link. There is no present mode or mobile page nav row.
 - Case builder is local-only and excluded from the public GitHub Pages deployment.
 - Library: hero, toolbar, 3-column case grid (2 columns ≤1050px, 1 column ≤640px).
 - Builder: sticky toolbar and left section nav; panel area collapses to a horizontal scroll nav ≤900px; editor grids collapse to one column ≤640px.
@@ -236,13 +239,13 @@ A future backend can replace the internals of these two adapters while leaving `
 - **Tests:** `node --test` from the project root (Node.js built-in runner; no `package.json`, `node_modules`, or packages).
 - **Environment variables/secrets:** None.
 - **Git:** Repository at `D:\medcase-studio`, remote `origin` = `https://github.com/augustcoding/medcase-studio.git` (public). Push only on explicit instruction.
-- **Deployment:** GitHub Pages serves the `docs/` folder on `main`. `node tools/sync-public-docs.mjs` copies only the learner-facing files (`index.html`, `library.html`, `404.html`, scripts, styles, `cases/`, `.nojekyll`) into `docs/`; `docs/cases/` is rebuilt from the manifest. `builder.html` and `builder.js` are never copied, so the builder URL shows the friendly 404 page; the builder stays usable locally from the repository, and the library hides draft Edit links on the public site. Run the sync script and `node --test` after changing public files or cases.
+- **Deployment:** GitHub Pages serves the `docs/` folder on `main`. `node tools/sync-public-docs.mjs` copies only the learner-facing files (`index.html`, `simulation.html`, the `library.html` redirect, `404.html`, scripts, styles, `cases/`, `.nojekyll`) into `docs/`; `docs/cases/` is rebuilt from the manifest. `builder.html` and `builder.js` are never copied, so the builder URL shows the friendly 404 page; the builder stays usable locally from the repository, and the library hides draft Edit links on the public site. Run the sync script and `node --test` after changing public files or cases.
 
 ## 9. Verification Performed
 
 Browser checks used the OpenCode in-app Chromium preview (no console errors observed):
 
-- `index.html` loads the PE case dynamically: title, hero, objectives, snapshot, complaint, 5 request buttons, 5 investigation filters, 7 treatment filters.
+- `simulation.html` loads the PE case dynamically: title, hero, objectives, snapshot, complaint, 5 request buttons, 5 investigation filters, 7 treatment filters.
 - Optimal run (all info, troponin/ABG/ECG/CXR/CTPA, six key mimics excluded with supporting tests, PE chosen, 11 appropriate treatments): **100/100 "Excellent"**, breakdown Info 12 / Tests 30 / Differential 20 / Diagnosis 15 / Treatment 30.
 - Unsafe run (core info only, low-yield tests, weak exclusions, wrong diagnosis, harmful treatments): **14/100 "High-risk gaps"**.
 - Library: 1 published case renders; import of a valid minimal case creates a second card; search, specialty, difficulty, and source filters return the expected cards; start link opens the draft in the simulation with `Local draft` badge.

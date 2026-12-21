@@ -650,7 +650,7 @@
     var saved = window.MedCaseStore.saveDraft(built.caseData);
     if (!saved.ok) { showMessage("error", [saved.error]); return; }
     currentId = saved.case.id;
-    window.location.href = "index.html?case=" + encodeURIComponent(currentId);
+    window.location.href = "simulation.html?case=" + encodeURIComponent(currentId);
   });
 
   $("#export-btn").addEventListener("click", function () {

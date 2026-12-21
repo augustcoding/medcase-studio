@@ -10,7 +10,7 @@
   var caseId = requestedId || window.MedCaseStore.getDefaultId();
   var activeCase = window.MedCaseStore.getCase(caseId);
   if (!activeCase) {
-    window.location.href = "library.html";
+    window.location.href = "index.html";
     return;
   }
   caseId = activeCase.id;
@@ -57,7 +57,7 @@
     return {
       step: 0, requestedInfo: [], ordered: [], ddSelected: [], ddAnswers: {},
       finalDx: null, walkIndex: 0, reasoning: "", treatments: [], customActions: [],
-      questionAnswers: {}, reviewSeen: false, present: false
+      questionAnswers: {}, reviewSeen: false
     };
   }
 
@@ -654,24 +654,6 @@
   }
 
   /* ---------- Global actions ---------- */
-  var presentBtn = $("#present-btn");
-  function applyPresent() {
-    document.body.classList.toggle("present-mode", state.present);
-    presentBtn.textContent = state.present ? "Exit present mode" : "Present mode";
-    presentBtn.setAttribute("aria-pressed", state.present ? "true" : "false");
-  }
-  function setPresent(on) {
-    state.present = !!on;
-    applyPresent();
-    saveState();
-  }
-  presentBtn.addEventListener("click", function () { setPresent(!state.present); });
-  var presentExitBtn = $("#present-exit-btn");
-  if (presentExitBtn) presentExitBtn.addEventListener("click", function () { setPresent(false); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && state.present) setPresent(false);
-  });
-
   function resetCase(confirmFirst) {
     if (confirmFirst && !window.confirm("Clear all your answers and start the case over?")) return;
     state = defaultState();
@@ -680,8 +662,9 @@
     $$("#inv-filters .filter-chip").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === "all"); });
     $$("#tx-filters .filter-chip").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === "all"); });
     saveState();
-    renderInfo(); renderInvestigations(); renderDD(); renderQuestions(); renderTreatments(); applyPresent();
-    showStep(0);
+    renderInfo(); renderInvestigations(); renderDD(); renderQuestions(); renderTreatments();
+    showStep(0, false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
     toast("Case reset.");
   }
   $("#reset-btn").addEventListener("click", function () { resetCase(true); });
@@ -700,6 +683,5 @@
   renderDD();
   renderQuestions();
   renderTreatments();
-  applyPresent();
   showStep(state.step, false);
 })();

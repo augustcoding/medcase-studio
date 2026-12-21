@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  // Old simulation links used index.html?case=<id>; keep them working now that the library is the home page.
+  var legacyCaseId = new URLSearchParams(window.location.search).get("case");
+  if (legacyCaseId) {
+    window.location.replace("simulation.html?case=" + encodeURIComponent(legacyCaseId));
+    return;
+  }
+
   var cases = [];
 
   function $ (selector) { return document.querySelector(selector); }
@@ -96,7 +103,7 @@
       var pills = '<span class="pill pill-accent">' + esc(c.caseCode || "CASE") + " / " + esc((c.specialty || "").toUpperCase()) + "</span>" +
         '<span class="pill">' + esc(c.difficulty) + "</span>" +
         (c._source === "draft" ? '<span class="pill pill-warn">Local draft</span>' : '<span class="pill">Published</span>');
-      var actions = '<a class="btn btn-primary btn-sm" href="index.html?case=' + enc + '">' + (progress.started ? "Continue case" : "Start case") + "</a>";
+      var actions = '<a class="btn btn-primary btn-sm" href="simulation.html?case=' + enc + '">' + (progress.started ? "Continue case" : "Start case") + "</a>";
       if (c._source === "draft") {
         if (builderAvailable()) actions += '<a class="btn btn-outline btn-sm" href="builder.html?case=' + enc + '">Edit</a>';
         actions += '<button class="btn btn-ghost btn-sm" type="button" data-export>Export</button>';
@@ -173,7 +180,7 @@
     var btn = e.target.closest("button[data-export], button[data-delete], button[data-copy]");
     if (!btn) {
       if (e.target.closest("a, button, .case-card-actions")) return;
-      window.location.href = "index.html?case=" + encodeURIComponent(id);
+      window.location.href = "simulation.html?case=" + encodeURIComponent(id);
       return;
     }
     var c = window.MedCaseStore.getCase(id);

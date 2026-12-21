@@ -3,82 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Browse and launch MedCase Studio cases." />
   <title>Case Library — MedCase Studio</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <meta http-equiv="refresh" content="0; url=index.html" />
+  <link rel="canonical" href="index.html" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M13 3h6v10h10v6H19v10h-6V19H3v-6h10z" fill="currentColor"/></svg>
-        </span>
-        <span class="brand-text">MedCase<span>Studio</span></span>
-        <span class="brand-tag">Multi-case edition</span>
-      </div>
-      <div class="topbar-actions topbar-actions--pages">
-        <a class="btn btn-ghost btn-sm page-link" href="index.html">Play case</a>
-      </div>
-    </header>
-
-    <nav class="mobile-pagenav" aria-label="Pages">
-      <a class="tab-item" href="index.html">Play case</a>
-      <a class="tab-item is-current" href="library.html" aria-current="page">Case library</a>
-    </nav>
-
-    <section class="page-hero">
-      <div>
-        <span class="eyebrow">Case library</span>
-        <h1>Choose your case</h1>
-        <p>Browse published cases and your locally saved drafts. Tap any case card (or its Start/Continue button) to open it in the decision-driven simulation. Search and filter to narrow the list. Drafts stay in this browser only; export them as JSON to share or publish.</p>
-      </div>
-      <div class="page-hero-actions">
-        <a class="btn btn-primary" href="index.html">Open default case</a>
-        <button class="btn btn-outline" id="import-btn" type="button">Import JSON</button>
-        <input id="import-file" type="file" accept="application/json,.json" hidden />
-      </div>
-    </section>
-
-    <div id="library-message" class="validation-panel" hidden></div>
-
-    <section class="library-toolbar" aria-label="Case filters">
-      <div class="field">
-        <label for="library-search">Search</label>
-        <input id="library-search" type="search" placeholder="Search by title, description, specialty or id…" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="specialty-filter">Specialty</label>
-        <select id="specialty-filter"><option value="all">All specialties</option></select>
-      </div>
-      <div class="field">
-        <label for="difficulty-filter">Difficulty</label>
-        <select id="difficulty-filter"><option value="all">All difficulties</option></select>
-      </div>
-      <div class="field">
-        <label for="source-filter">Source</label>
-        <select id="source-filter">
-          <option value="all">Published &amp; drafts</option>
-          <option value="published">Published only</option>
-          <option value="draft">Local drafts only</option>
-        </select>
-      </div>
-    </section>
-
-    <p class="library-summary" id="library-summary" role="status" aria-live="polite"></p>
-    <div class="case-grid" id="case-grid"></div>
-
-    <footer class="site-footer">
-      <p><strong>Educational simulation only.</strong> Fictional cases, values, and findings. Not for clinical decision-making.</p>
-      <p>MedCase Studio · Multi-case interactive education platform</p>
-    </footer>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="cases/case-bundle.js"></script>
-  <script src="case-schema.js"></script>
-  <script src="case-store.js"></script>
-  <script src="progress-store.js"></script>
-  <script src="library.js?v=4"></script>
+  <p>The case library has moved. <a href="index.html">Open the case library</a>.</p>
+  <script>
+    window.location.replace("index.html" + window.location.search + window.location.hash);
+  </script>
 </body>
 </html>

@@ -11,6 +11,7 @@ const baseFiles = [
   ".nojekyll",
   "404.html",
   "index.html",
+  "simulation.html",
   "library.html",
   "styles.css",
   "case-schema.js",

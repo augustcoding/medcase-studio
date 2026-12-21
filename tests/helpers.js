@@ -151,8 +151,7 @@ function baseState(overrides) {
     treatments: [],
     customActions: [],
     questionAnswers: {},
-    reviewSeen: true,
-    present: false
+    reviewSeen: true
   };
   Object.keys(overrides || {}).forEach(function (key) { state[key] = overrides[key]; });
   return state;

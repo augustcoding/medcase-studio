@@ -6,18 +6,20 @@ A decision-driven medical education platform built with plain HTML, CSS, and Jav
 
 Open any page directly in Google Chrome:
 
-- `index.html` — the simulation. Add `?case=<case-id>` to open a specific case (for example `index.html?case=pe-post-op-dyspnea`).
-- `library.html` — browse, search, filter, start, copy, import, and export cases.
+- `index.html` — the **case library** and home page. It lists every published case and local draft; click a case card to start it.
+- `simulation.html` — the case simulation. Add `?case=<case-id>` to open a specific case (for example `simulation.html?case=pe-post-op-dyspnea`).
+- `library.html` — redirects to `index.html`; old library links keep working.
 - `builder.html` — author cases as local drafts, validate, preview, and export JSON. This page is for local authoring and is **not** published on the public site.
 
 Everything works offline from `file://`.
 
 ## Live site
 
-Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/> (library: `/library.html`).
+Hosted with GitHub Pages at <https://augustcoding.github.io/medcase-studio/>. The root opens the case library; `/library.html` redirects to it.
 
-- The repository is public, so anyone with the link can open the simulation and library.
-- Only learner-facing files are published. GitHub Pages serves the `docs/` folder, which `node tools/sync-public-docs.mjs` fills from `index.html`, `library.html`, their scripts/styles, and `cases/`. **`builder.html` and `builder.js` are never copied**, so the builder URL returns the friendly `404.html` explanation instead of the editor.
+- The repository is public, so anyone with the link can open the case library and simulation.
+- Only learner-facing files are published. GitHub Pages serves the `docs/` folder, which `node tools/sync-public-docs.mjs` fills from `index.html`, `simulation.html`, the `library.html` redirect, their scripts/styles, and `cases/`. **`builder.html` and `builder.js` are never copied**, so the builder URL returns the friendly `404.html` explanation instead of the editor.
+- Old simulation links (`index.html?case=<id>`) redirect to `simulation.html?case=<id>` so existing bookmarks keep working.
 - The builder remains available locally by opening `builder.html` from the repository. Draft cards in the library show their **Edit** link only when the builder is available (`file://` or localhost). It is not secret code — anyone who clones the public repository can run it locally — but it is not deployed or linked from the public pages.
 - After changing public files or cases, run `node tools/sync-public-docs.mjs`, run `node --test`, and push to `main`; GitHub Pages republishes from `docs/`.
 - Drafts and learner progress remain local to each browser. They do not sync between devices.
@@ -32,15 +34,20 @@ Nothing is revealed by default. The learner makes the decisions:
 4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions.
 5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, and a case-specific teaching note.
 
-Progress is saved per case. **Present mode** is just a display toggle for the same case — it hides the site header/sidebar, enlarges the step heading, and removes surrounding chrome for projecting or screen-sharing. While it is on, a fixed **Case library / Exit present mode** control stays visible (and `Esc` also exits); it does not change case content or scoring. Print/PDF export is included separately.
+Progress is saved per case. The case header has two actions:
+
+- **Reset case** — clears this case's saved answers and restarts it at step 1 (asks for confirmation first).
+- **Exit case** — returns to the case library; current progress is saved automatically.
+
+Print/PDF export is available from the review step.
 
 ## Case library
 
-- Browse **published** cases from `cases/case-bundle.js` and **local drafts** stored in this browser.
+- The **case library is the home page** and lists all published cases and local drafts.
 - Search by title, description, specialty, difficulty, case code, or id.
 - Filter by specialty, difficulty, and source (published / drafts).
 - See descriptions, learning objectives, progress, and a `Local draft` badge on drafts.
-- Tap/click anywhere on a case card (or its **Start/Continue** button) to open `index.html?case=<id>`; drafts are playable too. The card's other buttons (Edit, Export, Delete, Copy) still perform only their own action.
+- Click anywhere on a case card (or its **Start/Continue** button) to open `simulation.html?case=<id>`; drafts are playable too. The card's other buttons (Edit, Export, Delete, Copy) still perform only their own action.
 - **Copy to draft** duplicates a published case for editing without altering the published original.
 - **Export** downloads registry-compatible JSON.
 - **Import JSON** validates schema v1, required fields, duplicate ids, and reference integrity before saving a new local draft.
