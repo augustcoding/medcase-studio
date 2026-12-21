@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="An interactive medical simulation where you decide what to ask, investigate, and treat." />
   <title>MedCase Studio — Interactive case simulation</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -20,14 +20,19 @@
       <div class="topbar-actions">
         <a class="btn btn-ghost btn-sm page-link" href="library.html">Case library</a>
         <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">Reset case</button>
-        <button class="btn btn-outline btn-sm" id="present-btn" type="button" aria-pressed="false">Present mode</button>
+        <button class="btn btn-outline btn-sm" id="present-btn" type="button" aria-pressed="false" title="Hide site navigation and enlarge the case for presenting">Present mode</button>
       </div>
     </header>
 
     <nav class="mobile-pagenav" aria-label="Pages">
-      <a class="tab-item is-current" href="index.html" aria-current="page">Simulation</a>
+      <a class="tab-item is-current" href="index.html" aria-current="page">Play case</a>
       <a class="tab-item" href="library.html">Case library</a>
     </nav>
+
+    <div class="present-controls" role="group" aria-label="Present mode controls">
+      <a class="btn btn-ghost btn-sm" href="library.html">Case library</a>
+      <button class="btn btn-outline btn-sm" id="present-exit-btn" type="button">Exit present mode</button>
+    </div>
 
     <section class="hero">
       <div class="hero-copy">
@@ -248,6 +253,6 @@
   <script src="case-store.js"></script>
   <script src="progress-store.js"></script>
   <script src="scoring.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -852,3 +852,39 @@ blockquote { margin: 8px 0 0; padding: 10px 14px; border-left: 2px solid var(--a
 @media print {
   .mobile-pagenav { display: none !important; }
 }
+/* ===== Present mode exit controls ===== */
+.present-controls { display: none; }
+
+body.present-mode .present-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 100;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: rgba(11, 18, 32, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+body.present-mode .present-controls .btn { padding: 8px 12px; font-size: 12.5px; background: var(--surface-2); text-decoration: none; }
+body.present-mode .present-controls .btn:hover { transform: none; }
+body.present-mode .app-shell { padding-top: 72px; }
+
+@media (max-width: 640px) {
+  body.present-mode .present-controls {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .present-controls { display: none !important; }
+  body.present-mode .app-shell { padding-top: 0; }
+}
+
+.case-card { cursor: pointer; }

@@ -32,7 +32,7 @@ Nothing is revealed by default. The learner makes the decisions:
 4. **Treatment plan** — search a case-specific catalogue, add or remove interventions, and add your own custom actions.
 5. **Review** — a scored 0–100 debrief with domain breakdowns, "did well / went wrong / missed" lists, and a case-specific teaching note.
 
-Progress is saved per case. Present mode and print/PDF export are included.
+Progress is saved per case. **Present mode** is just a display toggle for the same case — it hides the site header/sidebar, enlarges the step heading, and removes surrounding chrome for projecting or screen-sharing. While it is on, a fixed **Case library / Exit present mode** control stays visible (and `Esc` also exits); it does not change case content or scoring. Print/PDF export is included separately.
 
 ## Case library
 
@@ -40,7 +40,7 @@ Progress is saved per case. Present mode and print/PDF export are included.
 - Search by title, description, specialty, difficulty, case code, or id.
 - Filter by specialty, difficulty, and source (published / drafts).
 - See descriptions, learning objectives, progress, and a `Local draft` badge on drafts.
-- **Start/Continue** opens `index.html?case=<id>`; drafts are playable too.
+- Tap/click anywhere on a case card (or its **Start/Continue** button) to open `index.html?case=<id>`; drafts are playable too. The card's other buttons (Edit, Export, Delete, Copy) still perform only their own action.
 - **Copy to draft** duplicates a published case for editing without altering the published original.
 - **Export** downloads registry-compatible JSON.
 - **Import JSON** validates schema v1, required fields, duplicate ids, and reference integrity before saving a new local draft.

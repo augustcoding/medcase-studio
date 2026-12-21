@@ -167,11 +167,15 @@
   $("#source-filter").addEventListener("change", render);
 
   $("#case-grid").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-export], button[data-delete], button[data-copy]");
-    if (!btn) return;
     var card = e.target.closest("[data-case-id]");
     if (!card) return;
     var id = card.getAttribute("data-case-id");
+    var btn = e.target.closest("button[data-export], button[data-delete], button[data-copy]");
+    if (!btn) {
+      if (e.target.closest("a, button, .case-card-actions")) return;
+      window.location.href = "index.html?case=" + encodeURIComponent(id);
+      return;
+    }
     var c = window.MedCaseStore.getCase(id);
     if (!c) return;
     if (btn.hasAttribute("data-export")) { downloadJson(c); return; }

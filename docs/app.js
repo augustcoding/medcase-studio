@@ -660,7 +660,17 @@
     presentBtn.textContent = state.present ? "Exit present mode" : "Present mode";
     presentBtn.setAttribute("aria-pressed", state.present ? "true" : "false");
   }
-  presentBtn.addEventListener("click", function () { state.present = !state.present; applyPresent(); saveState(); });
+  function setPresent(on) {
+    state.present = !!on;
+    applyPresent();
+    saveState();
+  }
+  presentBtn.addEventListener("click", function () { setPresent(!state.present); });
+  var presentExitBtn = $("#present-exit-btn");
+  if (presentExitBtn) presentExitBtn.addEventListener("click", function () { setPresent(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && state.present) setPresent(false);
+  });
 
   function resetCase(confirmFirst) {
     if (confirmFirst && !window.confirm("Clear all your answers and start the case over?")) return;

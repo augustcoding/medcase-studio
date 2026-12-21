@@ -184,7 +184,8 @@ A future backend can replace the internals of these two adapters while leaving `
 - Searchable/filterable investigation and treatment catalogues.
 - Differential bucket, one-at-a-time walkthrough, provisional picker with starred bucket chip.
 - Optional decision-checkpoint questions with explanations.
-- Per-case progress, present mode, print, reset/replay, toast.
+- Per-case progress, print, reset/replay, toast.
+- Present mode is a display-only toggle: hides header/sidebar/footer, enlarges headings for presenting, and keeps a fixed **Case library** link plus **Exit present mode** button on screen (`Esc` also exits). It stays available on the review step.
 - Scored review with detailed tables, domain breakdowns, teaching note.
 
 ### `library.html` / `library.js` — case library
@@ -192,7 +193,7 @@ A future backend can replace the internals of these two adapters while leaving `
 - Cards for published cases and local drafts; badges for source and progress.
 - Search by title/description/specialty/difficulty/caseCode/id.
 - Specialty, difficulty, and source selects.
-- Start/Continue link to `index.html?case=<id>`. Draft Edit links to `builder.html?case=<id>` only when the builder is available (`file://` or localhost); on the public site the builder is not deployed.
+- Start/Continue link to `index.html?case=<id>`; tapping/clicking anywhere else on the card also starts/continues the case, while action buttons keep their own behavior. Draft Edit links to `builder.html?case=<id>` only when the builder is available (`file://` or localhost); on the public site the builder is not deployed.
 - Copy-to-draft, Export, Delete (drafts), Import JSON.
 - Import validates before saving; errors shown in a validation panel.
 
@@ -219,7 +220,7 @@ A future backend can replace the internals of these two adapters while leaving `
 ## 7. UI/UX Design
 
 - Design tokens in `:root` unchanged from the original app: `--bg #0b1220`, `--bg-soft #0e1728`, `--surface #142033`, `--surface-2 #19273e`, `--surface-3 #1e2e49`, `--border rgba(151,176,210,.14)`, `--border-strong rgba(151,176,210,.28)`, `--text #eaf1fb`, `--muted #9bb0cc`, `--muted-2 #7489a6`, `--accent #2dd4bf`, `--accent-2 #38bdf8`, `--accent-deep #0f766e`, `--blue #60a5fa`, `--warn #fbbf24`, `--danger #fb7185`, `--success #34d399`, radii 18px/12px, `--font` system sans, `--mono` numeric stack.
-- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Simulation/Library only. On phones (≤640px) a sticky in-flow page nav row directly below the header provides large Simulation/Case library tabs (plus Builder for local authoring), so page switching does not depend on fixed-bottom positioning or topbar links.
+- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Play case/Library only. On phones (≤640px) a sticky in-flow page nav row directly below the header provides large Play case/Case library tabs (plus Builder for local authoring), so page switching does not depend on fixed-bottom positioning or topbar links. The page tab is named "Play case" to distinguish it from Present mode, which is a display toggle inside the case.
 - Case builder is local-only and excluded from the public GitHub Pages deployment.
 - Library: hero, toolbar, 3-column case grid (2 columns ≤1050px, 1 column ≤640px).
 - Builder: sticky toolbar and left section nav; panel area collapses to a horizontal scroll nav ≤900px; editor grids collapse to one column ≤640px.
