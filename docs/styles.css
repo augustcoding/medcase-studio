@@ -799,54 +799,56 @@ blockquote { margin: 8px 0 0; padding: 10px 14px; border-left: 2px solid var(--a
   .builder-panel[hidden] { display: block !important; }
 }
 
-/* ===== Mobile page tab bar ===== */
-.mobile-tabbar { display: none; }
+/* ===== Mobile page navigation ===== */
+.mobile-pagenav { display: none; }
 
 @media (max-width: 640px) {
-  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-  .mobile-tabbar {
+  .topbar-actions .page-link { display: none; }
+  .topbar-actions--pages { display: none; }
+  .mobile-pagenav {
     display: flex;
     gap: 8px;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: sticky;
+    top: 0;
     z-index: 60;
-    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    margin: 0 -16px 14px;
+    padding: 8px 16px;
     background: rgba(11, 18, 32, 0.96);
-    border-top: 1px solid var(--border);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 24px rgba(2, 8, 20, 0.28);
     backdrop-filter: blur(12px);
   }
-  .mobile-tabbar .tab-item {
+  .mobile-pagenav .tab-item {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 8px 10px;
+    padding: 8px 6px;
     border: 1px solid var(--border-strong);
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.03);
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 650;
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
     touch-action: manipulation;
   }
-  .mobile-tabbar .tab-item.is-current {
+  .mobile-pagenav .tab-item.is-current {
     color: #04141a;
     background: linear-gradient(135deg, var(--accent), #22b8ad);
     border-color: transparent;
     box-shadow: 0 6px 18px rgba(45, 212, 191, 0.22);
   }
-  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
-  body.present-mode { padding-bottom: 0; }
-  body.present-mode .mobile-tabbar { display: none; }
-  body.present-mode .toast { bottom: 24px; }
+  body.present-mode .mobile-pagenav { display: none; }
+}
+
+@media (hover: none) {
+  .topbar-actions .btn:hover, .mobile-pagenav .tab-item:hover { transform: none; }
 }
 
 @media print {
-  .mobile-tabbar { display: none !important; }
+  .mobile-pagenav { display: none !important; }
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Browse and launch MedCase Studio cases." />
   <title>Case Library — MedCase Studio</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -17,10 +17,15 @@
         <span class="brand-text">MedCase<span>Studio</span></span>
         <span class="brand-tag">Multi-case edition</span>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-ghost btn-sm" href="index.html">Simulation</a>
+      <div class="topbar-actions topbar-actions--pages">
+        <a class="btn btn-ghost btn-sm page-link" href="index.html">Simulation</a>
       </div>
     </header>
+
+    <nav class="mobile-pagenav" aria-label="Pages">
+      <a class="tab-item" href="index.html">Simulation</a>
+      <a class="tab-item is-current" href="library.html" aria-current="page">Case library</a>
+    </nav>
 
     <section class="page-hero">
       <div>
@@ -68,11 +73,6 @@
       <p>MedCase Studio · Multi-case interactive education platform</p>
     </footer>
   </div>
-
-  <nav class="mobile-tabbar" aria-label="Pages">
-    <a class="tab-item" href="index.html">Simulation</a>
-    <a class="tab-item is-current" href="library.html" aria-current="page">Case library</a>
-  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="cases/case-bundle.js"></script>

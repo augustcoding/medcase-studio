@@ -219,7 +219,7 @@ A future backend can replace the internals of these two adapters while leaving `
 ## 7. UI/UX Design
 
 - Design tokens in `:root` unchanged from the original app: `--bg #0b1220`, `--bg-soft #0e1728`, `--surface #142033`, `--surface-2 #19273e`, `--surface-3 #1e2e49`, `--border rgba(151,176,210,.14)`, `--border-strong rgba(151,176,210,.28)`, `--text #eaf1fb`, `--muted #9bb0cc`, `--muted-2 #7489a6`, `--accent #2dd4bf`, `--accent-2 #38bdf8`, `--accent-deep #0f766e`, `--blue #60a5fa`, `--warn #fbbf24`, `--danger #fb7185`, `--success #34d399`, radii 18px/12px, `--font` system sans, `--mono` numeric stack.
-- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Simulation/Library only, and a fixed mobile tab bar keeps page switching reachable on small screens.
+- Shared top bar with brand, "Multi-case edition" tag, and page links; public pages show Simulation/Library only. On phones (≤640px) a sticky in-flow page nav row directly below the header provides large Simulation/Case library tabs (plus Builder for local authoring), so page switching does not depend on fixed-bottom positioning or topbar links.
 - Case builder is local-only and excluded from the public GitHub Pages deployment.
 - Library: hero, toolbar, 3-column case grid (2 columns ≤1050px, 1 column ≤640px).
 - Builder: sticky toolbar and left section nav; panel area collapses to a horizontal scroll nav ≤900px; editor grids collapse to one column ≤640px.
